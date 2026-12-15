@@ -18,15 +18,22 @@ def _col(row: Any, key: str, default: Any = None) -> Any:
 
 
 def _clean_finish_time(raw: str) -> str:
+    import re
+
     text = (raw or "").strip()
     if not text:
         return ""
+    # Prefer clean H:MM:SS; drop float noise like .000000000007
+    m = re.match(r"^(\d{1,2}:\d{2}:\d{2})(?:\.(\d+))?$", text)
+    if m:
+        frac = m.group(2) or ""
+        if not frac or set(frac) <= {"0"} or float(f"0.{frac}") < 1e-3:
+            return m.group(1)
+        return f"{m.group(1)}.{frac.rstrip('0')}"
     if "." in text:
         head, frac = text.split(".", 1)
-        if frac and set(frac) <= {"0"}:
+        if not frac or set(frac) <= {"0"}:
             return head
-        frac = frac.rstrip("0")
-        return f"{head}.{frac}" if frac else head
     return text
 
 
