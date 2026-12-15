@@ -517,7 +517,7 @@ function buildRunnerRaceMap(runner, mapped) {
     title: `${runner.name}'s race map`,
     eyebrow: "Grandmaster geography",
     legend: false,
-    foot: `${rows.filter((r) => Number.isFinite(r.lat)).length} races · country + state/province`,
+    foot: `${rows.filter((r) => Number.isFinite(r.lat)).length} ATM races · country + state/province`,
     pinKind: "runner",
     fitPoints: true,
   });
@@ -843,12 +843,17 @@ async function openRunner(id) {
   await ensureAsiaBorders();
   const mapped = r.mapped_races || [];
   const raceMap = buildRunnerRaceMap(r, mapped);
+  const pointsNote =
+    mapped.length && r.points
+      ? `<p class="sub map-points-note">${r.points} GM points · ${mapped.length} ATM races plotted</p>`
+      : "";
   const raceList =
     mapped.length > 0
-      ? `<h3 class="drawer-section-title">Race history</h3>
+      ? `<h3 class="drawer-section-title">ATM race history (${mapped.length})</h3>
+         ${pointsNote}
          <ul class="race-list">${mapped
            .map((x) => {
-             const when = x.raced_on ? `<span class="race-when">${escapeHtml(x.raced_on)}</span>` : "";
+             const when = x.raced_on ? `<span class="race-when">${escapeHtml(String(x.raced_on).slice(0, 10))}</span>` : "";
              const place = x.place && x.place !== "—"
                ? `<span class="race-place">${escapeHtml(x.place)}</span>`
                : "";

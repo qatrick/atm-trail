@@ -265,6 +265,7 @@ ADMIN_ALIASES: dict[str, str] = {
     "koh chang": "Koh Chang",
     "koh chang island": "Koh Chang",
     "dalat": "Lam Dong",
+    "dalat city": "Lam Dong",
     "đà lạt": "Lam Dong",
     "lam dong": "Lam Dong",
     "ha giang": "Ha Giang",
