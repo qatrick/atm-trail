@@ -43,7 +43,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20743",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-05-28)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-05-28)",
         "event_id": 13,
         "before_quest": true
       },
@@ -60,7 +60,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20818",
-        "notes": "exception \u2014 before quest start (2022-05-28)",
+        "notes": "exception — before quest start (2022-05-28)",
         "event_id": 15,
         "before_quest": true
       },
@@ -77,7 +77,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17684",
-        "notes": "exception \u2014 before quest start (2022-05-28)",
+        "notes": "exception — before quest start (2022-05-28)",
         "event_id": 25,
         "before_quest": true
       },
@@ -94,7 +94,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22900",
-        "notes": "exception \u2014 before quest start (2022-05-28)",
+        "notes": "exception — before quest start (2022-05-28)",
         "event_id": 42,
         "before_quest": true
       },
@@ -111,7 +111,7 @@
         "abroad": true,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2022-05-28)",
+        "notes": "exception — before quest start (2022-05-28)",
         "event_id": 12,
         "before_quest": true
       },
@@ -128,7 +128,7 @@
         "abroad": false,
         "match_score": 153.5,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/21151",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-05-28)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-05-28)",
         "event_id": 20,
         "before_quest": true
       },
@@ -145,7 +145,7 @@
         "abroad": false,
         "match_score": 136.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/21151",
-        "notes": "exception \u2014 before quest start (2022-05-28)",
+        "notes": "exception — before quest start (2022-05-28)",
         "event_id": 20,
         "before_quest": true
       },
@@ -841,7 +841,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Lantau-70-results-70km.pdf",
-        "notes": "elev \u22654500m exception (64.5km on DUV)",
+        "notes": "elev ≥4500m exception (64.5km on DUV)",
         "event_id": 144,
         "before_quest": false
       }
@@ -866,7 +866,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2022-03-19)",
+        "notes": "exception — before quest start (2022-03-19)",
         "event_id": 2,
         "before_quest": true
       },
@@ -883,7 +883,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2022-03-19)",
+        "notes": "exception — before quest start (2022-03-19)",
         "event_id": 2,
         "before_quest": true
       },
@@ -900,7 +900,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2022-03-19)",
+        "notes": "exception — before quest start (2022-03-19)",
         "event_id": 12,
         "before_quest": true
       },
@@ -1274,7 +1274,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2026-Mantra-Results.pdf",
-        "notes": "borderline 68.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 68.0km (<70; needs ≥4500m D+)",
         "event_id": 250,
         "before_quest": false
       },
@@ -1333,7 +1333,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Point-Trail-Ultra-Results-70km-70km.pdf",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2024-08-10)",
+        "notes": "distance below GM threshold; exception — before quest start (2024-08-10)",
         "event_id": 89,
         "before_quest": true
       },
@@ -1350,7 +1350,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-MUSPO-50-results.pdf",
-        "notes": "exception \u2014 before quest start (2024-08-10)",
+        "notes": "exception — before quest start (2024-08-10)",
         "event_id": 96,
         "before_quest": true
       },
@@ -1401,7 +1401,7 @@
         "abroad": false,
         "match_score": 134.0,
         "results_url": "",
-        "notes": "weak name match \u2014 review",
+        "notes": "weak name match — review",
         "event_id": 118,
         "before_quest": false
       },
@@ -1469,7 +1469,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "borderline 65.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 65.0km (<70; needs ≥4500m D+)",
         "event_id": 133,
         "before_quest": false
       },
@@ -1520,7 +1520,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Lantau-70-results-70km.pdf",
-        "notes": "elev \u22654500m exception (64.5km on DUV)",
+        "notes": "elev ≥4500m exception (64.5km on DUV)",
         "event_id": 144,
         "before_quest": false
       },
@@ -1656,7 +1656,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "borderline 66.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 66.0km (<70; needs ≥4500m D+)",
         "event_id": 182,
         "before_quest": false
       },
@@ -1843,7 +1843,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2026-Mantra-Results.pdf",
-        "notes": "borderline 68.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 68.0km (<70; needs ≥4500m D+)",
         "event_id": 250,
         "before_quest": false
       }
@@ -2199,7 +2199,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-09-02)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-09-02)",
         "event_id": 33,
         "before_quest": true
       },
@@ -2216,7 +2216,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-09-02)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-09-02)",
         "event_id": 33,
         "before_quest": true
       },
@@ -2233,7 +2233,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Silabur-trail-results.pdf",
-        "notes": "borderline 60.0km (<70; needs \u22654500m D+); exception \u2014 before quest start (2023-09-02)",
+        "notes": "borderline 60.0km (<70; needs ≥4500m D+); exception — before quest start (2023-09-02)",
         "event_id": 86,
         "before_quest": true
       },
@@ -2250,7 +2250,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-09-02)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-09-02)",
         "event_id": 29,
         "before_quest": true
       },
@@ -2352,7 +2352,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Mantra-Results.pdf",
-        "notes": "borderline 68.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 68.0km (<70; needs ≥4500m D+)",
         "event_id": 94,
         "before_quest": false
       },
@@ -2488,7 +2488,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Mantra-Results-116km.pdf",
-        "notes": "borderline 68.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 68.0km (<70; needs ≥4500m D+)",
         "event_id": 165,
         "before_quest": false
       },
@@ -2505,7 +2505,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-KAR-Ultra-Results.pdf",
-        "notes": "borderline 60.0km (<70; needs \u22654500m D+); repeat event (no 2nd point)",
+        "notes": "borderline 60.0km (<70; needs ≥4500m D+); repeat event (no 2nd point)",
         "event_id": 172,
         "before_quest": false
       },
@@ -2539,7 +2539,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "borderline 66.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 66.0km (<70; needs ≥4500m D+)",
         "event_id": 182,
         "before_quest": false
       },
@@ -2666,7 +2666,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2023-03-04)",
+        "notes": "exception — before quest start (2023-03-04)",
         "event_id": 37,
         "before_quest": true
       },
@@ -2683,7 +2683,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2023-03-04)",
+        "notes": "exception — before quest start (2023-03-04)",
         "event_id": 37,
         "before_quest": true
       },
@@ -2700,7 +2700,7 @@
         "abroad": false,
         "match_score": 125.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22270",
-        "notes": "exception \u2014 before quest start (2023-03-04)",
+        "notes": "exception — before quest start (2023-03-04)",
         "event_id": 65,
         "before_quest": true
       },
@@ -2717,7 +2717,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2023-03-04)",
+        "notes": "exception — before quest start (2023-03-04)",
         "event_id": 37,
         "before_quest": true
       },
@@ -2734,7 +2734,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2023-03-04)",
+        "notes": "exception — before quest start (2023-03-04)",
         "event_id": 37,
         "before_quest": true
       },
@@ -2751,7 +2751,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2023-03-04)",
+        "notes": "exception — before quest start (2023-03-04)",
         "event_id": 12,
         "before_quest": true
       },
@@ -2768,7 +2768,7 @@
         "abroad": false,
         "match_score": 226.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2023-03-04)",
+        "notes": "exception — before quest start (2023-03-04)",
         "event_id": 12,
         "before_quest": true
       },
@@ -2785,7 +2785,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17726",
-        "notes": "exception \u2014 before quest start (2023-03-04)",
+        "notes": "exception — before quest start (2023-03-04)",
         "event_id": 26,
         "before_quest": true
       },
@@ -2802,7 +2802,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20248",
-        "notes": "borderline 67.3km (<70; needs \u22654500m D+); exception \u2014 before quest start (2023-03-04)",
+        "notes": "borderline 67.3km (<70; needs ≥4500m D+); exception — before quest start (2023-03-04)",
         "event_id": 36,
         "before_quest": true
       },
@@ -2819,7 +2819,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2023-03-04)",
+        "notes": "exception — before quest start (2023-03-04)",
         "event_id": 37,
         "before_quest": true
       },
@@ -2836,7 +2836,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2023-03-04)",
+        "notes": "exception — before quest start (2023-03-04)",
         "event_id": 2,
         "before_quest": true
       },
@@ -2870,7 +2870,7 @@
         "abroad": true,
         "match_score": 130.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20625",
-        "notes": "weak name match \u2014 review",
+        "notes": "weak name match — review",
         "event_id": 46,
         "before_quest": false
       },
@@ -3057,7 +3057,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Lantau-70-results-70km.pdf",
-        "notes": "elev \u22654500m exception (64.5km on DUV)",
+        "notes": "elev ≥4500m exception (64.5km on DUV)",
         "event_id": 144,
         "before_quest": false
       },
@@ -3133,7 +3133,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/19023",
-        "notes": "exception \u2014 before quest start (2022-07-16)",
+        "notes": "exception — before quest start (2022-07-16)",
         "event_id": 31,
         "before_quest": true
       },
@@ -4041,7 +4041,7 @@
   {
     "runner_id": 18,
     "quest_started_on": "2023-09-23",
-    "gm_counted": 18,
+    "gm_counted": 19,
     "gm_exceptions": 5,
     "gm_races": [
       {
@@ -4057,7 +4057,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2023-09-23)",
+        "notes": "exception — before quest start (2023-09-23)",
         "event_id": -168,
         "before_quest": true
       },
@@ -4074,7 +4074,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20230",
-        "notes": "borderline 68.0km (<70; needs \u22654500m D+); exception \u2014 before quest start (2023-09-23)",
+        "notes": "borderline 68.0km (<70; needs ≥4500m D+); exception — before quest start (2023-09-23)",
         "event_id": 6,
         "before_quest": true
       },
@@ -4091,7 +4091,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "exception \u2014 before quest start (2023-09-23)",
+        "notes": "exception — before quest start (2023-09-23)",
         "event_id": 17,
         "before_quest": true
       },
@@ -4108,7 +4108,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22900",
-        "notes": "exception \u2014 before quest start (2023-09-23)",
+        "notes": "exception — before quest start (2023-09-23)",
         "event_id": 42,
         "before_quest": true
       },
@@ -4125,7 +4125,7 @@
         "abroad": false,
         "match_score": 226.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2023-09-23)",
+        "notes": "exception — before quest start (2023-09-23)",
         "event_id": -168,
         "before_quest": true
       },
@@ -4266,6 +4266,24 @@
         "before_quest": false
       },
       {
+        "date_start": "2025-03-01",
+        "event_name": "V Trail : 85 km",
+        "country_code": "LAO",
+        "distance_km": 85.0,
+        "finish_time": "25:43:22",
+        "family": "vtrail",
+        "qualifies": true,
+        "counts": true,
+        "count_index": 9,
+        "abroad": true,
+        "match_score": 280.0,
+        "results_url": "",
+        "notes": "from alt DUV #2433456 (Cheng, Ellen) — was missing under primary #606145",
+        "event_id": 139,
+        "before_quest": false,
+        "duv_runner_id": "2433456"
+      },
+      {
         "date_start": "2025-03-29",
         "event_name": "Lantau 70 : 70km",
         "country_code": "HKG",
@@ -4274,11 +4292,11 @@
         "family": "lantau",
         "qualifies": true,
         "counts": true,
-        "count_index": 9,
+        "count_index": 10,
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Lantau-70-results-70km.pdf",
-        "notes": "elev \u22654500m exception (64.5km on DUV)",
+        "notes": "elev ≥4500m exception (64.5km on DUV)",
         "event_id": 144,
         "before_quest": false
       },
@@ -4291,7 +4309,7 @@
         "family": "sierramadre",
         "qualifies": true,
         "counts": true,
-        "count_index": 10,
+        "count_index": 11,
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Sierra-Madre-75-Results-75km.pdf",
@@ -4308,7 +4326,7 @@
         "family": "btr",
         "qualifies": true,
         "counts": true,
-        "count_index": 11,
+        "count_index": 12,
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Bali-BTR-results.pdf",
@@ -4325,7 +4343,7 @@
         "family": "gombak",
         "qualifies": true,
         "counts": true,
-        "count_index": 12,
+        "count_index": 13,
         "abroad": true,
         "match_score": 248.0,
         "results_url": "",
@@ -4342,7 +4360,7 @@
         "family": "punisher",
         "qualifies": true,
         "counts": true,
-        "count_index": 13,
+        "count_index": 14,
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-The-Punisher-results.pdf",
@@ -4359,7 +4377,7 @@
         "family": "penang",
         "qualifies": true,
         "counts": true,
-        "count_index": 14,
+        "count_index": 15,
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-UTOP-Results.pdf",
@@ -4376,7 +4394,7 @@
         "family": "fishnsheep",
         "qualifies": true,
         "counts": true,
-        "count_index": 15,
+        "count_index": 16,
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Ultra-Fish-N-Sheep-results-75km.pdf",
@@ -4393,7 +4411,7 @@
         "family": "kalaw",
         "qualifies": true,
         "counts": true,
-        "count_index": 16,
+        "count_index": 17,
         "abroad": true,
         "match_score": 248.0,
         "results_url": "",
@@ -4427,7 +4445,7 @@
         "family": "butm",
         "qualifies": true,
         "counts": true,
-        "count_index": 17,
+        "count_index": 18,
         "abroad": true,
         "match_score": 213.0,
         "results_url": "https://www.asiatrailmaster.com/s/2026-BUTM-Results.pdf",
@@ -4444,7 +4462,7 @@
         "family": "mcc",
         "qualifies": true,
         "counts": true,
-        "count_index": 18,
+        "count_index": 19,
         "abroad": true,
         "match_score": 248.0,
         "results_url": "",
@@ -4452,6 +4470,13 @@
         "event_id": 272,
         "before_quest": false
       }
+    ],
+    "duv_alt_runner_ids": [
+      "2433456"
+    ],
+    "duv_runner_ids": [
+      "606145",
+      "2433456"
     ]
   },
   {
@@ -5228,7 +5253,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2022-07-16)",
+        "notes": "exception — before quest start (2022-07-16)",
         "event_id": 37,
         "before_quest": true
       },
@@ -5245,7 +5270,7 @@
         "abroad": true,
         "match_score": 125.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22270",
-        "notes": "exception \u2014 before quest start (2022-07-16)",
+        "notes": "exception — before quest start (2022-07-16)",
         "event_id": 65,
         "before_quest": true
       },
@@ -5262,7 +5287,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2022-07-16)",
+        "notes": "exception — before quest start (2022-07-16)",
         "event_id": 2,
         "before_quest": true
       },
@@ -5279,7 +5304,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17726",
-        "notes": "exception \u2014 before quest start (2022-07-16)",
+        "notes": "exception — before quest start (2022-07-16)",
         "event_id": 26,
         "before_quest": true
       },
@@ -5296,7 +5321,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2022-07-16)",
+        "notes": "exception — before quest start (2022-07-16)",
         "event_id": 12,
         "before_quest": true
       },
@@ -5313,7 +5338,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17726",
-        "notes": "exception \u2014 before quest start (2022-07-16)",
+        "notes": "exception — before quest start (2022-07-16)",
         "event_id": 26,
         "before_quest": true
       },
@@ -5330,7 +5355,7 @@
         "abroad": true,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2022-07-16)",
+        "notes": "exception — before quest start (2022-07-16)",
         "event_id": 12,
         "before_quest": true
       },
@@ -5483,7 +5508,7 @@
         "abroad": true,
         "match_score": 130.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20625",
-        "notes": "weak name match \u2014 review",
+        "notes": "weak name match — review",
         "event_id": 46,
         "before_quest": false
       },
@@ -5585,7 +5610,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Lantau-70-results-70km.pdf",
-        "notes": "elev \u22654500m exception (64.5km on DUV)",
+        "notes": "elev ≥4500m exception (64.5km on DUV)",
         "event_id": 144,
         "before_quest": false
       },
@@ -5678,7 +5703,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20818",
-        "notes": "exception \u2014 before quest start (2022-07-23)",
+        "notes": "exception — before quest start (2022-07-23)",
         "event_id": 15,
         "before_quest": true
       },
@@ -5695,7 +5720,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/19023",
-        "notes": "exception \u2014 before quest start (2022-07-23)",
+        "notes": "exception — before quest start (2022-07-23)",
         "event_id": 31,
         "before_quest": true
       },
@@ -5712,7 +5737,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20818",
-        "notes": "exception \u2014 before quest start (2022-07-23)",
+        "notes": "exception — before quest start (2022-07-23)",
         "event_id": 15,
         "before_quest": true
       },
@@ -5729,7 +5754,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/19890",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-07-23)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-07-23)",
         "event_id": 27,
         "before_quest": true
       },
@@ -5746,7 +5771,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/19023",
-        "notes": "exception \u2014 before quest start (2022-07-23)",
+        "notes": "exception — before quest start (2022-07-23)",
         "event_id": 31,
         "before_quest": true
       },
@@ -5763,7 +5788,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Mt-Kalatungan-Results-ATM85km.pdf",
-        "notes": "exception \u2014 before quest start (2022-07-23)",
+        "notes": "exception — before quest start (2022-07-23)",
         "event_id": 79,
         "before_quest": true
       },
@@ -6213,7 +6238,7 @@
         "abroad": false,
         "match_score": 155.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22186",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-10-14)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-10-14)",
         "event_id": 61,
         "before_quest": true
       },
@@ -6230,7 +6255,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/21653",
-        "notes": "exception \u2014 before quest start (2023-10-14)",
+        "notes": "exception — before quest start (2023-10-14)",
         "event_id": 54,
         "before_quest": true
       },
@@ -6527,7 +6552,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-07-23)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-07-23)",
         "event_id": 113,
         "before_quest": true
       },
@@ -7663,7 +7688,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2025-03-01)",
+        "notes": "distance below GM threshold; exception — before quest start (2025-03-01)",
         "event_id": 255,
         "before_quest": true
       },
@@ -7680,7 +7705,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/19023",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2025-03-01)",
+        "notes": "distance below GM threshold; exception — before quest start (2025-03-01)",
         "event_id": 31,
         "before_quest": true
       },
@@ -7697,7 +7722,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Mt-Kalatungan-Results-ATM85km.pdf",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2025-03-01)",
+        "notes": "distance below GM threshold; exception — before quest start (2025-03-01)",
         "event_id": 79,
         "before_quest": true
       },
@@ -7714,7 +7739,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Point-Trail-Ultra-Results-70km-70km.pdf",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2025-03-01)",
+        "notes": "distance below GM threshold; exception — before quest start (2025-03-01)",
         "event_id": 89,
         "before_quest": true
       },
@@ -7731,7 +7756,7 @@
         "abroad": false,
         "match_score": 134.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2025-03-01)",
+        "notes": "exception — before quest start (2025-03-01)",
         "event_id": 118,
         "before_quest": true
       },
@@ -7943,7 +7968,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22186",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-08-05)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-08-05)",
         "event_id": 61,
         "before_quest": true
       },
@@ -8062,7 +8087,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "borderline 65.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 65.0km (<70; needs ≥4500m D+)",
         "event_id": 133,
         "before_quest": false
       },
@@ -8384,7 +8409,7 @@
         "abroad": false,
         "match_score": 134.0,
         "results_url": "",
-        "notes": "weak name match \u2014 review",
+        "notes": "weak name match — review",
         "event_id": 118,
         "before_quest": false
       },
@@ -8841,7 +8866,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/19890",
-        "notes": "exception \u2014 before quest start (2023-12-09)",
+        "notes": "exception — before quest start (2023-12-09)",
         "event_id": 27,
         "before_quest": true
       },
@@ -8858,7 +8883,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20818",
-        "notes": "exception \u2014 before quest start (2023-12-09)",
+        "notes": "exception — before quest start (2023-12-09)",
         "event_id": 15,
         "before_quest": true
       },
@@ -8994,7 +9019,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Lantau-70-results-70km.pdf",
-        "notes": "elev \u22654500m exception (64.5km on DUV)",
+        "notes": "elev ≥4500m exception (64.5km on DUV)",
         "event_id": 144,
         "before_quest": false
       },
@@ -9274,7 +9299,7 @@
         "abroad": false,
         "match_score": 134.0,
         "results_url": "",
-        "notes": "weak name match \u2014 review",
+        "notes": "weak name match — review",
         "event_id": 118,
         "before_quest": false
       },
@@ -9452,7 +9477,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/21321",
-        "notes": "elev \u22654500m exception (50.0km on DUV)",
+        "notes": "elev ≥4500m exception (50.0km on DUV)",
         "event_id": 52,
         "before_quest": false
       },
@@ -10326,7 +10351,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2024-09-07)",
+        "notes": "distance below GM threshold; exception — before quest start (2024-09-07)",
         "event_id": 17,
         "before_quest": true
       },
@@ -10343,7 +10368,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2024-09-07)",
+        "notes": "distance below GM threshold; exception — before quest start (2024-09-07)",
         "event_id": 29,
         "before_quest": true
       },
@@ -10360,7 +10385,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2024-09-07)",
+        "notes": "exception — before quest start (2024-09-07)",
         "event_id": 66,
         "before_quest": true
       },
@@ -10377,7 +10402,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-BUTM-results-105km-gy4g.pdf",
-        "notes": "exception \u2014 before quest start (2024-09-07)",
+        "notes": "exception — before quest start (2024-09-07)",
         "event_id": 78,
         "before_quest": true
       },
@@ -10394,7 +10419,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Silabur-trail-results.pdf",
-        "notes": "exception \u2014 before quest start (2024-09-07)",
+        "notes": "exception — before quest start (2024-09-07)",
         "event_id": 86,
         "before_quest": true
       },
@@ -10411,7 +10436,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2024-09-07)",
+        "notes": "exception — before quest start (2024-09-07)",
         "event_id": 98,
         "before_quest": true
       },
@@ -10462,7 +10487,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Lantau-70-results-70km.pdf",
-        "notes": "elev \u22654500m exception (64.5km on DUV)",
+        "notes": "elev ≥4500m exception (64.5km on DUV)",
         "event_id": 144,
         "before_quest": false
       },
@@ -10657,7 +10682,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2025-06-21)",
+        "notes": "exception — before quest start (2025-06-21)",
         "event_id": 37,
         "before_quest": true
       },
@@ -10674,7 +10699,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2025-06-21)",
+        "notes": "exception — before quest start (2025-06-21)",
         "event_id": 37,
         "before_quest": true
       },
@@ -10691,7 +10716,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2025-06-21)",
+        "notes": "exception — before quest start (2025-06-21)",
         "event_id": 44,
         "before_quest": true
       },
@@ -10708,7 +10733,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2025-06-21)",
+        "notes": "exception — before quest start (2025-06-21)",
         "event_id": -202311,
         "before_quest": true
       },
@@ -10793,7 +10818,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "borderline 66.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 66.0km (<70; needs ≥4500m D+)",
         "event_id": 182,
         "before_quest": false
       },
@@ -10954,7 +10979,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2021-12-18)",
+        "notes": "exception — before quest start (2021-12-18)",
         "event_id": 37,
         "before_quest": true
       },
@@ -10971,7 +10996,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2021-12-18)",
+        "notes": "distance below GM threshold; exception — before quest start (2021-12-18)",
         "event_id": 37,
         "before_quest": true
       },
@@ -10988,7 +11013,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22900",
-        "notes": "exception \u2014 before quest start (2021-12-18)",
+        "notes": "exception — before quest start (2021-12-18)",
         "event_id": 42,
         "before_quest": true
       },
@@ -11005,7 +11030,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2021-12-18)",
+        "notes": "exception — before quest start (2021-12-18)",
         "event_id": 12,
         "before_quest": true
       },
@@ -11022,7 +11047,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "exception \u2014 before quest start (2021-12-18)",
+        "notes": "exception — before quest start (2021-12-18)",
         "event_id": 17,
         "before_quest": true
       },
@@ -11379,7 +11404,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "borderline 60.0km (<70; needs \u22654500m D+); repeat event (no 2nd point)",
+        "notes": "borderline 60.0km (<70; needs ≥4500m D+); repeat event (no 2nd point)",
         "event_id": 98,
         "before_quest": false
       },
@@ -11464,7 +11489,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-KAR-Ultra-Results.pdf",
-        "notes": "borderline 60.0km (<70; needs \u22654500m D+); repeat event (no 2nd point)",
+        "notes": "borderline 60.0km (<70; needs ≥4500m D+); repeat event (no 2nd point)",
         "event_id": 172,
         "before_quest": false
       },
@@ -11574,7 +11599,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22900",
-        "notes": "exception \u2014 before quest start (2023-08-19)",
+        "notes": "exception — before quest start (2023-08-19)",
         "event_id": 42,
         "before_quest": true
       },
@@ -11591,7 +11616,7 @@
         "abroad": true,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/16821",
-        "notes": "exception \u2014 before quest start (2023-08-19)",
+        "notes": "exception — before quest start (2023-08-19)",
         "event_id": 5,
         "before_quest": true
       },
@@ -11608,7 +11633,7 @@
         "abroad": true,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20248",
-        "notes": "exception \u2014 before quest start (2023-08-19)",
+        "notes": "exception — before quest start (2023-08-19)",
         "event_id": 36,
         "before_quest": true
       },
@@ -11625,7 +11650,7 @@
         "abroad": true,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/16821",
-        "notes": "exception \u2014 before quest start (2023-08-19)",
+        "notes": "exception — before quest start (2023-08-19)",
         "event_id": 5,
         "before_quest": true
       },
@@ -11642,7 +11667,7 @@
         "abroad": true,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20248",
-        "notes": "exception \u2014 before quest start (2023-08-19)",
+        "notes": "exception — before quest start (2023-08-19)",
         "event_id": 36,
         "before_quest": true
       },
@@ -11659,7 +11684,7 @@
         "abroad": true,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/16821",
-        "notes": "exception \u2014 before quest start (2023-08-19)",
+        "notes": "exception — before quest start (2023-08-19)",
         "event_id": 5,
         "before_quest": true
       },
@@ -11676,7 +11701,7 @@
         "abroad": true,
         "match_score": 213.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2023-08-19)",
+        "notes": "exception — before quest start (2023-08-19)",
         "event_id": 7,
         "before_quest": true
       },
@@ -11693,7 +11718,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2023-08-19)",
+        "notes": "exception — before quest start (2023-08-19)",
         "event_id": 44,
         "before_quest": true
       },
@@ -11710,7 +11735,7 @@
         "abroad": true,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20818",
-        "notes": "exception \u2014 before quest start (2023-08-19)",
+        "notes": "exception — before quest start (2023-08-19)",
         "event_id": 15,
         "before_quest": true
       },
@@ -11727,7 +11752,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/21608",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-08-19)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-08-19)",
         "event_id": 55,
         "before_quest": true
       },
@@ -11744,7 +11769,7 @@
         "abroad": true,
         "match_score": 208.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-08-19)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-08-19)",
         "event_id": 159,
         "before_quest": true
       },
@@ -12584,7 +12609,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17602",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-03-19)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-03-19)",
         "event_id": 24,
         "before_quest": true
       },
@@ -12601,7 +12626,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2022-03-19)",
+        "notes": "exception — before quest start (2022-03-19)",
         "event_id": 37,
         "before_quest": true
       },
@@ -12618,7 +12643,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17602",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-03-19)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-03-19)",
         "event_id": 24,
         "before_quest": true
       },
@@ -12635,7 +12660,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17602",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-03-19)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-03-19)",
         "event_id": 24,
         "before_quest": true
       },
@@ -12652,7 +12677,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20862",
-        "notes": "borderline 66.0km (<70; needs \u22654500m D+); exception \u2014 before quest start (2022-03-19)",
+        "notes": "borderline 66.0km (<70; needs ≥4500m D+); exception — before quest start (2022-03-19)",
         "event_id": 14,
         "before_quest": true
       },
@@ -12669,7 +12694,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20862",
-        "notes": "borderline 69.1km (<70; needs \u22654500m D+); exception \u2014 before quest start (2022-03-19)",
+        "notes": "borderline 69.1km (<70; needs ≥4500m D+); exception — before quest start (2022-03-19)",
         "event_id": 14,
         "before_quest": true
       },
@@ -12983,7 +13008,7 @@
         "abroad": false,
         "match_score": 153.5,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/21151",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-07-23)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-07-23)",
         "event_id": 20,
         "before_quest": true
       },
@@ -13000,7 +13025,7 @@
         "abroad": false,
         "match_score": 136.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/21151",
-        "notes": "exception \u2014 before quest start (2022-07-23)",
+        "notes": "exception — before quest start (2022-07-23)",
         "event_id": 20,
         "before_quest": true
       },
@@ -13289,7 +13314,7 @@
         "abroad": false,
         "match_score": 134.0,
         "results_url": "",
-        "notes": "weak name match \u2014 review",
+        "notes": "weak name match — review",
         "event_id": 118,
         "before_quest": false
       },
@@ -13738,7 +13763,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-07-22)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-07-22)",
         "event_id": 255,
         "before_quest": true
       },
@@ -14060,7 +14085,7 @@
         "abroad": true,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20818",
-        "notes": "exception \u2014 before quest start (2022-03-19)",
+        "notes": "exception — before quest start (2022-03-19)",
         "event_id": 15,
         "before_quest": true
       },
@@ -14077,7 +14102,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2022-03-19)",
+        "notes": "exception — before quest start (2022-03-19)",
         "event_id": 2,
         "before_quest": true
       },
@@ -14094,7 +14119,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2022-03-19)",
+        "notes": "exception — before quest start (2022-03-19)",
         "event_id": 37,
         "before_quest": true
       },
@@ -14111,7 +14136,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "exception \u2014 before quest start (2022-03-19)",
+        "notes": "exception — before quest start (2022-03-19)",
         "event_id": 17,
         "before_quest": true
       },
@@ -14315,7 +14340,7 @@
         "abroad": true,
         "match_score": 131.0,
         "results_url": "",
-        "notes": "weak name match \u2014 review",
+        "notes": "weak name match — review",
         "event_id": 47,
         "before_quest": false
       },
@@ -14332,7 +14357,7 @@
         "abroad": true,
         "match_score": 125.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22122",
-        "notes": "weak name match \u2014 review",
+        "notes": "weak name match — review",
         "event_id": 104,
         "before_quest": false
       },
@@ -14569,7 +14594,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/19890",
-        "notes": "exception \u2014 before quest start (2023-02-11)",
+        "notes": "exception — before quest start (2023-02-11)",
         "event_id": 27,
         "before_quest": true
       },
@@ -14586,7 +14611,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20818",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-02-11)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-02-11)",
         "event_id": 15,
         "before_quest": true
       },
@@ -14985,7 +15010,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Lantau-70-results-70km.pdf",
-        "notes": "elev \u22654500m exception (64.5km on DUV)",
+        "notes": "elev ≥4500m exception (64.5km on DUV)",
         "event_id": 144,
         "before_quest": false
       },
@@ -15061,7 +15086,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Mt-Kalatungan-Results-ATM85km.pdf",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2024-07-13)",
+        "notes": "distance below GM threshold; exception — before quest start (2024-07-13)",
         "event_id": 79,
         "before_quest": true
       },
@@ -15078,7 +15103,7 @@
         "abroad": false,
         "match_score": 174.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2024-07-13)",
+        "notes": "distance below GM threshold; exception — before quest start (2024-07-13)",
         "event_id": 106,
         "before_quest": true
       },
@@ -15095,7 +15120,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Point-Trail-Ultra-Results-70km-70km.pdf",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2024-07-13)",
+        "notes": "distance below GM threshold; exception — before quest start (2024-07-13)",
         "event_id": 89,
         "before_quest": true
       },
@@ -15146,7 +15171,7 @@
         "abroad": false,
         "match_score": 134.0,
         "results_url": "",
-        "notes": "weak name match \u2014 review",
+        "notes": "weak name match — review",
         "event_id": 118,
         "before_quest": false
       },
@@ -15197,7 +15222,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Lantau-70-results-70km.pdf",
-        "notes": "elev \u22654500m exception (64.5km on DUV)",
+        "notes": "elev ≥4500m exception (64.5km on DUV)",
         "event_id": 144,
         "before_quest": false
       },
@@ -15324,7 +15349,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-09-17)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-09-17)",
         "event_id": 17,
         "before_quest": true
       },
@@ -15341,7 +15366,7 @@
         "abroad": true,
         "match_score": 208.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2022-09-17)",
+        "notes": "exception — before quest start (2022-09-17)",
         "event_id": 2,
         "before_quest": true
       },
@@ -15358,7 +15383,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17726",
-        "notes": "exception \u2014 before quest start (2022-09-17)",
+        "notes": "exception — before quest start (2022-09-17)",
         "event_id": 26,
         "before_quest": true
       },
@@ -15375,7 +15400,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-09-17)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-09-17)",
         "event_id": 37,
         "before_quest": true
       },
@@ -15392,7 +15417,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-09-17)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-09-17)",
         "event_id": 33,
         "before_quest": true
       },
@@ -15748,7 +15773,7 @@
         "abroad": false,
         "match_score": 150.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 7,
         "before_quest": true
       },
@@ -15765,7 +15790,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 2,
         "before_quest": true
       },
@@ -15782,7 +15807,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 37,
         "before_quest": true
       },
@@ -15799,7 +15824,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2024-08-24)",
+        "notes": "distance below GM threshold; exception — before quest start (2024-08-24)",
         "event_id": 12,
         "before_quest": true
       },
@@ -15816,7 +15841,7 @@
         "abroad": false,
         "match_score": 226.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 12,
         "before_quest": true
       },
@@ -15833,7 +15858,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 239,
         "before_quest": true
       },
@@ -15850,7 +15875,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 2,
         "before_quest": true
       },
@@ -15867,7 +15892,7 @@
         "abroad": false,
         "match_score": 165.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 35,
         "before_quest": true
       },
@@ -15884,7 +15909,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 37,
         "before_quest": true
       },
@@ -15901,7 +15926,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 2,
         "before_quest": true
       },
@@ -15918,7 +15943,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 7,
         "before_quest": true
       },
@@ -15935,7 +15960,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 44,
         "before_quest": true
       },
@@ -15952,7 +15977,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 111,
         "before_quest": true
       },
@@ -15969,7 +15994,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Silabur-trail-results.pdf",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 86,
         "before_quest": true
       },
@@ -15986,7 +16011,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2024-08-24)",
+        "notes": "exception — before quest start (2024-08-24)",
         "event_id": 98,
         "before_quest": true
       },
@@ -16122,7 +16147,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "borderline 66.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 66.0km (<70; needs ≥4500m D+)",
         "event_id": 182,
         "before_quest": false
       },
@@ -16232,7 +16257,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-09-17)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-09-17)",
         "event_id": 17,
         "before_quest": true
       },
@@ -16249,7 +16274,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "",
-        "notes": "borderline 60.0km (<70; needs \u22654500m D+); exception \u2014 before quest start (2022-09-17)",
+        "notes": "borderline 60.0km (<70; needs ≥4500m D+); exception — before quest start (2022-09-17)",
         "event_id": 29,
         "before_quest": true
       },
@@ -16470,7 +16495,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-KAR-Ultra-Results.pdf",
-        "notes": "borderline 60.0km (<70; needs \u22654500m D+); repeat event (no 2nd point)",
+        "notes": "borderline 60.0km (<70; needs ≥4500m D+); repeat event (no 2nd point)",
         "event_id": 172,
         "before_quest": false
       },
@@ -16487,7 +16512,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "borderline 66.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 66.0km (<70; needs ≥4500m D+)",
         "event_id": 182,
         "before_quest": false
       },
@@ -16563,7 +16588,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-10-14)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-10-14)",
         "event_id": 255,
         "before_quest": true
       },
@@ -16648,7 +16673,7 @@
         "abroad": false,
         "match_score": 134.0,
         "results_url": "",
-        "notes": "weak name match \u2014 review",
+        "notes": "weak name match — review",
         "event_id": 118,
         "before_quest": false
       },
@@ -17191,7 +17216,7 @@
         "abroad": true,
         "match_score": 213.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-UTSG-50-results.pdf",
-        "notes": "borderline 60.0km (<70; needs \u22654500m D+); repeat event (no 2nd point)",
+        "notes": "borderline 60.0km (<70; needs ≥4500m D+); repeat event (no 2nd point)",
         "event_id": 164,
         "before_quest": false
       },
@@ -17233,7 +17258,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "exception \u2014 before quest start (2022-07-16)",
+        "notes": "exception — before quest start (2022-07-16)",
         "event_id": 17,
         "before_quest": true
       },
@@ -17250,7 +17275,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "",
-        "notes": "borderline 60.0km (<70; needs \u22654500m D+); exception \u2014 before quest start (2022-07-16)",
+        "notes": "borderline 60.0km (<70; needs ≥4500m D+); exception — before quest start (2022-07-16)",
         "event_id": 29,
         "before_quest": true
       },
@@ -17267,7 +17292,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2022-07-16)",
+        "notes": "exception — before quest start (2022-07-16)",
         "event_id": 37,
         "before_quest": true
       },
@@ -17284,7 +17309,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "exception \u2014 before quest start (2022-07-16)",
+        "notes": "exception — before quest start (2022-07-16)",
         "event_id": 17,
         "before_quest": true
       },
@@ -17301,7 +17326,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "exception \u2014 before quest start (2022-07-16)",
+        "notes": "exception — before quest start (2022-07-16)",
         "event_id": 17,
         "before_quest": true
       },
@@ -17454,7 +17479,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-KAR-Ultra-Results.pdf",
-        "notes": "borderline 60.0km (<70; needs \u22654500m D+); repeat event (no 2nd point)",
+        "notes": "borderline 60.0km (<70; needs ≥4500m D+); repeat event (no 2nd point)",
         "event_id": 172,
         "before_quest": false
       },
@@ -17547,7 +17572,7 @@
         "abroad": false,
         "match_score": 125.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-12-09)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-12-09)",
         "event_id": 113,
         "before_quest": true
       },
@@ -17564,7 +17589,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/21653",
-        "notes": "exception \u2014 before quest start (2023-12-09)",
+        "notes": "exception — before quest start (2023-12-09)",
         "event_id": 54,
         "before_quest": true
       },
@@ -17581,7 +17606,7 @@
         "abroad": false,
         "match_score": 161.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-12-09)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-12-09)",
         "event_id": 106,
         "before_quest": true
       },
@@ -17598,7 +17623,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22798",
-        "notes": "exception \u2014 before quest start (2023-12-09)",
+        "notes": "exception — before quest start (2023-12-09)",
         "event_id": 41,
         "before_quest": true
       },
@@ -17878,7 +17903,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20818",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-05-06)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-05-06)",
         "event_id": 15,
         "before_quest": true
       },
@@ -17895,7 +17920,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Bagtit-Ultra-100km-results-Results.pdf",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-05-06)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-05-06)",
         "event_id": 75,
         "before_quest": true
       },
@@ -17912,7 +17937,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20743",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-05-06)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-05-06)",
         "event_id": 13,
         "before_quest": true
       },
@@ -18090,7 +18115,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "exception \u2014 before quest start (2022-07-30)",
+        "notes": "exception — before quest start (2022-07-30)",
         "event_id": 17,
         "before_quest": true
       },
@@ -18277,7 +18302,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-KAR-Ultra-Results.pdf",
-        "notes": "borderline 60.0km (<70; needs \u22654500m D+); repeat event (no 2nd point)",
+        "notes": "borderline 60.0km (<70; needs ≥4500m D+); repeat event (no 2nd point)",
         "event_id": 172,
         "before_quest": false
       },
@@ -18701,7 +18726,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20818",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-05-06)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-05-06)",
         "event_id": 15,
         "before_quest": true
       },
@@ -18913,7 +18938,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "",
-        "notes": "borderline 63.0km (<70; needs \u22654500m D+); exception \u2014 before quest start (2023-11-03)",
+        "notes": "borderline 63.0km (<70; needs ≥4500m D+); exception — before quest start (2023-11-03)",
         "event_id": -168,
         "before_quest": true
       },
@@ -18930,7 +18955,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-9-Dragons-Results-50-50.pdf",
-        "notes": "exception \u2014 before quest start (2023-11-03)",
+        "notes": "exception — before quest start (2023-11-03)",
         "event_id": 77,
         "before_quest": true
       },
@@ -18947,7 +18972,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/21321",
-        "notes": "exception \u2014 before quest start (2023-11-03)",
+        "notes": "exception — before quest start (2023-11-03)",
         "event_id": 52,
         "before_quest": true
       },
@@ -18964,7 +18989,7 @@
         "abroad": false,
         "match_score": 226.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2023-11-03)",
+        "notes": "exception — before quest start (2023-11-03)",
         "event_id": -168,
         "before_quest": true
       },
@@ -18981,7 +19006,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/21321",
-        "notes": "exception \u2014 before quest start (2023-11-03)",
+        "notes": "exception — before quest start (2023-11-03)",
         "event_id": 52,
         "before_quest": true
       },
@@ -19303,7 +19328,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-09-02)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-09-02)",
         "event_id": 37,
         "before_quest": true
       },
@@ -19320,7 +19345,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "exception \u2014 before quest start (2023-09-02)",
+        "notes": "exception — before quest start (2023-09-02)",
         "event_id": 17,
         "before_quest": true
       },
@@ -19337,7 +19362,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2023-09-02)",
+        "notes": "exception — before quest start (2023-09-02)",
         "event_id": 37,
         "before_quest": true
       },
@@ -19354,7 +19379,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "exception \u2014 before quest start (2023-09-02)",
+        "notes": "exception — before quest start (2023-09-02)",
         "event_id": 17,
         "before_quest": true
       },
@@ -19371,7 +19396,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-09-02)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-09-02)",
         "event_id": 29,
         "before_quest": true
       },
@@ -19388,7 +19413,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2023-09-02)",
+        "notes": "distance below GM threshold; exception — before quest start (2023-09-02)",
         "event_id": 111,
         "before_quest": true
       },
@@ -19473,7 +19498,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Mantra-Results.pdf",
-        "notes": "borderline 68.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 68.0km (<70; needs ≥4500m D+)",
         "event_id": 94,
         "before_quest": false
       },
@@ -20041,7 +20066,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20818",
-        "notes": "exception \u2014 before quest start (2025-02-08)",
+        "notes": "exception — before quest start (2025-02-08)",
         "event_id": 15,
         "before_quest": true
       },
@@ -20058,7 +20083,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-MUSPO-50-results.pdf",
-        "notes": "exception \u2014 before quest start (2025-02-08)",
+        "notes": "exception — before quest start (2025-02-08)",
         "event_id": 96,
         "before_quest": true
       },
@@ -20075,7 +20100,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2025-02-08)",
+        "notes": "exception — before quest start (2025-02-08)",
         "event_id": 103,
         "before_quest": true
       },
@@ -20092,7 +20117,7 @@
         "abroad": false,
         "match_score": 134.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2025-02-08)",
+        "notes": "exception — before quest start (2025-02-08)",
         "event_id": 118,
         "before_quest": true
       },
@@ -20109,7 +20134,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2025-02-08)",
+        "notes": "exception — before quest start (2025-02-08)",
         "event_id": 119,
         "before_quest": true
       },
@@ -20177,7 +20202,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Lantau-70-results-70km.pdf",
-        "notes": "elev \u22654500m exception (64.5km on DUV)",
+        "notes": "elev ≥4500m exception (64.5km on DUV)",
         "event_id": 144,
         "before_quest": false
       },
@@ -20397,7 +20422,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Bagtit-Ultra-100km-results-Results.pdf",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2024-03-03)",
+        "notes": "distance below GM threshold; exception — before quest start (2024-03-03)",
         "event_id": 75,
         "before_quest": true
       },
@@ -20414,7 +20439,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2024-03-03)",
+        "notes": "exception — before quest start (2024-03-03)",
         "event_id": 71,
         "before_quest": true
       },
@@ -20431,7 +20456,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Bagtit-Ultra-100km-results-Results.pdf",
-        "notes": "exception \u2014 before quest start (2024-03-03)",
+        "notes": "exception — before quest start (2024-03-03)",
         "event_id": 75,
         "before_quest": true
       },
@@ -20643,7 +20668,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-10-08)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-10-08)",
         "event_id": 37,
         "before_quest": true
       },
@@ -20660,7 +20685,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "",
-        "notes": "borderline 62.0km (<70; needs \u22654500m D+); exception \u2014 before quest start (2022-10-08)",
+        "notes": "borderline 62.0km (<70; needs ≥4500m D+); exception — before quest start (2022-10-08)",
         "event_id": 2,
         "before_quest": true
       },
@@ -20677,7 +20702,7 @@
         "abroad": false,
         "match_score": 208.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2022-10-08)",
+        "notes": "exception — before quest start (2022-10-08)",
         "event_id": 12,
         "before_quest": true
       },
@@ -20694,7 +20719,7 @@
         "abroad": false,
         "match_score": 226.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20533",
-        "notes": "exception \u2014 before quest start (2022-10-08)",
+        "notes": "exception — before quest start (2022-10-08)",
         "event_id": 12,
         "before_quest": true
       },
@@ -20711,7 +20736,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-10-08)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-10-08)",
         "event_id": 239,
         "before_quest": true
       },
@@ -20728,7 +20753,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17726",
-        "notes": "exception \u2014 before quest start (2022-10-08)",
+        "notes": "exception — before quest start (2022-10-08)",
         "event_id": 26,
         "before_quest": true
       },
@@ -20745,7 +20770,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-10-08)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-10-08)",
         "event_id": 28,
         "before_quest": true
       },
@@ -20762,7 +20787,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2022-10-08)",
+        "notes": "exception — before quest start (2022-10-08)",
         "event_id": 182,
         "before_quest": true
       },
@@ -20779,7 +20804,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2022-10-08)",
+        "notes": "exception — before quest start (2022-10-08)",
         "event_id": 37,
         "before_quest": true
       },
@@ -20983,7 +21008,7 @@
         "abroad": false,
         "match_score": 125.0,
         "results_url": "",
-        "notes": "weak name match \u2014 review",
+        "notes": "weak name match — review",
         "event_id": 7,
         "before_quest": false
       },
@@ -21059,7 +21084,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/19023",
-        "notes": "exception \u2014 before quest start (2023-02-11)",
+        "notes": "exception — before quest start (2023-02-11)",
         "event_id": 31,
         "before_quest": true
       },
@@ -21076,7 +21101,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/19890",
-        "notes": "exception \u2014 before quest start (2023-02-11)",
+        "notes": "exception — before quest start (2023-02-11)",
         "event_id": 27,
         "before_quest": true
       },
@@ -21093,7 +21118,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/20818",
-        "notes": "exception \u2014 before quest start (2023-02-11)",
+        "notes": "exception — before quest start (2023-02-11)",
         "event_id": 15,
         "before_quest": true
       },
@@ -21271,7 +21296,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-09-17)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-09-17)",
         "event_id": 17,
         "before_quest": true
       },
@@ -21288,7 +21313,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2022-09-17)",
+        "notes": "distance below GM threshold; exception — before quest start (2022-09-17)",
         "event_id": 37,
         "before_quest": true
       },
@@ -21381,7 +21406,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17291",
-        "notes": "distance below GM threshold; exception \u2014 before quest start (2024-03-02)",
+        "notes": "distance below GM threshold; exception — before quest start (2024-03-02)",
         "event_id": 17,
         "before_quest": true
       },
@@ -21398,7 +21423,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2024-03-02)",
+        "notes": "exception — before quest start (2024-03-02)",
         "event_id": 29,
         "before_quest": true
       },
@@ -21415,7 +21440,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/22447",
-        "notes": "exception \u2014 before quest start (2024-03-02)",
+        "notes": "exception — before quest start (2024-03-02)",
         "event_id": 66,
         "before_quest": true
       },
@@ -21500,7 +21525,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Lantau-70-results-70km.pdf",
-        "notes": "elev \u22654500m exception (64.5km on DUV)",
+        "notes": "elev ≥4500m exception (64.5km on DUV)",
         "event_id": 144,
         "before_quest": false
       },
@@ -21534,7 +21559,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-KAR-Ultra-Results.pdf",
-        "notes": "borderline 60.0km (<70; needs \u22654500m D+); repeat event (no 2nd point)",
+        "notes": "borderline 60.0km (<70; needs ≥4500m D+); repeat event (no 2nd point)",
         "event_id": 172,
         "before_quest": false
       },
@@ -21568,7 +21593,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "",
-        "notes": "borderline 66.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 66.0km (<70; needs ≥4500m D+)",
         "event_id": 182,
         "before_quest": false
       },
@@ -21678,7 +21703,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-9-Dragons-Results-50-50.pdf",
-        "notes": "exception \u2014 before quest start (2025-07-05)",
+        "notes": "exception — before quest start (2025-07-05)",
         "event_id": 77,
         "before_quest": true
       },
@@ -21695,7 +21720,7 @@
         "abroad": false,
         "match_score": 213.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2025-07-05)",
+        "notes": "exception — before quest start (2025-07-05)",
         "event_id": -168,
         "before_quest": true
       },
@@ -21712,7 +21737,7 @@
         "abroad": false,
         "match_score": 183.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-9-Dragons-Results-50-50.pdf",
-        "notes": "exception \u2014 before quest start (2025-07-05)",
+        "notes": "exception — before quest start (2025-07-05)",
         "event_id": 77,
         "before_quest": true
       },
@@ -21729,7 +21754,7 @@
         "abroad": false,
         "match_score": 200.0,
         "results_url": "",
-        "notes": "exception \u2014 before quest start (2025-07-05)",
+        "notes": "exception — before quest start (2025-07-05)",
         "event_id": 7,
         "before_quest": true
       },
@@ -21856,7 +21881,7 @@
         "abroad": true,
         "match_score": 213.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/21445",
-        "notes": "exception \u2014 before quest start (2024-09-14)",
+        "notes": "exception — before quest start (2024-09-14)",
         "event_id": 51,
         "before_quest": true
       },
@@ -21873,7 +21898,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Deep-Japan-Ultra-Results.pdf",
-        "notes": "exception \u2014 before quest start (2024-09-14)",
+        "notes": "exception — before quest start (2024-09-14)",
         "event_id": 91,
         "before_quest": true
       },
@@ -21890,7 +21915,7 @@
         "abroad": true,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2024-Bali-Ultra-Results.pdf",
-        "notes": "exception \u2014 before quest start (2024-09-14)",
+        "notes": "exception — before quest start (2024-09-14)",
         "event_id": 99,
         "before_quest": true
       },
@@ -21924,7 +21949,7 @@
         "abroad": false,
         "match_score": 248.0,
         "results_url": "https://www.asiatrailmaster.com/s/2025-Lantau-70-results-70km.pdf",
-        "notes": "elev \u22654500m exception (64.5km on DUV)",
+        "notes": "elev ≥4500m exception (64.5km on DUV)",
         "event_id": 144,
         "before_quest": false
       },
@@ -22009,7 +22034,7 @@
         "abroad": true,
         "match_score": 183.0,
         "results_url": "https://m.racetimingsolutions.com/rankings/result/17726",
-        "notes": "borderline 60.0km (<70; needs \u22654500m D+)",
+        "notes": "borderline 60.0km (<70; needs ≥4500m D+)",
         "event_id": 26,
         "before_quest": false
       }

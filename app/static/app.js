@@ -331,7 +331,7 @@ const COUNTRY_PALETTE = {
   NEP: { fill: "#7a5a3a", soft: "rgba(122, 90, 58, 0.34)", province: "rgba(122, 90, 58, 0.50)", pin: "#7a5a3a", label: "Nepal" },
   IND: { fill: "#a06830", soft: "rgba(160, 104, 48, 0.34)", province: "rgba(160, 104, 48, 0.50)", pin: "#a06830", label: "India" },
   SGP: { fill: "#c06a4a", soft: "rgba(192, 106, 74, 0.34)", province: "rgba(192, 106, 74, 0.50)", pin: "#c06a4a", label: "Singapore" },
-  LAO: { fill: "#4a8b6a", soft: "rgba(74, 139, 106, 0.34)", province: "rgba(74, 139, 106, 0.50)", pin: "#4a8b6a", label: "Laos" },
+  LAO: { fill: "#5c8a3a", soft: "rgba(92, 138, 58, 0.36)", province: "rgba(92, 138, 58, 0.52)", pin: "#5c8a3a", label: "Laos" },
   MGL: { fill: "#6a5a7a", soft: "rgba(106, 90, 122, 0.32)", province: "rgba(106, 90, 122, 0.48)", pin: "#6a5a7a", label: "Mongolia" },
   BRU: { fill: "#2a6b5a", soft: "rgba(42, 107, 90, 0.34)", province: "rgba(42, 107, 90, 0.50)", pin: "#2a6b5a", label: "Brunei" },
 };
@@ -446,6 +446,7 @@ function buildGeoMap({
 
   const pins = [];
   let delay = 0;
+  const showRaceNames = pinKind === "runner";
   for (const group of buckets.values()) {
     group.forEach((r, i) => {
       const { x, y } = project(r.lat, r.lng, frame);
@@ -453,17 +454,28 @@ function buildGeoMap({
       const px = x + jitter;
       const py = y - jitter * 0.35;
       const cal = pinKind === "runner" ? "runner" : r.calendar;
+      const counts = r.counts !== false && r.source !== "gm_other";
       const titleText = `${r.name} — ${r.place || ""}`;
       const pinColor =
         pinKind === "runner" ? countryStyle(r.country_code).pin : null;
       const pinStyle = pinColor
         ? `--pin-delay:${delay}ms;--pin-color:${pinColor}`
         : `--pin-delay:${delay}ms`;
+      const shortName = escapeHtml(r.short_label || r.name || "");
+      const labelSide = px > frame.w * 0.62 ? "end" : "start";
+      const labelX = labelSide === "end" ? px - 9 : px + 9;
+      const idxNote =
+        counts && r.count_index != null ? `#${r.count_index} ` : "";
+      const nameLabel =
+        showRaceNames && shortName
+          ? `<text class="pin-name${counts ? "" : " is-other"}" x="${labelX.toFixed(1)}" y="${(py + 3.5).toFixed(1)}" text-anchor="${labelSide}">${idxNote}${shortName}</text>`
+          : "";
       pins.push(`
-        <g class="map-pin ${mapPinClass(cal)}${pinColor ? " pin-country" : ""}" style="${pinStyle}" data-race="${escapeHtml(r.name)}" data-country="${escapeHtml(String(r.country_code || "").toUpperCase())}">
+        <g class="map-pin ${mapPinClass(cal)}${pinColor ? " pin-country" : ""}${counts ? "" : " pin-other"}" style="${pinStyle}" data-race="${escapeHtml(r.name)}" data-country="${escapeHtml(String(r.country_code || "").toUpperCase())}">
           <title>${escapeHtml(titleText)}</title>
           <circle class="pin-halo" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="11" />
-          <circle class="pin-dot" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" ${pinColor ? `fill="${pinColor}"` : ""}/>
+          <circle class="pin-dot" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${counts ? 5.5 : 4.2}" ${pinColor ? `fill="${counts ? pinColor : "#fff"}" stroke="${pinColor || "#1a4d7a"}"` : ""}/>
+          ${nameLabel}
         </g>
       `);
       delay = Math.min(delay + 28, 900);
@@ -495,14 +507,18 @@ function buildGeoMap({
           <li><span class="swatch candidate"></span> Candidate</li>
           <li><span class="swatch admin"></span> State / province</li>
         </ul>`
-    : `<ul class="map-legend map-legend-countries" aria-label="Countries raced">
+    : (() => {
+        const hasOther = points.some((r) => r.counts === false || r.source === "gm_other");
+        return `<ul class="map-legend map-legend-countries" aria-label="Countries raced">
           ${activeCodes
             .map((code) => {
               const c = countryStyle(code);
               return `<li><span class="swatch" style="background:${c.pin}"></span>${escapeHtml(c.label)}</li>`;
             })
             .join("")}
+          ${hasOther ? `<li><span class="swatch other-atm"></span> Other ATM</li>` : ""}
         </ul>`;
+      })();
 
   const seaId = `mapSea-${Math.random().toString(36).slice(2, 8)}`;
   return `
@@ -562,12 +578,19 @@ function buildRunnerRaceMap(runner, mapped) {
     calendar: "runner",
     place: r.place || [r.country, r.region].filter(Boolean).join(" · "),
   }));
+  const scored = rows.filter((r) => r.counts && Number.isFinite(r.lat)).length;
+  const other = rows.filter((r) => !r.counts && Number.isFinite(r.lat)).length;
+  const footBits = [
+    `${scored || rows.filter((r) => Number.isFinite(r.lat)).length} scored`,
+    other ? `${other} other ATM` : null,
+    "country + state/province",
+  ].filter(Boolean);
   return buildGeoMap({
     rows,
     title: `${runner.name}'s race map`,
     eyebrow: "Grandmaster geography",
     legend: false,
-    foot: `${rows.filter((r) => Number.isFinite(r.lat)).length} scored GM races · country + state/province`,
+    foot: footBits.join(" · "),
     pinKind: "runner",
     fitPoints: true,
   });
@@ -1000,14 +1023,24 @@ async function openRunner(id) {
       ? `<a href="${escapeHtml(r.rts_url)}" target="_blank" rel="noopener">Stone Age / RTS${r.rts_runner_id ? ` #${escapeHtml(r.rts_runner_id)}` : ""}</a>`
       : "";
   const duvLabel = (() => {
-    if (!r.duv_url) return "";
+    const profiles = Array.isArray(r.duv_profiles) && r.duv_profiles.length
+      ? r.duv_profiles
+      : r.duv_url
+        ? [{ duv_url: r.duv_url, duv_runner_id: r.duv_runner_id, primary: true }]
+        : [];
+    if (!profiles.length) return "";
     const st = String(r.duv_match_status || "");
-    const rid = r.duv_runner_id ? ` #${escapeHtml(r.duv_runner_id)}` : "";
-    let label = "DUV";
-    if (st === "suspect") label = "DUV check";
-    else if (st.startsWith("guess") || st === "review" || st === "ambiguous_close") label = "DUV guess";
-    else if (st.startsWith("verified") || st === "manual") label = "DUV ✓";
-    return `<a class="secondary" href="${escapeHtml(r.duv_url)}" target="_blank" rel="noopener">${label}${rid}</a>`;
+    let base = "DUV";
+    if (st === "suspect") base = "DUV check";
+    else if (st.startsWith("guess") || st === "review" || st === "ambiguous_close") base = "DUV guess";
+    else if (st.startsWith("verified") || st === "manual") base = "DUV ✓";
+    return profiles
+      .map((p, i) => {
+        const rid = p.duv_runner_id ? ` #${escapeHtml(String(p.duv_runner_id))}` : "";
+        const label = i === 0 ? `${base}${rid}` : `DUV alt${rid}`;
+        return `<a class="secondary" href="${escapeHtml(p.duv_url)}" target="_blank" rel="noopener">${label}</a>`;
+      })
+      .join("");
   })();
 
   els.drawerBody.innerHTML = `

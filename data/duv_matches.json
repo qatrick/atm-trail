@@ -723,7 +723,14 @@
         "score": 214.0,
         "reasons": "nat,have_subset,family"
       }
-    ]
+    ],
+    "duv_alt_runner_ids": [
+      "2433456"
+    ],
+    "duv_alt_urls": [
+      "https://statistik.d-u-v.org/getresultperson.php?runner=2433456"
+    ],
+    "notes": "; alt DUV 2433456 holds Vang Vieng Trail 85K"
   },
   "19": {
     "done": true,

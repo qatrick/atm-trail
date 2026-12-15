@@ -10,7 +10,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.runner_races import runner_gm_races, runner_mapped_races  # noqa: E402
+from app.runner_races import (  # noqa: E402
+    runner_duv_profiles,
+    runner_gm_races,
+    runner_mapped_races,
+)
 
 DB = ROOT / "data" / "grandmasters.db"
 APP_STATIC = ROOT / "app" / "static"
@@ -44,6 +48,10 @@ def row_to_runner(
         "duv_runner_id": row["duv_runner_id"],
         "duv_url": row["duv_url"],
         "duv_match_status": row["duv_match_status"],
+        "duv_alt_runner_ids": row["duv_alt_runner_ids"]
+        if "duv_alt_runner_ids" in row.keys()
+        else "",
+        "duv_profiles": runner_duv_profiles(row),
         "quest_started_on": row["quest_started_on"] if "quest_started_on" in row.keys() else "",
         "gm_counted": row["gm_counted"] if "gm_counted" in row.keys() else None,
         "gm_exceptions": row["gm_exceptions"] if "gm_exceptions" in row.keys() else None,

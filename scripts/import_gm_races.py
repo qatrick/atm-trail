@@ -21,6 +21,8 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE runners ADD COLUMN gm_counted INTEGER")
     if "gm_exceptions" not in cols:
         conn.execute("ALTER TABLE runners ADD COLUMN gm_exceptions INTEGER")
+    if "duv_alt_runner_ids" not in cols:
+        conn.execute("ALTER TABLE runners ADD COLUMN duv_alt_runner_ids TEXT")
     conn.executescript(
         """
         CREATE TABLE IF NOT EXISTS gm_races (
@@ -57,16 +59,31 @@ def main() -> None:
     n_rows = 0
     for item in payload:
         rid = item["runner_id"]
+        alt_ids = item.get("duv_alt_runner_ids") or item.get("duv_runner_ids") or []
+        if isinstance(alt_ids, list):
+            # store extras beyond primary runners.duv_runner_id
+            primary = None
+            row = conn.execute(
+                "SELECT duv_runner_id FROM runners WHERE id = ?", (rid,)
+            ).fetchone()
+            if row:
+                primary = str(row[0] or "")
+            extras = [str(x) for x in alt_ids if str(x) and str(x) != primary]
+            alt_json = json.dumps(extras) if extras else None
+        else:
+            alt_json = None
         conn.execute(
             """
             UPDATE runners
-            SET quest_started_on = ?, gm_counted = ?, gm_exceptions = ?
+            SET quest_started_on = ?, gm_counted = ?, gm_exceptions = ?,
+                duv_alt_runner_ids = COALESCE(?, duv_alt_runner_ids)
             WHERE id = ?
             """,
             (
                 item.get("quest_started_on"),
                 item.get("gm_counted"),
                 item.get("gm_exceptions"),
+                alt_json,
                 rid,
             ),
         )

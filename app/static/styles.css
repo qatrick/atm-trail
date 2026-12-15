@@ -298,6 +298,10 @@ html, body {
 .map-legend-countries li {
   font-size: 0.72rem;
 }
+.map-legend .swatch.other-atm {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #5a6b62;
+}
 
 .map-frame {
   padding: 0.35rem 0.75rem 0.35rem;
@@ -378,6 +382,29 @@ html, body {
 .map-pin.pin-candidate .pin-dot { fill: #6b7a70; }
 .map-pin.pin-runner .pin-dot { fill: #1a4d7a; }
 .map-pin.pin-country .pin-dot { fill: var(--pin-color, #1a4d7a); }
+.map-pin.pin-other .pin-dot {
+  fill: #fff;
+  stroke-width: 2;
+  stroke-dasharray: 2.5 1.5;
+  opacity: 0.9;
+}
+.pin-name {
+  fill: rgba(22, 53, 40, 0.88);
+  font-family: var(--font-body), sans-serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.pin-name.is-other {
+  fill: rgba(22, 53, 40, 0.55);
+  font-weight: 600;
+  font-style: italic;
+}
 
 .drawer .season-map {
   margin-top: 1.15rem;

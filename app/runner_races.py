@@ -1,10 +1,11 @@
 """Geocode a grandmaster's race history for map illustration.
 
-Prefer scored GM races (DUV ∩ ATM calendar → gm_races.counts=1). Fall back to
-Hall of Fame profile lines, then RTS / last_race when gm_races are missing.
+Prefer scored GM races (DUV ∩ ATM calendar → gm_races). Map all ATM-matched
+rows (counted + exceptions/repeats); fall back to profile / RTS / last_race.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -39,6 +40,45 @@ def _clean_finish_time(raw: str) -> str:
     return text
 
 
+def short_race_label(name: str) -> str:
+    """Compact pin notation beside the map marker."""
+    s = (name or "").strip()
+    aliases = [
+        (r"(?i)\bv\s*trail\b|vang vieng", "V Trail"),
+        (r"(?i)\bfish\s*n\s*sheep\b", "Fish n Sheep"),
+        (r"(?i)\b9 dragons\b", "9 Dragons"),
+        (r"(?i)\blantau\b", "Lantau 70"),
+        (r"(?i)\bpunisher\b", "Punisher"),
+        (r"(?i)\bgombak\b", "Gombak"),
+        (r"(?i)\bpenang\b", "Penang"),
+        (r"(?i)\bsilabur\b", "Silabur"),
+        (r"(?i)\bkadamaian|\bkar\b", "Kadamaian"),
+        (r"(?i)\bbagtit\b", "Bagtit"),
+        (r"(?i)\bsierra madre\b", "Sierra Madre"),
+        (r"(?i)\bbutm\b|borneo ultra trail marathon", "BUTM"),
+        (r"(?i)\btmbt\b|most beautiful thing", "TMBT"),
+        (r"(?i)\bkalaw\b", "Kalaw"),
+        (r"(?i)\bmu cang chai|\bmcc\b", "MCC"),
+        (r"(?i)\bvietnam mountain|\bvmm\b", "VMM"),
+        (r"(?i)\bdalat\b", "Dalat"),
+        (r"(?i)\bbali trail running|\bbtr\b", "BTR"),
+        (r"(?i)\bbali ultra\b", "Bali Ultra"),
+        (r"(?i)\bhk168\b", "HK168"),
+        (r"(?i)\bsai kung\b", "Sai Kung"),
+        (r"(?i)\bchiang rai\b", "Chiang Rai"),
+    ]
+    for pat, label in aliases:
+        if re.search(pat, s):
+            return label
+    s = re.sub(r"\([^)]*\)", " ", s)
+    s = re.sub(r"\d+(?:\.\d+)?\s*km\b", " ", s, flags=re.I)
+    s = re.sub(r"\s*[:\-–].*$", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    if len(s) > 18:
+        s = s[:16].rstrip() + "…"
+    return s or "Race"
+
+
 def mapped_race(
     *,
     name: str,
@@ -60,6 +100,8 @@ def mapped_race(
     count_index: int | None = None,
     abroad: bool = False,
     notes: str = "",
+    counts: bool = False,
+    before_quest: bool = False,
 ) -> dict:
     resolved = locate_race_name(
         " ".join(filter(None, [name, region])),
@@ -84,6 +126,7 @@ def mapped_race(
     return {
         "name": name,
         "label": name,
+        "short_label": short_race_label(name),
         "raced_on": raced_on,
         "distances": distances,
         "source": source,
@@ -103,6 +146,8 @@ def mapped_race(
         "count_index": count_index,
         "abroad": abroad,
         "notes": notes,
+        "counts": counts,
+        "before_quest": before_quest,
     }
 
 
@@ -113,6 +158,45 @@ def _event_by_id(conn: Any, event_id: int | None) -> Any | None:
         return conn.execute("SELECT * FROM events WHERE id = ?", (event_id,)).fetchone()
     except Exception:
         return None
+
+
+def runner_duv_profiles(row: Any) -> list[dict]:
+    """Primary + alternate DUV person pages for a runner."""
+    out: list[dict] = []
+    primary = str(_col(row, "duv_runner_id") or "").strip()
+    if primary:
+        out.append(
+            {
+                "duv_runner_id": primary,
+                "duv_url": _col(row, "duv_url")
+                or f"https://statistik.d-u-v.org/getresultperson.php?runner={primary}",
+                "primary": True,
+            }
+        )
+    raw_alt = _col(row, "duv_alt_runner_ids") or ""
+    alts: list[str] = []
+    if isinstance(raw_alt, list):
+        alts = [str(x) for x in raw_alt]
+    elif isinstance(raw_alt, str) and raw_alt.strip():
+        try:
+            parsed = json.loads(raw_alt)
+            if isinstance(parsed, list):
+                alts = [str(x) for x in parsed]
+            else:
+                alts = [x.strip() for x in raw_alt.split(",") if x.strip()]
+        except Exception:
+            alts = [x.strip() for x in raw_alt.split(",") if x.strip()]
+    for aid in alts:
+        if not aid or aid == primary:
+            continue
+        out.append(
+            {
+                "duv_runner_id": aid,
+                "duv_url": f"https://statistik.d-u-v.org/getresultperson.php?runner={aid}",
+                "primary": False,
+            }
+        )
+    return out
 
 
 def runner_gm_races(conn: Any, runner_id: int) -> list[dict]:
@@ -153,13 +237,44 @@ def runner_gm_races(conn: Any, runner_id: int) -> list[dict]:
                 "results_url": r["results_url"] or "",
                 "notes": r["notes"] or "",
                 "before_quest": bool(r["before_quest"]),
+                "short_label": short_race_label(r["event_name"] or ""),
             }
         )
     return out
 
 
+def _gm_to_mapped(conn: Any, g: Any) -> dict:
+    ev = _event_by_id(conn, g["event_id"])
+    dist = ""
+    if g["distance_km"] is not None:
+        dist = f"{g['distance_km']:g} km"
+    counts = bool(g["counts"])
+    return mapped_race(
+        name=g["event_name"] or (ev["name"] if ev else ""),
+        raced_on=g["date_start"],
+        distances=dist,
+        source="gm_scored" if counts else "gm_other",
+        finish_time=g["finish_time"] or "",
+        url=g["results_url"] or "",
+        country=(ev["country"] if ev else "") or "",
+        country_code=(g["country_code"] or (ev["country_code"] if ev else "") or ""),
+        region=(ev["region"] if ev else "") or "",
+        locality=_col(ev, "locality") if ev else "",
+        lat=_col(ev, "lat") if ev else None,
+        lng=_col(ev, "lng") if ev else None,
+        atm_event_id=g["event_id"] or (ev["id"] if ev else None),
+        season=_col(ev, "season") if ev else None,
+        calendar=(ev["calendar"] if ev else "") or "",
+        count_index=g["count_index"],
+        abroad=bool(g["abroad"]),
+        notes=g["notes"] or "",
+        counts=counts,
+        before_quest=bool(g["before_quest"]),
+    )
+
+
 def runner_mapped_races(conn: Any, row: Any) -> list[dict]:
-    """Build geocoded race list — scored GM races first when present."""
+    """Build geocoded race list — all ATM-matched gm_races when present."""
     mapped: list[dict] = []
     seen: set[str] = set()
 
@@ -170,14 +285,16 @@ def runner_mapped_races(conn: Any, row: Any) -> list[dict]:
         seen.add(key)
         mapped.append(item)
 
-    # 1) Scored GM races that count toward the ATM card
     try:
         gm_rows = list(
             conn.execute(
                 """
                 SELECT * FROM gm_races
-                WHERE runner_id = ? AND counts = 1
-                ORDER BY count_index, date_start
+                WHERE runner_id = ?
+                ORDER BY
+                  CASE WHEN date_start IS NULL OR date_start = '' THEN 1 ELSE 0 END,
+                  date_start,
+                  count_index
                 """,
                 (row["id"],),
             )
@@ -186,36 +303,12 @@ def runner_mapped_races(conn: Any, row: Any) -> list[dict]:
         gm_rows = []
 
     for g in gm_rows:
-        ev = _event_by_id(conn, g["event_id"])
-        dist = ""
-        if g["distance_km"] is not None:
-            dist = f"{g['distance_km']:g} km"
-        add(
-            mapped_race(
-                name=g["event_name"] or (ev["name"] if ev else ""),
-                raced_on=g["date_start"],
-                distances=dist,
-                source="gm_scored",
-                finish_time=g["finish_time"] or "",
-                url=g["results_url"] or "",
-                country=(ev["country"] if ev else "") or "",
-                country_code=(g["country_code"] or (ev["country_code"] if ev else "") or ""),
-                region=(ev["region"] if ev else "") or "",
-                locality=_col(ev, "locality") if ev else "",
-                lat=_col(ev, "lat") if ev else None,
-                lng=_col(ev, "lng") if ev else None,
-                atm_event_id=g["event_id"] or (ev["id"] if ev else None),
-                season=_col(ev, "season") if ev else None,
-                calendar=(ev["calendar"] if ev else "") or "",
-                count_index=g["count_index"],
-                abroad=bool(g["abroad"]),
-                notes=g["notes"] or "",
-            )
-        )
+        add(_gm_to_mapped(conn, g))
 
     if mapped:
         mapped.sort(
             key=lambda x: (
+                not x.get("counts"),
                 x.get("count_index") is None,
                 x.get("count_index") or 999,
                 x.get("raced_on") or "9999",
@@ -223,7 +316,7 @@ def runner_mapped_races(conn: Any, row: Any) -> list[dict]:
         )
         return mapped
 
-    # 2) Fallback: Hall of Fame profile races
+    # Fallback: Hall of Fame profile races
     for r in conn.execute(
         "SELECT raced_on, label FROM races WHERE runner_id = ? ORDER BY sort_key",
         (row["id"],),
@@ -232,7 +325,6 @@ def runner_mapped_races(conn: Any, row: Any) -> list[dict]:
         name = label.split(" - ", 1)[1].strip() if " - " in label else label
         add(mapped_race(name=name or label, raced_on=r["raced_on"], source="profile"))
 
-    # 3) Fallback: RTS Asia Trail Master Series
     rts_id = _col(row, "rts_runner_id")
     if rts_id:
         try:
