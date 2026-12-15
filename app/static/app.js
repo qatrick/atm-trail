@@ -234,13 +234,22 @@ const REGION_ADMIN_ALIASES = {
   "New Territories": ["North", "Tai Po", "Sai Kung", "Yuen Long"],
   Seoul: ["Seoul"],
   Gangwon: ["Gangwon", "Gangwon-do"],
+  Ulsan: ["Ulsan"],
+  Ulleung: ["Ulleung", "Ulleung-gun", "Ulleungdo"],
   Gandaki: ["Gandaki"],
   Bagmati: ["Bagmati"],
   Karnali: ["Karnali"],
   "Luang Prabang": ["Luang Prabang", "Louangphabang"],
   "Vang Vieng": ["Vientiane", "Viangchan"],
   Shan: ["Shan"],
+  Magway: ["Magway", "Magway Region"],
   Ulaanbaatar: ["Ulaanbaatar", "Ulan Bator"],
+  "Negeri Sembilan": ["Negeri Sembilan"],
+  Camiguin: ["Camiguin"],
+  "Negros Oriental": ["Negros Oriental"],
+  Cebu: ["Cebu"],
+  "Quang Nam": ["Quảng Nam", "Quang Nam"],
+  Fukushima: ["Fukushima"],
 };
 
 async function ensureAsiaBorders() {

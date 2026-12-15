@@ -601,7 +601,7 @@
       },
       {
         "date_start": "2019-02-01",
-        "event_name": "The 9 Dragons Langkawi (50 miles /50 km)",
+        "event_name": "The 9 Dragons Ultra",
         "country_code": "HKG",
         "distance_km": 50.0,
         "finish_time": "",
@@ -612,8 +612,8 @@
         "abroad": true,
         "match_score": 200.0,
         "results_url": "",
-        "notes": "from ATM Hall of Fame profile",
-        "event_id": 7,
+        "notes": "from ATM Hall of Fame profile; renamed from Langkawi calendar match — HK edition",
+        "event_id": null,
         "before_quest": false
       },
       {
@@ -3623,7 +3623,7 @@
       },
       {
         "date_start": "2019-02-01",
-        "event_name": "The 9 Dragons Langkawi (50 miles /50 km)",
+        "event_name": "The 9 Dragons Ultra",
         "country_code": "HKG",
         "distance_km": 50.0,
         "finish_time": "",
@@ -3634,8 +3634,8 @@
         "abroad": true,
         "match_score": 200.0,
         "results_url": "",
-        "notes": "from ATM Hall of Fame profile",
-        "event_id": 7,
+        "notes": "from ATM Hall of Fame profile; renamed from Langkawi calendar match — HK edition",
+        "event_id": null,
         "before_quest": false
       },
       {
@@ -4538,7 +4538,7 @@
       },
       {
         "date_start": "2019-02-01",
-        "event_name": "The 9 Dragons Langkawi (50 miles /50 km)",
+        "event_name": "The 9 Dragons Ultra",
         "country_code": "HKG",
         "distance_km": 50.0,
         "finish_time": "",
@@ -4549,8 +4549,8 @@
         "abroad": true,
         "match_score": 200.0,
         "results_url": "",
-        "notes": "from ATM Hall of Fame profile",
-        "event_id": 7,
+        "notes": "from ATM Hall of Fame profile; renamed from Langkawi calendar match — HK edition",
+        "event_id": null,
         "before_quest": false
       },
       {
@@ -12352,7 +12352,7 @@
       },
       {
         "date_start": "2019-02-02",
-        "event_name": "The 9 Dragons Langkawi (50 miles /50 km)",
+        "event_name": "The 9 Dragons Ultra",
         "country_code": "HKG",
         "distance_km": 130.0,
         "finish_time": "",
@@ -12363,8 +12363,8 @@
         "abroad": true,
         "match_score": 200.0,
         "results_url": "",
-        "notes": "",
-        "event_id": 7,
+        "notes": "renamed from Langkawi calendar match — HK edition",
+        "event_id": null,
         "before_quest": false
       },
       {
@@ -13608,7 +13608,7 @@
       },
       {
         "date_start": "2019-02-01",
-        "event_name": "The 9 Dragons Langkawi (50 miles /50 km)",
+        "event_name": "The 9 Dragons Ultra",
         "country_code": "HKG",
         "distance_km": 50.0,
         "finish_time": "",
@@ -13619,8 +13619,8 @@
         "abroad": true,
         "match_score": 200.0,
         "results_url": "",
-        "notes": "from ATM Hall of Fame profile",
-        "event_id": 7,
+        "notes": "from ATM Hall of Fame profile; renamed from Langkawi calendar match — HK edition",
+        "event_id": null,
         "before_quest": false
       },
       {
@@ -14015,7 +14015,7 @@
       },
       {
         "date_start": "2019-02-01",
-        "event_name": "The 9 Dragons Langkawi (50 miles /50 km)",
+        "event_name": "The 9 Dragons Ultra",
         "country_code": "HKG",
         "distance_km": 50.0,
         "finish_time": "",
@@ -14026,8 +14026,8 @@
         "abroad": true,
         "match_score": 200.0,
         "results_url": "",
-        "notes": "from ATM Hall of Fame profile",
-        "event_id": 7,
+        "notes": "from ATM Hall of Fame profile; renamed from Langkawi calendar match — HK edition",
+        "event_id": null,
         "before_quest": false
       },
       {
@@ -21726,7 +21726,7 @@
       },
       {
         "date_start": "2019-02-02",
-        "event_name": "The 9 Dragons Langkawi (50 miles /50 km)",
+        "event_name": "The 9 Dragons Ultra",
         "country_code": "HKG",
         "distance_km": 130.0,
         "finish_time": "",
@@ -21737,8 +21737,8 @@
         "abroad": false,
         "match_score": 200.0,
         "results_url": "",
-        "notes": "exception — before quest start (2025-07-05)",
-        "event_id": 7,
+        "notes": "exception — before quest start (2025-07-05); renamed from Langkawi calendar match — HK edition",
+        "event_id": null,
         "before_quest": true
       },
       {

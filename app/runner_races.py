@@ -249,6 +249,11 @@ def _gm_to_mapped(conn: Any, g: Any) -> dict:
     if g["distance_km"] is not None:
         dist = f"{g['distance_km']:g} km"
     counts = bool(g["counts"])
+    race_cc = (g["country_code"] or "").strip().upper()
+    ev_cc = ((_col(ev, "country_code") if ev else "") or "").strip().upper()
+    # Prefer race country when the linked calendar event is a different country
+    # (e.g. HK 9 Dragons wrongly matched to Langkawi Malaysia).
+    geo_mismatch = bool(ev and race_cc and ev_cc and race_cc != ev_cc)
     return mapped_race(
         name=g["event_name"] or (ev["name"] if ev else ""),
         raced_on=g["date_start"],
@@ -256,12 +261,12 @@ def _gm_to_mapped(conn: Any, g: Any) -> dict:
         source="gm_scored" if counts else "gm_other",
         finish_time=g["finish_time"] or "",
         url=g["results_url"] or "",
-        country=(ev["country"] if ev else "") or "",
-        country_code=(g["country_code"] or (ev["country_code"] if ev else "") or ""),
-        region=(ev["region"] if ev else "") or "",
-        locality=_col(ev, "locality") if ev else "",
-        lat=_col(ev, "lat") if ev else None,
-        lng=_col(ev, "lng") if ev else None,
+        country="" if geo_mismatch else ((ev["country"] if ev else "") or ""),
+        country_code=race_cc or ev_cc or "",
+        region="" if geo_mismatch else ((ev["region"] if ev else "") or ""),
+        locality="" if geo_mismatch else (_col(ev, "locality") if ev else ""),
+        lat=None if geo_mismatch else (_col(ev, "lat") if ev else None),
+        lng=None if geo_mismatch else (_col(ev, "lng") if ev else None),
         atm_event_id=g["event_id"] or (ev["id"] if ev else None),
         season=_col(ev, "season") if ev else None,
         calendar=(ev["calendar"] if ev else "") or "",

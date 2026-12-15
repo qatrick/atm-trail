@@ -180,7 +180,7 @@
     "name": "Ulju Trail Nine Peaks (125km & 45 km)",
     "country": "South Korea",
     "country_code": "KOR",
-    "region": "",
+    "region": "Ulsan",
     "date_label": "29 October (~S7 → 2021)",
     "date_start": "2021-10-29",
     "distances": "",
@@ -196,8 +196,8 @@
     "source_url": "https://www.asiatrailmaster.com/2022-atm-calendar",
     "raw": "29 October - South Korea - Ulju Trail Nine Peaks (125km & 45 km)",
     "locality": "",
-    "lat": 36.5,
-    "lng": 127.9
+    "lat": 35.54,
+    "lng": 129.31
   },
   {
     "season": 7,
@@ -280,7 +280,7 @@
     "name": "MMTF (100km & 50km)",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "",
+    "region": "Perak",
     "date_label": "26 November (~S7 → 2021)",
     "date_start": "2021-11-26",
     "distances": "",
@@ -296,8 +296,8 @@
     "source_url": "https://www.asiatrailmaster.com/2022-atm-calendar",
     "raw": "26 November - Malaysia - MMTF (100km & 50km)",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 4.8,
+    "lng": 101.0
   },
   {
     "season": 7,
@@ -455,7 +455,7 @@
     "name": "Dalat Ultra Trail (70 km)",
     "country": "Vietnam",
     "country_code": "VIE",
-    "region": "Dalat City",
+    "region": "Lam Dong",
     "date_label": "26 March (~S7 → 2022)",
     "date_start": "2022-03-26",
     "distances": "",
@@ -471,8 +471,8 @@
     "source_url": "https://www.asiatrailmaster.com/2022-atm-calendar",
     "raw": "26 March - Vietnam, Dalat City - Dalat Ultra Trail (70 km)",
     "locality": "",
-    "lat": 16.0,
-    "lng": 107.8
+    "lat": 11.9,
+    "lng": 108.4
   },
   {
     "season": 7,
@@ -630,7 +630,7 @@
     "name": "Cameron Ultra (100 km )",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "Century Pines Resort",
+    "region": "Pahang",
     "date_label": "16 July (~S7 → 2022)",
     "date_start": "2022-07-16",
     "distances": "",
@@ -646,8 +646,8 @@
     "source_url": "https://www.asiatrailmaster.com/2022-atm-calendar",
     "raw": "16 July - Malaysia, Century Pines Resort - Cameron Ultra (100 km )",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 3.8,
+    "lng": 102.4
   },
   {
     "season": 7,
@@ -755,7 +755,7 @@
     "name": "The Punisher (80km)",
     "country": "Philippines",
     "country_code": "PHI",
-    "region": "Babak Samal",
+    "region": "Mindanao",
     "date_label": "13 August (~S7 → 2022)",
     "date_start": "2022-08-13",
     "distances": "",
@@ -771,8 +771,8 @@
     "source_url": "https://www.asiatrailmaster.com/2022-atm-calendar",
     "raw": "13 August - Philippines, Babak Samal - The Punisher (80km)",
     "locality": "",
-    "lat": 12.9,
-    "lng": 121.8
+    "lat": 7.5,
+    "lng": 125.0
   },
   {
     "season": 7,
@@ -780,7 +780,7 @@
     "name": "Jember Hills Classic (70km)",
     "country": "Indonesia",
     "country_code": "INA",
-    "region": "Jember",
+    "region": "East Java",
     "date_label": "21 August (~S7 → 2022)",
     "date_start": "2022-08-21",
     "distances": "",
@@ -795,9 +795,9 @@
     "results_url": "",
     "source_url": "https://www.asiatrailmaster.com/2022-atm-calendar",
     "raw": "21 August - Indonesia, East Java, Jember - Jember Hills Classic (70km)",
-    "locality": "East Java",
-    "lat": -2.5,
-    "lng": 118.0
+    "locality": "",
+    "lat": -7.7,
+    "lng": 112.7
   },
   {
     "season": 7,
@@ -1055,7 +1055,7 @@
     "name": "Ulju Trail 9 Peaks (125km, 45km)",
     "country": "South Korea",
     "country_code": "KOR",
-    "region": "",
+    "region": "Ulsan",
     "date_label": "28 October (~S8 → 2022)",
     "date_start": "2022-10-28",
     "distances": "",
@@ -1071,8 +1071,8 @@
     "source_url": "https://www.asiatrailmaster.com/2023-atm-season-viii-overview",
     "raw": "28 October - South Korea - Ulju Trail 9 Peaks (125km, 45km)",
     "locality": "",
-    "lat": 36.5,
-    "lng": 127.9
+    "lat": 35.54,
+    "lng": 129.31
   },
   {
     "season": 8,
@@ -1080,7 +1080,7 @@
     "name": "MMTF (100km, 50km)",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "",
+    "region": "Perak",
     "date_label": "4 November (~S8 → 2022)",
     "date_start": "2022-11-04",
     "distances": "",
@@ -1096,8 +1096,8 @@
     "source_url": "https://www.asiatrailmaster.com/2023-atm-season-viii-overview",
     "raw": "4 November - Malaysia - MMTF (100km, 50km)",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 4.8,
+    "lng": 101.0
   },
   {
     "season": 8,
@@ -1155,7 +1155,7 @@
     "name": "Siksorogo Lawu Ultra (ATM Championship Final, 77 km)",
     "country": "Indonesia",
     "country_code": "INA",
-    "region": "",
+    "region": "Central Java",
     "date_label": "2 December (~S8 → 2022)",
     "date_start": "2022-12-02",
     "distances": "",
@@ -1171,8 +1171,8 @@
     "source_url": "https://www.asiatrailmaster.com/2023-atm-season-viii-overview",
     "raw": "2 December - Indonesia - Siksorogo Lawu Ultra (ATM Championship Final, 77 km)",
     "locality": "",
-    "lat": -2.5,
-    "lng": 118.0
+    "lat": -7.2,
+    "lng": 110.1
   },
   {
     "season": 8,
@@ -1355,7 +1355,7 @@
     "name": "Koboi Malaya Classic (50km)",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "",
+    "region": "Negeri Sembilan",
     "date_label": "13 May (~S8 → 2023)",
     "date_start": "2023-05-13",
     "distances": "",
@@ -1371,8 +1371,8 @@
     "source_url": "https://www.asiatrailmaster.com/2023-atm-season-viii-overview",
     "raw": "13 May - Malaysia - Koboi Malaya Classic (50km)",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 2.7,
+    "lng": 102.1
   },
   {
     "season": 8,
@@ -1821,8 +1821,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-championship-calendar",
     "raw": "27/28 Jan 2024 - Philippines - Cebu - Danao City Ultra Trail",
     "locality": "",
-    "lat": 12.9,
-    "lng": 121.8
+    "lat": 10.3,
+    "lng": 123.9
   },
   {
     "season": 9,
@@ -1880,7 +1880,7 @@
     "name": "BDUTM",
     "country": "Brunei",
     "country_code": "BRU",
-    "region": "",
+    "region": "Brunei-Muara",
     "date_label": "16/17 Feb 2024",
     "date_start": "2024-02-16",
     "distances": "",
@@ -1896,8 +1896,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-championship-calendar",
     "raw": "16/17 Feb 2024 - Brunei - BDUTM",
     "locality": "",
-    "lat": 4.5,
-    "lng": 114.7
+    "lat": 4.9,
+    "lng": 114.9
   },
   {
     "season": 9,
@@ -1905,7 +1905,7 @@
     "name": "The 9 Dragons Ultra: 50/50 & 50km",
     "country": "Hong Kong",
     "country_code": "HKG",
-    "region": "New Territories",
+    "region": "Lantau",
     "date_label": "16/17 Feb 2024",
     "date_start": "2024-02-16",
     "distances": "",
@@ -1921,8 +1921,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-season-ix-overview",
     "raw": "16/17 Feb 2024 - Hong Kong - New Territories - The 9 Dragons Ultra: 50/50 & 50km",
     "locality": "",
-    "lat": 22.4,
-    "lng": 114.1
+    "lat": 22.27,
+    "lng": 113.95
   },
   {
     "season": 9,
@@ -2080,7 +2080,7 @@
     "name": "Jumla Rara Ultra: 55 km",
     "country": "Nepal",
     "country_code": "NEP",
-    "region": "Jumla &amp; Rara",
+    "region": "Karnali",
     "date_label": "13 Apr 2024",
     "date_start": "2024-04-13",
     "distances": "",
@@ -2096,8 +2096,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-season-ix-overview",
     "raw": "13 Apr 2024 - Nepal - Jumla & Rara - Jumla Rara Ultra: 55 km",
     "locality": "",
-    "lat": 28.4,
-    "lng": 84.1
+    "lat": 29.3,
+    "lng": 82.2
   },
   {
     "season": 10,
@@ -2180,7 +2180,7 @@
     "name": "Tioman 50: 50 km",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "",
+    "region": "Pahang",
     "date_label": "1/2 Jun 2024",
     "date_start": "2024-06-01",
     "distances": "",
@@ -2196,8 +2196,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-season-ix-overview",
     "raw": "1/2 Jun 2024 - Malaysia - Tioman 50: 50 km",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 3.8,
+    "lng": 102.4
   },
   {
     "season": 10,
@@ -2230,7 +2230,7 @@
     "name": "Simpur Ultra: 50km",
     "country": "Brunei",
     "country_code": "BRU",
-    "region": "",
+    "region": "Brunei-Muara",
     "date_label": "8/9 Jun 2024",
     "date_start": "2024-06-08",
     "distances": "",
@@ -2246,8 +2246,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-season-ix-overview",
     "raw": "8/9 Jun 2024 - Brunei - Simpur Ultra: 50km",
     "locality": "",
-    "lat": 4.5,
-    "lng": 114.7
+    "lat": 4.9,
+    "lng": 114.9
   },
   {
     "season": 9,
@@ -2280,7 +2280,7 @@
     "name": "Trail des Lombak",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "",
+    "region": "Negeri Sembilan",
     "date_label": "22/23 Jun 2024",
     "date_start": "2024-06-22",
     "distances": "",
@@ -2296,8 +2296,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-championship-calendar",
     "raw": "22/23 Jun 2024 - Malaysia - Trail des Lombak",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 2.7,
+    "lng": 102.1
   },
   {
     "season": 9,
@@ -2305,7 +2305,7 @@
     "name": "UTSG 50 (50km)",
     "country": "Singapore",
     "country_code": "SGP",
-    "region": "",
+    "region": "Singapore",
     "date_label": "29 Jun 2024",
     "date_start": "2024-06-29",
     "distances": "",
@@ -2330,7 +2330,7 @@
     "name": "Mantra 116 (116km & 65km)",
     "country": "Indonesia",
     "country_code": "INA",
-    "region": "Malang",
+    "region": "East Java",
     "date_label": "6 Jul 2024",
     "date_start": "2024-07-06",
     "distances": "",
@@ -2346,8 +2346,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-season-ix-overview",
     "raw": "6 Jul 2024 - Indonesia - Malang - Mantra 116 (116km & 65km)",
     "locality": "",
-    "lat": -2.5,
-    "lng": 118.0
+    "lat": -7.7,
+    "lng": 112.7
   },
   {
     "season": 10,
@@ -2455,7 +2455,7 @@
     "name": "Bali Ultra: 100km & 50km",
     "country": "Indonesia",
     "country_code": "INA",
-    "region": "Kintamani",
+    "region": "Bali",
     "date_label": "3 Aug 2024",
     "date_start": "2024-08-03",
     "distances": "",
@@ -2471,8 +2471,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-season-ix-overview",
     "raw": "3 Aug 2024 - Indonesia - Kintamani - Bali Ultra: 100km & 50km",
     "locality": "",
-    "lat": -2.5,
-    "lng": 118.0
+    "lat": -8.4,
+    "lng": 115.2
   },
   {
     "season": 9,
@@ -3305,7 +3305,7 @@
     "name": "Pulag Ultra Trail : 132km / 65km",
     "country": "Philippines",
     "country_code": "PHI",
-    "region": "",
+    "region": "Luzon",
     "date_label": "21/22 February 2025",
     "date_start": "2025-02-21",
     "distances": "",
@@ -3321,8 +3321,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-championship-calendar",
     "raw": "21/22 February 2025 - Philippines - Pulag Ultra Trail : 132km / 65km",
     "locality": "",
-    "lat": 12.9,
-    "lng": 121.8
+    "lat": 15.5,
+    "lng": 121.0
   },
   {
     "season": 10,
@@ -4005,7 +4005,7 @@
     "name": "Mount Popa Jungle Trail Run : 50km",
     "country": "Myanmar",
     "country_code": "MYA",
-    "region": "",
+    "region": "Magway",
     "date_label": "21 June 2025",
     "date_start": "2025-06-21",
     "distances": "",
@@ -4021,8 +4021,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-championship-calendar",
     "raw": "21 June 2025 - Myanmar - Mount Popa Jungle Trail Run : 50km",
     "locality": "",
-    "lat": 21.9,
-    "lng": 96.0
+    "lat": 20.15,
+    "lng": 95.05
   },
   {
     "season": 10,
@@ -4080,7 +4080,7 @@
     "name": "UTSG 50 : 50km",
     "country": "Singapore",
     "country_code": "SGP",
-    "region": "",
+    "region": "Singapore",
     "date_label": "29 June 2025",
     "date_start": "2025-06-29",
     "distances": "",
@@ -4105,7 +4105,7 @@
     "name": "Mantra 116",
     "country": "Indonesia",
     "country_code": "INA",
-    "region": "",
+    "region": "East Java",
     "date_label": "5 July 2025",
     "date_start": "2025-07-05",
     "distances": "116km/68km",
@@ -4121,8 +4121,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-championship-calendar",
     "raw": "5 July 2025 - Indonesia - Mantra 116 - 116km/68km",
     "locality": "",
-    "lat": -2.5,
-    "lng": 118.0
+    "lat": -7.7,
+    "lng": 112.7
   },
   {
     "season": 10,
@@ -4130,7 +4130,7 @@
     "name": "Mantra 116 : 116km/68km",
     "country": "Indonesia",
     "country_code": "INA",
-    "region": "",
+    "region": "East Java",
     "date_label": "5 July 2025",
     "date_start": "2025-07-05",
     "distances": "",
@@ -4146,8 +4146,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-championship-calendar",
     "raw": "5 July 2025 - Indonesia - Mantra 116 : 116km/68km",
     "locality": "",
-    "lat": -2.5,
-    "lng": 118.0
+    "lat": -7.7,
+    "lng": 112.7
   },
   {
     "season": 10,
@@ -4205,7 +4205,7 @@
     "name": "Ulleungdon 50 : 50km",
     "country": "South Korea",
     "country_code": "KOR",
-    "region": "",
+    "region": "Ulleung",
     "date_label": "13 July 2025",
     "date_start": "2025-07-13",
     "distances": "",
@@ -4221,8 +4221,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-championship-calendar",
     "raw": "13 July 2025 - South Korea - Ulleungdon 50 : 50km",
     "locality": "",
-    "lat": 36.5,
-    "lng": 127.9
+    "lat": 37.48,
+    "lng": 130.9
   },
   {
     "season": 10,
@@ -4530,7 +4530,7 @@
     "name": "Himalaya Sports Transnaning Ultra Challenge : 100km / 68km",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "",
+    "region": "Negeri Sembilan",
     "date_label": "19 September 2025",
     "date_start": "2025-09-19",
     "distances": "",
@@ -4546,8 +4546,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-championship-calendar",
     "raw": "19 September 2025 - Malaysia - Himalaya Sports Transnaning Ultra Challenge : 100km / 68km",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 2.7,
+    "lng": 102.1
   },
   {
     "season": 10,
@@ -4555,7 +4555,7 @@
     "name": "Santa Cruz Trail Ultra : 75km",
     "country": "Philippines",
     "country_code": "PHI",
-    "region": "",
+    "region": "Mindanao",
     "date_label": "27/28 September 2025",
     "date_start": "2025-09-27",
     "distances": "",
@@ -4571,8 +4571,8 @@
     "source_url": "https://www.asiatrailmaster.com/2024-atm-championship-calendar",
     "raw": "27/28 September 2025 - Philippines - Santa Cruz Trail Ultra : 75km",
     "locality": "",
-    "lat": 12.9,
-    "lng": 121.8
+    "lat": 7.5,
+    "lng": 125.0
   },
   {
     "season": 10,
@@ -5205,7 +5205,7 @@
     "name": "Vietnam Trail Marathon",
     "country": "Vietnam",
     "country_code": "VIE",
-    "region": "",
+    "region": "Lam Dong",
     "date_label": "31 Jan 26",
     "date_start": "2026-01-31",
     "distances": "70km",
@@ -5221,8 +5221,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "31 Jan 26 - Vietnam - Vietnam Trail Marathon - 70km",
     "locality": "",
-    "lat": 16.0,
-    "lng": 107.8
+    "lat": 11.9,
+    "lng": 108.4
   },
   {
     "season": 11,
@@ -5230,7 +5230,7 @@
     "name": "Vietnam Trail Marathon",
     "country": "Vietnam",
     "country_code": "VIE",
-    "region": "",
+    "region": "Lam Dong",
     "date_label": "31 Jan 26",
     "date_start": "2026-01-31",
     "distances": "70km",
@@ -5246,8 +5246,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "31 Jan 26 - Vietnam - Vietnam Trail Marathon - 70km",
     "locality": "",
-    "lat": 16.0,
-    "lng": 107.8
+    "lat": 11.9,
+    "lng": 108.4
   },
   {
     "season": 10,
@@ -5455,7 +5455,7 @@
     "name": "Brah Yang Trail Summit",
     "country": "Vietnam",
     "country_code": "VIE",
-    "region": "",
+    "region": "Quang Nam",
     "date_label": "5 Mar 26",
     "date_start": "2026-03-05",
     "distances": "100 Miles / 100km / 70km",
@@ -5471,8 +5471,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "5 Mar 26 - Vietnam - Brah Yang Trail Summit - 100 Miles / 100km / 70km",
     "locality": "",
-    "lat": 16.0,
-    "lng": 107.8
+    "lat": 15.6,
+    "lng": 108.1
   },
   {
     "season": 11,
@@ -5480,7 +5480,7 @@
     "name": "Brah Yang Trail Summit",
     "country": "Vietnam",
     "country_code": "VIE",
-    "region": "",
+    "region": "Quang Nam",
     "date_label": "6 Mar 26",
     "date_start": "2026-03-06",
     "distances": "100km / 50km",
@@ -5496,8 +5496,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "6 Mar 26 - Vietnam - Brah Yang Trail Summit - 100km / 50km",
     "locality": "",
-    "lat": 16.0,
-    "lng": 107.8
+    "lat": 15.6,
+    "lng": 108.1
   },
   {
     "season": 10,
@@ -5780,7 +5780,7 @@
     "name": "Danao City International Ultra Trail",
     "country": "Philippines",
     "country_code": "PHI",
-    "region": "",
+    "region": "Cebu",
     "date_label": "18 Apr 26",
     "date_start": "2026-04-18",
     "distances": "100km",
@@ -5796,8 +5796,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "18 Apr 26 - Philippines - Danao City International Ultra Trail - 100km",
     "locality": "",
-    "lat": 12.9,
-    "lng": 121.8
+    "lat": 10.3,
+    "lng": 123.9
   },
   {
     "season": 11,
@@ -5905,7 +5905,7 @@
     "name": "Philippine Mountain Trail Festival (H1)",
     "country": "Philippines",
     "country_code": "PHI",
-    "region": "",
+    "region": "Luzon",
     "date_label": "1 May 26",
     "date_start": "2026-05-01",
     "distances": "100 Miles / 60km",
@@ -5921,8 +5921,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "1 May 26 - Philippines - Philippine Mountain Trail Festival (H1) - 100 Miles / 60km",
     "locality": "",
-    "lat": 12.9,
-    "lng": 121.8
+    "lat": 15.5,
+    "lng": 121.0
   },
   {
     "season": 11,
@@ -6030,7 +6030,7 @@
     "name": "Zamboanguita Mountain Trail",
     "country": "Philippines",
     "country_code": "PHI",
-    "region": "",
+    "region": "Negros Oriental",
     "date_label": "9 May 26",
     "date_start": "2026-05-09",
     "distances": "70km",
@@ -6046,8 +6046,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "9 May 26 - Philippines - Zamboanguita Mountain Trail - 70km",
     "locality": "",
-    "lat": 12.9,
-    "lng": 121.8
+    "lat": 9.3,
+    "lng": 123.3
   },
   {
     "season": 11,
@@ -6180,7 +6180,7 @@
     "name": "Deep Japan Ultra",
     "country": "Japan",
     "country_code": "JPN",
-    "region": "",
+    "region": "Fukushima",
     "date_label": "26 Jun 26",
     "date_start": "2026-06-26",
     "distances": "100 Miles / 80km",
@@ -6196,8 +6196,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "26 Jun 26 - Japan - Deep Japan Ultra - 100 Miles / 80km",
     "locality": "",
-    "lat": 36.2,
-    "lng": 138.3
+    "lat": 37.4,
+    "lng": 140.4
   },
   {
     "season": 11,
@@ -6205,7 +6205,7 @@
     "name": "Deep Japan Ultra",
     "country": "Japan",
     "country_code": "JPN",
-    "region": "",
+    "region": "Fukushima",
     "date_label": "26 Jun 26",
     "date_start": "2026-06-26",
     "distances": "100 Miles / 80km",
@@ -6221,8 +6221,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "26 Jun 26 - Japan - Deep Japan Ultra - 100 Miles / 80km",
     "locality": "",
-    "lat": 36.2,
-    "lng": 138.3
+    "lat": 37.4,
+    "lng": 140.4
   },
   {
     "season": 11,
@@ -6230,7 +6230,7 @@
     "name": "Mantra 116",
     "country": "Indonesia",
     "country_code": "INA",
-    "region": "",
+    "region": "East Java",
     "date_label": "4 Jul 26",
     "date_start": "2026-07-04",
     "distances": "116km/68km",
@@ -6246,8 +6246,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "4 Jul 26 - Indonesia - Mantra 116 - 116km/68km",
     "locality": "",
-    "lat": -2.5,
-    "lng": 118.0
+    "lat": -7.7,
+    "lng": 112.7
   },
   {
     "season": 11,
@@ -6255,7 +6255,7 @@
     "name": "Mantra 116",
     "country": "Indonesia",
     "country_code": "INA",
-    "region": "",
+    "region": "East Java",
     "date_label": "4 Jul 26",
     "date_start": "2026-07-04",
     "distances": "116km / 68km",
@@ -6271,8 +6271,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "4 Jul 26 - Indonesia - Mantra 116 - 116km / 68km",
     "locality": "",
-    "lat": -2.5,
-    "lng": 118.0
+    "lat": -7.7,
+    "lng": 112.7
   },
   {
     "season": 11,
@@ -6355,7 +6355,7 @@
     "name": "Camiguin Island Trail",
     "country": "Philippines",
     "country_code": "PHI",
-    "region": "",
+    "region": "Camiguin",
     "date_label": "18 Jul 26",
     "date_start": "2026-07-18",
     "distances": "70km",
@@ -6371,8 +6371,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "18 Jul 26 - Philippines - Camiguin Island Trail - 70km",
     "locality": "",
-    "lat": 12.9,
-    "lng": 121.8
+    "lat": 9.2,
+    "lng": 124.7
   },
   {
     "season": 11,
@@ -6380,7 +6380,7 @@
     "name": "Himalaya Sports Tampin Transnaning Ultra",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "",
+    "region": "Negeri Sembilan",
     "date_label": "24 Jul 26",
     "date_start": "2026-07-24",
     "distances": "102km /68km",
@@ -6396,8 +6396,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "24 Jul 26 - Malaysia - Himalaya Sports Tampin Transnaning Ultra - 102km /68km",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 2.7,
+    "lng": 102.1
   },
   {
     "season": 11,
@@ -6530,7 +6530,7 @@
     "name": "A1 Philippines",
     "country": "Philippines",
     "country_code": "PHI",
-    "region": "",
+    "region": "Mindanao",
     "date_label": "22 Aug 26",
     "date_start": "2026-08-22",
     "distances": "100 Miles / 50 MIles",
@@ -6546,8 +6546,8 @@
     "source_url": "https://www.asiatrailmaster.com/s11-overview",
     "raw": "22 Aug 26 - Philippines - A1 Philippines - 100 Miles / 50 MIles",
     "locality": "",
-    "lat": 12.9,
-    "lng": 121.8
+    "lat": 7.5,
+    "lng": 125.0
   },
   {
     "season": 11,
@@ -7205,7 +7205,7 @@
     "name": "DASAL XII",
     "country": "Philippines",
     "country_code": "PHI",
-    "region": "Marilog",
+    "region": "Mindanao",
     "date_label": "07 November 2026",
     "date_start": "2026-11-07",
     "distances": "80km",
@@ -7221,8 +7221,8 @@
     "source_url": "https://www.asiatrailmaster.com/atm-calendar-database",
     "raw": "{\"date\": \"07 November 2026\", \"date_sort\": \"2026-11-07\", \"is_past\": true, \"country\": \"PHI\", \"name\": \"DASAL XII\", \"location\": \"Marilog\", \"type\": \"Grandmaster Quest\", \"races\": \"80km\", \"announcement\": \"https://www.asiatrailmaster.com/0811-gm-only-dasal-phi\", \"report\": \"https://www.asiatrailmaster.com/news/2026/11/9/jevie-cagatin-and-mia-revilla-strongest-in-dasal\", \"results\": \"\"}",
     "locality": "",
-    "lat": 12.9,
-    "lng": 121.8
+    "lat": 7.5,
+    "lng": 125.0
   },
   {
     "season": 12,
@@ -7430,7 +7430,7 @@
     "name": "Trail des Lenggeng",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "Lenggeng",
+    "region": "Selangor",
     "date_label": "28 November 2026",
     "date_start": "2026-11-28",
     "distances": "70km",
@@ -7446,8 +7446,8 @@
     "source_url": "https://www.asiatrailmaster.com/atm-calendar-database",
     "raw": "{\"date\": \"28 November 2026\", \"date_sort\": \"2026-11-28\", \"is_past\": false, \"country\": \"MAS\", \"name\": \"Trail des Lenggeng\", \"location\": \"Lenggeng\", \"type\": \"Grandmaster Quest\", \"races\": \"70km\", \"announcement\": \"\", \"report\": \"\", \"results\": \"\"}",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 3.3,
+    "lng": 101.5
   },
   {
     "season": 12,
@@ -7455,7 +7455,7 @@
     "name": "Lurntsu Summit",
     "country": "India",
     "country_code": "IND",
-    "region": "Deolsari Forest",
+    "region": "Uttarakhand",
     "date_label": "05 December 2026",
     "date_start": "2026-12-05",
     "distances": "42km",
@@ -7471,7 +7471,7 @@
     "source_url": "https://www.asiatrailmaster.com/atm-calendar-database",
     "raw": "{\"date\": \"05 December 2026\", \"date_sort\": \"2026-12-05\", \"is_past\": false, \"country\": \"IND\", \"name\": \"Lurntsu Summit\", \"location\": \"Deolsari Forest\", \"type\": \"Candidate Race\", \"races\": \"42km\", \"announcement\": \"https://www.asiatrailmaster.com/news/2026/5/26/lurntsu?rq=lurnts\", \"report\": \"\", \"results\": \"\"}",
     "locality": "",
-    "lat": 22.0,
+    "lat": 30.1,
     "lng": 79.0
   },
   {
@@ -8555,7 +8555,7 @@
     "name": "UTSG",
     "country": "Singapore",
     "country_code": "SGP",
-    "region": "",
+    "region": "Singapore",
     "date_label": "05 June 2027",
     "date_start": "2027-06-05",
     "distances": "85km",
@@ -8580,7 +8580,7 @@
     "name": "UTSG",
     "country": "Singapore",
     "country_code": "SGP",
-    "region": "Sngapore",
+    "region": "Singapore",
     "date_label": "06 June 2027",
     "date_start": "2027-06-06",
     "distances": "65km",
@@ -8595,7 +8595,7 @@
     "results_url": "",
     "source_url": "https://www.asiatrailmaster.com/atm-calendar-database",
     "raw": "{\"date\": \"06 June 2027\", \"date_sort\": \"2027-06-06\", \"is_past\": false, \"country\": \"SGP\", \"name\": \"UTSG\", \"location\": \"Sngapore\", \"type\": \"Championship Qualifier\", \"races\": \"65km\", \"announcement\": \"https://www.asiatrailmaster.com/2906-utsg-50-sin\", \"report\": \"\", \"results\": \"\"}",
-    "locality": "",
+    "locality": "Sngapore",
     "lat": 1.35,
     "lng": 103.82
   },
@@ -8705,7 +8705,7 @@
     "name": "Trail des Gombak",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "Gombak",
+    "region": "Selangor",
     "date_label": "19 June 2027",
     "date_start": "2027-06-19",
     "distances": "100km/50km",
@@ -8721,8 +8721,8 @@
     "source_url": "https://www.asiatrailmaster.com/atm-calendar-database",
     "raw": "{\"date\": \"19 June 2027\", \"date_sort\": \"2027-06-19\", \"is_past\": false, \"country\": \"MAS\", \"name\": \"Trail des Gombak\", \"location\": \"Gombak\", \"type\": \"Championship Qualifier\", \"races\": \"100km/50km\", \"announcement\": \"\", \"report\": \"\", \"results\": \"\"}",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 3.3,
+    "lng": 101.5
   },
   {
     "season": 12,
@@ -8730,7 +8730,7 @@
     "name": "Trail des Gombak",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "Gombak",
+    "region": "Selangor",
     "date_label": "19 June 2027",
     "date_start": "2027-06-19",
     "distances": "100km",
@@ -8746,8 +8746,8 @@
     "source_url": "https://www.asiatrailmaster.com/atm-calendar-database",
     "raw": "{\"date\": \"19 June 2027\", \"date_sort\": \"2027-06-19\", \"is_past\": false, \"country\": \"MAS\", \"name\": \"Trail des Gombak\", \"location\": \"Gombak\", \"type\": \"Grandmaster Quest\", \"races\": \"100km\", \"announcement\": \"\", \"report\": \"\", \"results\": \"\"}",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 3.3,
+    "lng": 101.5
   },
   {
     "season": 12,
@@ -8830,7 +8830,7 @@
     "name": "Akha Trail",
     "country": "Thailand",
     "country_code": "THA",
-    "region": "Ban Pha Hee",
+    "region": "Chiang Rai",
     "date_label": "31 July 2027",
     "date_start": "2027-07-31",
     "distances": "80km",
@@ -8846,8 +8846,8 @@
     "source_url": "https://www.asiatrailmaster.com/atm-calendar-database",
     "raw": "{\"date\": \"31 July 2027\", \"date_sort\": \"2027-07-31\", \"is_past\": false, \"country\": \"THA\", \"name\": \"Akha Trail\", \"location\": \"Ban Pha Hee\", \"type\": \"Championship Qualifier\", \"races\": \"80km\", \"announcement\": \"\", \"report\": \"\", \"results\": \"\"}",
     "locality": "",
-    "lat": 15.9,
-    "lng": 100.9
+    "lat": 19.9,
+    "lng": 99.8
   },
   {
     "season": 12,
@@ -8855,7 +8855,7 @@
     "name": "Akha Trail",
     "country": "Thailand",
     "country_code": "THA",
-    "region": "Ban Pha Hee",
+    "region": "Chiang Rai",
     "date_label": "31 July 2027",
     "date_start": "2027-07-31",
     "distances": "80km",
@@ -8871,8 +8871,8 @@
     "source_url": "https://www.asiatrailmaster.com/atm-calendar-database",
     "raw": "{\"date\": \"31 July 2027\", \"date_sort\": \"2027-07-31\", \"is_past\": false, \"country\": \"THA\", \"name\": \"Akha Trail\", \"location\": \"Ban Pha Hee\", \"type\": \"Grandmaster Quest\", \"races\": \"80km\", \"announcement\": \"\", \"report\": \"\", \"results\": \"\"}",
     "locality": "",
-    "lat": 15.9,
-    "lng": 100.9
+    "lat": 19.9,
+    "lng": 99.8
   },
   {
     "season": 12,
@@ -9080,7 +9080,7 @@
     "name": "Tunggul Melati Trail",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "Sepang",
+    "region": "Selangor",
     "date_label": "18 September 2027",
     "date_start": "2027-09-18",
     "distances": "60km",
@@ -9096,8 +9096,8 @@
     "source_url": "https://www.asiatrailmaster.com/atm-calendar-database",
     "raw": "{\"date\": \"18 September 2027\", \"date_sort\": \"2027-09-18\", \"is_past\": false, \"country\": \"MAS\", \"name\": \"Tunggul Melati Trail\", \"location\": \"Sepang\", \"type\": \"Championship Qualifier\", \"races\": \"60km\", \"announcement\": \"\", \"report\": \"\", \"results\": \"\"}",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 3.3,
+    "lng": 101.5
   },
   {
     "season": 12,
@@ -9105,7 +9105,7 @@
     "name": "Tunggul Melati Trail",
     "country": "Malaysia",
     "country_code": "MAS",
-    "region": "Sepang",
+    "region": "Selangor",
     "date_label": "18 September 2027",
     "date_start": "2027-09-18",
     "distances": "100km",
@@ -9121,8 +9121,8 @@
     "source_url": "https://www.asiatrailmaster.com/atm-calendar-database",
     "raw": "{\"date\": \"18 September 2027\", \"date_sort\": \"2027-09-18\", \"is_past\": false, \"country\": \"MAS\", \"name\": \"Tunggul Melati Trail\", \"location\": \"Sepang\", \"type\": \"Grandmaster Quest\", \"races\": \"100km\", \"announcement\": \"\", \"report\": \"\", \"results\": \"\"}",
     "locality": "",
-    "lat": 4.2,
-    "lng": 109.5
+    "lat": 3.3,
+    "lng": 101.5
   },
   {
     "season": 12,

@@ -116,6 +116,9 @@ ADMIN_COORDS: dict[str, dict[str, tuple[float, float]]] = {
         "Ifugao": (16.8, 121.1),
         "Nueva Vizcaya": (16.3, 121.1),
         "Metro Manila": (14.6, 121.0),
+        "Cebu": (10.3, 123.9),
+        "Negros Oriental": (9.3, 123.3),
+        "Camiguin": (9.2, 124.7),
     },
     "MAS": {
         "Sabah": (5.4, 117.0),
@@ -153,6 +156,8 @@ ADMIN_COORDS: dict[str, dict[str, tuple[float, float]]] = {
         "Quang Ninh": (21.3, 107.4),
         "Hanoi": (21.0, 105.85),
         "Ho Chi Minh": (10.8, 106.7),
+        "Quang Nam": (15.6, 108.1),
+        "Da Nang": (16.05, 108.2),
     },
     "THA": {
         "Chiang Mai": (18.8, 98.98),
@@ -175,6 +180,8 @@ ADMIN_COORDS: dict[str, dict[str, tuple[float, float]]] = {
         "Nagano": (36.2, 138.2),
         "Hyogo": (34.7, 134.9),
         "Tokyo": (35.7, 139.7),
+        "Fukushima": (37.4, 140.4),
+        "Tochigi": (36.7, 139.8),
     },
     "HKG": {
         "Hong Kong Island": (22.27, 114.17),
@@ -200,6 +207,7 @@ ADMIN_COORDS: dict[str, dict[str, tuple[float, float]]] = {
         "Mandalay": (21.97, 96.08),
         "Yangon": (16.8, 96.15),
         "Kalaw": (20.63, 96.57),
+        "Magway": (20.15, 95.05),
     },
     "IND": {
         "Karnataka": (15.3, 75.7),
@@ -211,6 +219,8 @@ ADMIN_COORDS: dict[str, dict[str, tuple[float, float]]] = {
         "Seoul": (37.57, 126.98),
         "Gangwon": (37.8, 128.2),
         "Gyeonggi": (37.4, 127.3),
+        "Ulsan": (35.54, 129.31),
+        "Ulleung": (37.48, 130.9),
     },
     "MGL": {
         "Ulaanbaatar": (47.92, 106.92),
@@ -223,6 +233,8 @@ ADMIN_COORDS: dict[str, dict[str, tuple[float, float]]] = {
     },
     "BRU": {
         "Brunei-Muara": (4.9, 114.9),
+        "Tutong": (4.8, 114.65),
+        "Belait": (4.5, 114.3),
     },
     "SGP": {
         "Singapore": (1.35, 103.82),
@@ -302,6 +314,47 @@ ADMIN_ALIASES: dict[str, str] = {
     "al ula": "Al Ula",
     "chittagong": "Chittagong",
     "chittagong hill": "Chittagong",
+    # Locality / venue blobs scraped as "region"
+    "century pines resort": "Pahang",
+    "cameron": "Pahang",
+    "cameron highlands": "Pahang",
+    "lenggeng": "Selangor",
+    "gombak": "Selangor",
+    "sepang": "Selangor",
+    "jember": "East Java",
+    "malang": "East Java",
+    "kintamani": "Bali",
+    "babak samal": "Mindanao",
+    "samal": "Mindanao",
+    "marilog": "Mindanao",
+    "cebu": "Cebu",
+    "danao": "Cebu",
+    "sngapore": "Singapore",
+    "singapore": "Singapore",
+    "ban pha hee": "Chiang Rai",
+    "pha hee": "Chiang Rai",
+    "deolsari forest": "Uttarakhand",
+    "deolsari": "Uttarakhand",
+    "jumla & rara": "Karnali",
+    "jumla &amp; rara": "Karnali",
+    "rara": "Karnali",
+    "ulju": "Ulsan",
+    "ulleung": "Ulleung",
+    "ulleungdo": "Ulleung",
+    "ulleungdon": "Ulleung",
+    "tioman": "Pahang",
+    "tampin": "Negeri Sembilan",
+    "transnaning": "Negeri Sembilan",
+    "lombak": "Negeri Sembilan",
+    "lawu": "Central Java",
+    "siksorogo": "Central Java",
+    "mount popa": "Magway",
+    "popa": "Magway",
+    "pulag": "Luzon",
+    "camiguin": "Camiguin",
+    "zamboanguita": "Negros Oriental",
+    "brah yang": "Quang Nam",
+    "deep japan": "Fukushima",
 }
 
 # Locality / venue phrases → (country_code, admin)
@@ -313,16 +366,23 @@ PLACE_HINTS: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\bpenang\b", re.I), "MAS", "Penang"),
     (re.compile(r"\bgombak\b|\blenggeng\b", re.I), "MAS", "Selangor"),
     (re.compile(r"\bmerapoh\b|\btaman negara\b", re.I), "MAS", "Pahang"),
-    (re.compile(r"\bselama\b|\bcentury pines\b|\bbaling\b", re.I), "MAS", "Perak"),
+    (re.compile(r"\bselama\b|\bbaling\b", re.I), "MAS", "Perak"),
+    (re.compile(r"\bcameron\b|\bcentury pines\b", re.I), "MAS", "Pahang"),
     (re.compile(r"\bsepang\b|\btunggul melati\b", re.I), "MAS", "Selangor"),
-    (re.compile(r"\bperak ultra\b", re.I), "MAS", "Perak"),
-    (re.compile(r"\bpahang eco\b", re.I), "MAS", "Pahang"),
+    (re.compile(r"\bperak ultra\b|\bmmtf\b", re.I), "MAS", "Perak"),
+    (re.compile(r"\bpahang eco\b|\btioman\b", re.I), "MAS", "Pahang"),
     (re.compile(r"\bsilabur\b", re.I), "MAS", "Sarawak"),
     (re.compile(r"\blangkawi\b", re.I), "MAS", "Kedah"),
+    (re.compile(r"\blombak\b|\btampin\b|\btransnaning\b|\bkoboi malaya\b", re.I), "MAS", "Negeri Sembilan"),
+    # HK 9 Dragons is Lantau; Langkawi edition matched above as MAS/Kedah
     (re.compile(r"\blantau\b|\bfish n sheep\b|\b9 dragons\b|\bdark 45\b|\bhk168\b|\bhk\s*168\b", re.I), "HKG", "Lantau"),
     (re.compile(r"\bsai kung\b", re.I), "HKG", "New Territories"),
     (re.compile(r"\bkorea\s*50\b", re.I), "KOR", "Seoul"),
+    (re.compile(r"\bulju\b", re.I), "KOR", "Ulsan"),
+    (re.compile(r"\bulleung", re.I), "KOR", "Ulleung"),
     (re.compile(r"\bvietnam mountain marathon\b|\bvmm\b", re.I), "VIE", "Lao Cai"),
+    (re.compile(r"\bvietnam trail marathon\b|\bvtm\b", re.I), "VIE", "Lam Dong"),
+    (re.compile(r"\bbrah yang\b", re.I), "VIE", "Quang Nam"),
     (re.compile(r"\bmu cang chai\b|\bmcc\b", re.I), "VIE", "Yen Bai"),
     (re.compile(r"\bizu\b", re.I), "JPN", "Izu"),
     (re.compile(r"\bminamiaso\b|\bcaldera\b", re.I), "JPN", "Kumamoto"),
@@ -330,6 +390,7 @@ PLACE_HINTS: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\bdaisetsu\b|\bhokkaido\b", re.I), "JPN", "Hokkaido"),
     (re.compile(r"\bshiga kogen\b", re.I), "JPN", "Nagano"),
     (re.compile(r"\bawaji\b", re.I), "JPN", "Hyogo"),
+    (re.compile(r"\bdeep japan\b", re.I), "JPN", "Fukushima"),
     (re.compile(r"\bdalat\b|\blam dong\b|\bprenn\b", re.I), "VIE", "Lam Dong"),
     (re.compile(r"\bha giang\b", re.I), "VIE", "Ha Giang"),
     (re.compile(r"\bsapa\b|\bsa pa\b", re.I), "VIE", "Lao Cai"),
@@ -345,12 +406,17 @@ PLACE_HINTS: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\butcm\b", re.I), "THA", "Chiang Mai"),
     (re.compile(r"\bdoi nhok\b", re.I), "THA", "Chiang Rai"),
     (re.compile(r"\bapo\b|\bsc 70\b|\bmaco\b|\bbislig\b|\bpangantucan\b|\bharkor\b|\bkibalabag\b|\bhamugaway\b|\bdahilayan\b|\bmuspo\b", re.I), "PHI", "Mindanao"),
-    (re.compile(r"\bsierra madre\b|\bpmtf\b|\butcp\b|\bcordillera\b|\bbaguio\b|\bbanaue\b", re.I), "PHI", "Luzon"),
+    (re.compile(r"\bsierra madre\b|\bpmtf\b|\bphilippine mountain trail\b|\butcp\b|\bcordillera\b|\bbaguio\b|\bbanaue\b|\bpulag\b", re.I), "PHI", "Luzon"),
     (re.compile(r"\bsinirangan\b", re.I), "PHI", "Leyte"),
     (re.compile(r"\bzamboanga\b", re.I), "PHI", "Zamboanga"),
+    (re.compile(r"\bzamboanguita\b", re.I), "PHI", "Negros Oriental"),
+    (re.compile(r"\bdanao\b|\bcebu\b", re.I), "PHI", "Cebu"),
+    (re.compile(r"\bcamiguin\b", re.I), "PHI", "Camiguin"),
+    (re.compile(r"\ba1 philippines\b|\bpunisher\b|\bbabak samal\b", re.I), "PHI", "Mindanao"),
     (re.compile(r"\bbali\b", re.I), "INA", "Bali"),
     (re.compile(r"\btahura\b|\bbandung\b", re.I), "INA", "West Java"),
-    (re.compile(r"\bdien\b|\bjember\b|\bijen\b|\bmalang\b", re.I), "INA", "East Java"),
+    (re.compile(r"\bdien\b|\bjember\b|\bijen\b|\bmalang\b|\bmantra\s*116\b", re.I), "INA", "East Java"),
+    (re.compile(r"\blawu\b|\bsiksorogo\b", re.I), "INA", "Central Java"),
     (re.compile(r"\bbukit lawang\b", re.I), "INA", "North Sumatra"),
     (re.compile(r"\bpokhara\b|\bfishtail\b", re.I), "NEP", "Gandaki"),
     (re.compile(r"\bmanjushree\b|\bkathmandu\b", re.I), "NEP", "Bagmati"),
@@ -358,6 +424,7 @@ PLACE_HINTS: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\bluang prabang\b", re.I), "LAO", "Luang Prabang"),
     (re.compile(r"\bvang vieng\b|\bv trail\b", re.I), "LAO", "Vang Vieng"),
     (re.compile(r"\bkalaw\b", re.I), "MYA", "Shan"),
+    (re.compile(r"\bmount popa\b|\bpopa\b", re.I), "MYA", "Magway"),
     (re.compile(r"\byam trail\b|\bulaanbaatar\b", re.I), "MGL", "Ulaanbaatar"),
     (re.compile(r"\bseoul\b", re.I), "KOR", "Seoul"),
     (re.compile(r"\bal ula\b", re.I), "SAU", "Al Ula"),
@@ -365,8 +432,10 @@ PLACE_HINTS: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\blurntsu\b|\bdeolsari\b", re.I), "IND", "Uttarakhand"),
     (re.compile(r"\bmalnad\b", re.I), "IND", "Karnataka"),
     (re.compile(r"\bchiang rai\b", re.I), "THA", "Chiang Rai"),
-    (re.compile(r"\bmarilog\b|\bnew corella\b|\bmatanao\b|\bgold rush\b", re.I), "PHI", "Mindanao"),
+    (re.compile(r"\bmarilog\b|\bnew corella\b|\bmatanao\b|\bgold rush\b|\bsanta cruz trail\b", re.I), "PHI", "Mindanao"),
     (re.compile(r"\bsanta ines\b", re.I), "PHI", "Luzon"),
+    (re.compile(r"\butsg\b", re.I), "SGP", "Singapore"),
+    (re.compile(r"\bbdutm\b|\bsimpur\b", re.I), "BRU", "Brunei-Muara"),
 ]
 
 COUNTRY_NAME_RE = re.compile(
@@ -413,7 +482,11 @@ def _canon_admin(token: str) -> str:
 
 
 def _is_country_token(token: str) -> bool:
-    return bool(COUNTRY_NAME_RE.match((token or "").strip()))
+    """True only for bare country names, not admin labels like Brunei-Muara."""
+    t = (token or "").strip().lower()
+    if not t:
+        return False
+    return t in COUNTRY_TO_CODE
 
 
 def _split_place_blob(blob: str) -> list[str]:
@@ -546,13 +619,26 @@ def coords_for(country_code: str, admin: str = "") -> tuple[float | None, float 
     return None, None
 
 
+def _admin_known(country_code: str, admin: str) -> bool:
+    code = canonical_code(country_code)
+    if not code or not admin:
+        return False
+    amap = ADMIN_COORDS.get(code, {})
+    if admin in amap:
+        return True
+    return any(k.lower() == admin.lower() for k in amap)
+
+
 def normalize_event_geo(event: dict[str, Any]) -> dict[str, Any]:
     """Return a shallow-copied event with cleaned country/region/locality/lat/lng."""
+    import html
+    import json
+
     e = dict(event)
     code = canonical_code(e.get("country_code") or "")
     country = (e.get("country") or "").strip()
-    region = (e.get("region") or "").strip()
-    locality = (e.get("locality") or "").strip()
+    region = html.unescape((e.get("region") or "").strip())
+    locality = html.unescape((e.get("locality") or "").strip())
 
     # Clean country field that embeds places
     if country and ("," in country or not code):
@@ -586,8 +672,6 @@ def normalize_event_geo(event: dict[str, Any]) -> dict[str, Any]:
     raw = e.get("raw")
     if isinstance(raw, str) and raw.strip().startswith("{"):
         try:
-            import json
-
             payload = json.loads(raw)
             loc_blob = (payload.get("location") or "").strip()
             if loc_blob:
@@ -602,6 +686,9 @@ def normalize_event_geo(event: dict[str, Any]) -> dict[str, Any]:
                         locality = loc_blob
         except Exception:
             pass
+
+    # Map scraped venue blobs onto canonical state/province names
+    region = _canon_admin(region)
 
     # Race-name / notes hints
     hint_blob = " ".join(
@@ -620,16 +707,33 @@ def normalize_event_geo(event: dict[str, Any]) -> dict[str, Any]:
     if hint_code and not code:
         code = hint_code
         country = country_name_for_code(code)
-    if hint_admin and not region:
-        region = hint_admin
+    if hint_admin:
+        if not region:
+            region = hint_admin
+        elif not _admin_known(code, region) and _admin_known(code or hint_code, hint_admin):
+            if region and region.lower() != hint_admin.lower() and not locality:
+                locality = region
+            region = hint_admin
+        else:
+            # HK 9 Dragons series is on Lantau (not New Territories / generic HKG)
+            name_l = (e.get("name") or "").lower()
+            if (
+                "9 dragons" in name_l
+                and "langkawi" not in name_l
+                and canonical_code(code) == "HKG"
+                and hint_admin == "Lantau"
+            ):
+                region = "Lantau"
 
     # Final tidy
     region = _canon_admin(region)
-    if region and _is_country_token(region):
+    # Drop bare country names used as region, unless that label is also a
+    # known admin centroid for this country (e.g. SGP → Singapore).
+    if region and _is_country_token(region) and not _admin_known(code, region):
         region = ""
     if locality and region and locality.lower() == region.lower():
         locality = ""
-    if locality and _is_country_token(locality):
+    if locality and _is_country_token(locality) and not _admin_known(code, locality):
         locality = ""
 
     lat, lng = coords_for(code, region)
