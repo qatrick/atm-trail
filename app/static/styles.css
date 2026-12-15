@@ -291,6 +291,14 @@ html, body {
 .map-legend .swatch.runner { background: #1a4d7a; }
 .map-legend .swatch.admin { background: #c9a227; }
 
+.map-legend-countries {
+  max-width: 14rem;
+  justify-content: flex-end;
+}
+.map-legend-countries li {
+  font-size: 0.72rem;
+}
+
 .map-frame {
   padding: 0.35rem 0.75rem 0.35rem;
 }
@@ -369,6 +377,7 @@ html, body {
 .map-pin.pin-champ .pin-dot { fill: #c9a227; }
 .map-pin.pin-candidate .pin-dot { fill: #6b7a70; }
 .map-pin.pin-runner .pin-dot { fill: #1a4d7a; }
+.map-pin.pin-country .pin-dot { fill: var(--pin-color, #1a4d7a); }
 
 .drawer .season-map {
   margin-top: 1.15rem;

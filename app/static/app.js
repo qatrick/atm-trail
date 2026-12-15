@@ -314,6 +314,38 @@ function geomToPath(geom, frame = MAP) {
   return "";
 }
 
+/** Distinct fills for raced countries (trail / earth palette — not mono green). */
+const COUNTRY_PALETTE = {
+  HKG: { fill: "#c45c3e", soft: "rgba(196, 92, 62, 0.38)", province: "rgba(196, 92, 62, 0.55)", pin: "#c45c3e", label: "Hong Kong" },
+  MAS: { fill: "#1a7a6d", soft: "rgba(26, 122, 109, 0.36)", province: "rgba(26, 122, 109, 0.52)", pin: "#1a7a6d", label: "Malaysia" },
+  PHI: { fill: "#2a5f9e", soft: "rgba(42, 95, 158, 0.36)", province: "rgba(42, 95, 158, 0.52)", pin: "#2a5f9e", label: "Philippines" },
+  VIE: { fill: "#3d8b4f", soft: "rgba(61, 139, 79, 0.38)", province: "rgba(61, 139, 79, 0.55)", pin: "#3d8b4f", label: "Vietnam" },
+  INA: { fill: "#c4892a", soft: "rgba(196, 137, 42, 0.38)", province: "rgba(196, 137, 42, 0.55)", pin: "#c4892a", label: "Indonesia" },
+  MYA: { fill: "#8b4a6b", soft: "rgba(139, 74, 107, 0.34)", province: "rgba(139, 74, 107, 0.50)", pin: "#8b4a6b", label: "Myanmar" },
+  THA: { fill: "#b85c38", soft: "rgba(184, 92, 56, 0.36)", province: "rgba(184, 92, 56, 0.52)", pin: "#b85c38", label: "Thailand" },
+  KOR: { fill: "#3a6ea5", soft: "rgba(58, 110, 165, 0.34)", province: "rgba(58, 110, 165, 0.50)", pin: "#3a6ea5", label: "South Korea" },
+  JPN: { fill: "#9a4a4a", soft: "rgba(154, 74, 74, 0.34)", province: "rgba(154, 74, 74, 0.50)", pin: "#9a4a4a", label: "Japan" },
+  CHN: { fill: "#6b5a3e", soft: "rgba(107, 90, 62, 0.34)", province: "rgba(107, 90, 62, 0.50)", pin: "#6b5a3e", label: "China" },
+  TPE: { fill: "#4a7c8b", soft: "rgba(74, 124, 139, 0.34)", province: "rgba(74, 124, 139, 0.50)", pin: "#4a7c8b", label: "Taiwan" },
+  CAM: { fill: "#5a7a4a", soft: "rgba(90, 122, 74, 0.34)", province: "rgba(90, 122, 74, 0.50)", pin: "#5a7a4a", label: "Cambodia" },
+  NEP: { fill: "#7a5a3a", soft: "rgba(122, 90, 58, 0.34)", province: "rgba(122, 90, 58, 0.50)", pin: "#7a5a3a", label: "Nepal" },
+  IND: { fill: "#a06830", soft: "rgba(160, 104, 48, 0.34)", province: "rgba(160, 104, 48, 0.50)", pin: "#a06830", label: "India" },
+  SGP: { fill: "#c06a4a", soft: "rgba(192, 106, 74, 0.34)", province: "rgba(192, 106, 74, 0.50)", pin: "#c06a4a", label: "Singapore" },
+  LAO: { fill: "#4a8b6a", soft: "rgba(74, 139, 106, 0.34)", province: "rgba(74, 139, 106, 0.50)", pin: "#4a8b6a", label: "Laos" },
+  MGL: { fill: "#6a5a7a", soft: "rgba(106, 90, 122, 0.32)", province: "rgba(106, 90, 122, 0.48)", pin: "#6a5a7a", label: "Mongolia" },
+  BRU: { fill: "#2a6b5a", soft: "rgba(42, 107, 90, 0.34)", province: "rgba(42, 107, 90, 0.50)", pin: "#2a6b5a", label: "Brunei" },
+};
+
+function countryStyle(code) {
+  return COUNTRY_PALETTE[String(code || "").toUpperCase()] || {
+    fill: "#2a6b4a",
+    soft: "rgba(42, 107, 74, 0.28)",
+    province: "rgba(42, 107, 74, 0.45)",
+    pin: "#1a4d7a",
+    label: code || "—",
+  };
+}
+
 function countryBorderPaths(activeCodes = [], frame = MAP) {
   const active = new Set((activeCodes || []).map((c) => String(c).toUpperCase()));
   const features = asiaBorders?.features || [];
@@ -323,7 +355,10 @@ function countryBorderPaths(activeCodes = [], frame = MAP) {
       const d = geomToPath(f.geometry, frame);
       if (!d) return "";
       const on = active.has(code);
-      return `<path class="country-path${on ? " is-active" : ""}" data-country="${escapeHtml(code)}" d="${d}"><title>${escapeHtml(f.properties?.name || code)}</title></path>`;
+      const style = on
+        ? ` style="fill:${countryStyle(code).soft};stroke:${countryStyle(code).fill};stroke-width:1.45"`
+        : "";
+      return `<path class="country-path${on ? " is-active" : ""}" data-country="${escapeHtml(code)}"${style} d="${d}"><title>${escapeHtml(f.properties?.name || code)}</title></path>`;
     })
     .join("");
 }
@@ -372,7 +407,12 @@ function admin1BorderPaths(activePairs = [], frame = MAP) {
       const on = adminFeatureActive(f, activePairs);
       const label = f.properties?.name || "";
       const atm = f.properties?.atm || "";
-      return `<path class="admin-path${on ? " is-active" : ""}" data-admin="${escapeHtml(label)}" data-country="${escapeHtml(atm)}" d="${d}"><title>${escapeHtml(`${label} (${atm})`)}</title></path>`;
+      let style = "";
+      if (on) {
+        const c = countryStyle(atm);
+        style = ` style="fill:${c.province};stroke:${c.fill};stroke-width:1.55"`;
+      }
+      return `<path class="admin-path${on ? " is-active" : ""}" data-admin="${escapeHtml(label)}" data-country="${escapeHtml(atm)}"${style} d="${d}"><title>${escapeHtml(`${label} (${atm})`)}</title></path>`;
     })
     .join("");
 }
@@ -414,11 +454,16 @@ function buildGeoMap({
       const py = y - jitter * 0.35;
       const cal = pinKind === "runner" ? "runner" : r.calendar;
       const titleText = `${r.name} — ${r.place || ""}`;
+      const pinColor =
+        pinKind === "runner" ? countryStyle(r.country_code).pin : null;
+      const pinStyle = pinColor
+        ? `--pin-delay:${delay}ms;--pin-color:${pinColor}`
+        : `--pin-delay:${delay}ms`;
       pins.push(`
-        <g class="map-pin ${mapPinClass(cal)}" style="--pin-delay:${delay}ms" data-race="${escapeHtml(r.name)}">
+        <g class="map-pin ${mapPinClass(cal)}${pinColor ? " pin-country" : ""}" style="${pinStyle}" data-race="${escapeHtml(r.name)}" data-country="${escapeHtml(String(r.country_code || "").toUpperCase())}">
           <title>${escapeHtml(titleText)}</title>
           <circle class="pin-halo" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="11" />
-          <circle class="pin-dot" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" />
+          <circle class="pin-dot" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" ${pinColor ? `fill="${pinColor}"` : ""}/>
         </g>
       `);
       delay = Math.min(delay + 28, 900);
@@ -442,6 +487,7 @@ function buildGeoMap({
     return `<text class="map-label" x="${x.toFixed(1)}" y="${(y + 20).toFixed(1)}">${escapeHtml(code)}</text>`;
   });
 
+  const activeCodes = [...byCountry.keys()].sort();
   const legendHtml = legend
     ? `<ul class="map-legend" aria-label="Calendar legend">
           <li><span class="swatch gm"></span> Grandmaster</li>
@@ -449,12 +495,16 @@ function buildGeoMap({
           <li><span class="swatch candidate"></span> Candidate</li>
           <li><span class="swatch admin"></span> State / province</li>
         </ul>`
-    : `<ul class="map-legend" aria-label="Race legend">
-          <li><span class="swatch runner"></span> Race location</li>
-          <li><span class="swatch admin"></span> State / province</li>
+    : `<ul class="map-legend map-legend-countries" aria-label="Countries raced">
+          ${activeCodes
+            .map((code) => {
+              const c = countryStyle(code);
+              return `<li><span class="swatch" style="background:${c.pin}"></span>${escapeHtml(c.label)}</li>`;
+            })
+            .join("")}
         </ul>`;
 
-  const activeCodes = [...byCountry.keys()];
+  const seaId = `mapSea-${Math.random().toString(36).slice(2, 8)}`;
   return `
     <section class="season-map" aria-label="${escapeHtml(eyebrow)}">
       <div class="season-map-head">
@@ -467,12 +517,12 @@ function buildGeoMap({
       <div class="map-frame">
         <svg class="asia-map" viewBox="0 0 ${frame.w} ${frame.h}" role="img" aria-label="${escapeHtml(title)}">
           <defs>
-            <linearGradient id="mapSea" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#d7e6df"/>
-              <stop offset="100%" stop-color="#c5d8ce"/>
+            <linearGradient id="${seaId}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e4ebe4"/>
+              <stop offset="100%" stop-color="#d2ddd6"/>
             </linearGradient>
           </defs>
-          <rect width="${frame.w}" height="${frame.h}" fill="url(#mapSea)"/>
+          <rect width="${frame.w}" height="${frame.h}" fill="url(#${seaId})"/>
           <g class="country-borders">${countryBorderPaths(activeCodes, frame)}</g>
           <g class="admin-borders">${admin1BorderPaths(activePairs, frame)}</g>
           <g class="country-labels">${labels.join("")}</g>
