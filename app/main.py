@@ -113,6 +113,9 @@ def row_to_event(row: Any) -> dict:
         "country": row["country"],
         "country_code": row["country_code"],
         "region": row["region"],
+        "locality": _col(row, "locality") or "",
+        "lat": _col(row, "lat"),
+        "lng": _col(row, "lng"),
         "date_label": row["date_label"],
         "date_start": row["date_start"],
         "distances": row["distances"],
@@ -140,8 +143,10 @@ def list_events(
     params: list[Any] = []
     if q:
         needle = f"%{q.strip()}%"
-        clauses.append("(name LIKE ? OR region LIKE ? OR country LIKE ?)")
-        params.extend([needle, needle, needle])
+        clauses.append(
+            "(name LIKE ? OR region LIKE ? OR locality LIKE ? OR country LIKE ?)"
+        )
+        params.extend([needle, needle, needle, needle])
     if season is not None:
         clauses.append("season = ?")
         params.append(season)

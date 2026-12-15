@@ -5,11 +5,21 @@ import html as htmlmod
 import json
 import re
 import sqlite3
+import sys
 import time
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from event_geo import (  # noqa: E402
+    CODE_TO_COUNTRY,
+    COUNTRY_TO_CODE,
+    normalize_event_geo,
+    parse_location_parts,
+)
+
 DATA = ROOT / "data"
 DB_PATH = DATA / "grandmasters.db"
 OUT_JSON = DATA / "events.json"
@@ -45,66 +55,6 @@ SEASON_PAGES = [
         "url": "https://www.asiatrailmaster.com/2022-atm-calendar",
     },
 ]
-
-CODE_TO_COUNTRY = {
-    "PHI": "Philippines",
-    "MAS": "Malaysia",
-    "SIN": "Singapore",
-    "SGP": "Singapore",
-    "INA": "Indonesia",
-    "HKG": "Hong Kong",
-    "IND": "India",
-    "JPN": "Japan",
-    "AUS": "Australia",
-    "THA": "Thailand",
-    "USA": "United States",
-    "CAN": "Canada",
-    "VIE": "Vietnam",
-    "ITA": "Italy",
-    "GBR": "United Kingdom",
-    "NOR": "Norway",
-    "KOR": "South Korea",
-    "BEL": "Belgium",
-    "LAO": "Laos",
-    "NEP": "Nepal",
-    "NPL": "Nepal",
-    "MYA": "Myanmar",
-    "MGL": "Mongolia",
-    "CHN": "China",
-    "TPE": "Taiwan",
-    "FRA": "France",
-    "BAN": "Bangladesh",
-    "BRU": "Brunei",
-}
-
-COUNTRY_TO_CODE = {
-    "philippines": "PHI",
-    "malaysia": "MAS",
-    "brunei": "BRU",
-    "singapore": "SGP",
-    "indonesia": "INA",
-    "hong kong": "HKG",
-    "india": "IND",
-    "japan": "JPN",
-    "australia": "AUS",
-    "thailand": "THA",
-    "united states": "USA",
-    "canada": "CAN",
-    "vietnam": "VIE",
-    "italy": "ITA",
-    "united kingdom": "GBR",
-    "norway": "NOR",
-    "south korea": "KOR",
-    "korea": "KOR",
-    "belgium": "BEL",
-    "laos": "LAO",
-    "nepal": "NEP",
-    "myanmar": "MYA",
-    "mongolia": "MGL",
-    "china": "CHN",
-    "taiwan": "TPE",
-    "france": "FRA",
-}
 
 MONTHS = {
     "jan": 1,
@@ -259,11 +209,8 @@ def fill_missing_date_start(e: dict) -> dict:
 
 def country_code(name: str) -> str:
     key = name.strip().lower()
-    # strip region suffixes like "Mindanao", "Karnataka"
-    # often "Philippines - Mindanao" already split; here single token country
     if key in COUNTRY_TO_CODE:
         return COUNTRY_TO_CODE[key]
-    # first word
     first = key.split(",")[0].split("-")[0].strip()
     return COUNTRY_TO_CODE.get(first, "")
 
@@ -440,12 +387,7 @@ def normalize_calendar_db_event(raw: dict, season: int, source_url: str) -> dict
         code = "NEP"
     country = CODE_TO_COUNTRY.get(code, code)
     location = (raw.get("location") or "").strip()
-    region = ""
-    if "," in location:
-        # "Santa Cruz, Mindanao" -> region Mindanao when last part looks geographic
-        parts = [p.strip() for p in location.split(",")]
-        if len(parts) >= 2:
-            region = parts[-1]
+    region, locality = parse_location_parts(location, code)
     calendar, championship, grandmaster, is_gm_only = type_to_flags(raw.get("type", ""))
     date_label = (raw.get("date") or "").strip()
     date_start = (raw.get("date_sort") or "").strip() or None
@@ -469,28 +411,31 @@ def normalize_calendar_db_event(raw: dict, season: int, source_url: str) -> dict
     if results:
         notes_bits.append(f"results:{results}")
 
-    return {
-        "season": season,
-        "calendar": calendar,
-        "name": (raw.get("name") or "").strip(),
-        "country": country,
-        "country_code": code,
-        "region": region,
-        "date_label": date_label,
-        "date_start": date_start,
-        "distances": (raw.get("races") or "").strip(),
-        "notes": " | ".join(notes_bits),
-        "status": status,
-        "championship": championship,
-        "grandmaster": grandmaster,
-        "is_final": 0,
-        "is_gm_only": is_gm_only,
-        "announcement_url": announcement,
-        "report_url": report,
-        "results_url": results,
-        "source_url": source_url,
-        "raw": json.dumps(raw, ensure_ascii=False),
-    }
+    return normalize_event_geo(
+        {
+            "season": season,
+            "calendar": calendar,
+            "name": (raw.get("name") or "").strip(),
+            "country": country,
+            "country_code": code,
+            "region": region,
+            "locality": locality,
+            "date_label": date_label,
+            "date_start": date_start,
+            "distances": (raw.get("races") or "").strip(),
+            "notes": " | ".join(notes_bits),
+            "status": status,
+            "championship": championship,
+            "grandmaster": grandmaster,
+            "is_final": 0,
+            "is_gm_only": is_gm_only,
+            "announcement_url": announcement,
+            "report_url": report,
+            "results_url": results,
+            "source_url": source_url,
+            "raw": json.dumps(raw, ensure_ascii=False),
+        }
+    )
 
 
 def scrape_calendar_db() -> list[dict]:
@@ -521,6 +466,9 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
           country TEXT,
           country_code TEXT,
           region TEXT,
+          locality TEXT,
+          lat REAL,
+          lng REAL,
           date_label TEXT,
           date_start TEXT,
           distances TEXT,
@@ -541,11 +489,18 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
         CREATE INDEX IF NOT EXISTS idx_events_country ON events(country_code);
         """
     )
-    # migrate older DBs that lack URL columns
+    # migrate older DBs that lack newer columns
     cols = {r[1] for r in conn.execute("PRAGMA table_info(events)").fetchall()}
-    for col in ("announcement_url", "report_url", "results_url"):
+    for col, decl in (
+        ("announcement_url", "TEXT"),
+        ("report_url", "TEXT"),
+        ("results_url", "TEXT"),
+        ("locality", "TEXT"),
+        ("lat", "REAL"),
+        ("lng", "REAL"),
+    ):
         if col not in cols:
-            conn.execute(f"ALTER TABLE events ADD COLUMN {col} TEXT")
+            conn.execute(f"ALTER TABLE events ADD COLUMN {col} {decl}")
 
 
 def normalize_name(name: str) -> str:
@@ -610,6 +565,10 @@ def richness(e: dict) -> int:
         score += 1
     if e.get("region"):
         score += 1
+    if e.get("locality"):
+        score += 1
+    if e.get("lat") is not None and e.get("lng") is not None:
+        score += 1
     if e.get("date_start"):
         score += 2
     return score
@@ -659,6 +618,7 @@ def dedupe_events(events: list[dict]) -> list[dict]:
         e["notes"] = htmlmod.unescape(e.get("notes") or "")
         e["raw"] = htmlmod.unescape(e.get("raw") or "") if isinstance(e.get("raw"), str) else e.get("raw")
         e = fill_missing_date_start(e)
+        e = normalize_event_geo(e)
         k = content_key(e)
         if not k[0]:
             continue
@@ -714,11 +674,12 @@ def main() -> None:
         conn.execute(
             """
             INSERT INTO events (
-              season, calendar, name, country, country_code, region,
+              season, calendar, name, country, country_code, region, locality,
+              lat, lng,
               date_label, date_start, distances, notes, status,
               championship, grandmaster, is_final, is_gm_only,
               announcement_url, report_url, results_url, source_url, raw
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             """,
             (
                 e["season"],
@@ -726,7 +687,10 @@ def main() -> None:
                 e["name"],
                 e["country"],
                 e["country_code"],
-                e["region"],
+                e.get("region") or "",
+                e.get("locality") or "",
+                e.get("lat"),
+                e.get("lng"),
                 e["date_label"],
                 e["date_start"],
                 e["distances"],
