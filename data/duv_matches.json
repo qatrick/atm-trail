@@ -723,7 +723,14 @@
         "score": 214.0,
         "reasons": "nat,have_subset,family"
       }
-    ]
+    ],
+    "duv_alt_runner_ids": [
+      "2433456"
+    ],
+    "duv_alt_urls": [
+      "https://statistik.d-u-v.org/getresultperson.php?runner=2433456"
+    ],
+    "notes": "; alt DUV 2433456 holds Vang Vieng Trail 85K"
   },
   "19": {
     "done": true,
@@ -2652,11 +2659,11 @@
     "done": true,
     "atm_name": "Trevor Lim Jyh Hann",
     "country": "MAS",
-    "status": "guess",
-    "duv_runner_id": "1202786",
-    "duv_url": "https://statistik.d-u-v.org/getresultperson.php?runner=1202786",
-    "duv_name": "Hann, Colin",
-    "score": 82.0,
+    "status": "manual",
+    "duv_runner_id": "884965",
+    "duv_url": "https://statistik.d-u-v.org/getresultperson.php?runner=884965",
+    "duv_name": "Lim, Jyh-Hann (Trevor)",
+    "score": 999,
     "reasons": "nat_mismatch,gender,family",
     "candidates": [
       {
@@ -2731,7 +2738,8 @@
         "score": 72.0,
         "reasons": "nat_mismatch,gender,family"
       }
-    ]
+    ],
+    "duv_alt_runner_ids": []
   },
   "65": {
     "done": true,
@@ -4548,11 +4556,11 @@
     "done": true,
     "atm_name": "Lau Say Niong",
     "country": "MAS",
-    "status": "guess",
-    "duv_runner_id": "2697580",
-    "duv_url": "https://statistik.d-u-v.org/getresultperson.php?runner=2697580",
-    "duv_name": "Lau, Alvin",
-    "score": 212.0,
+    "status": "manual",
+    "duv_runner_id": "828205",
+    "duv_url": "https://statistik.d-u-v.org/getresultperson.php?runner=828205",
+    "duv_name": "Lau, Say-Niong",
+    "score": 999,
     "reasons": "nat,gender,family",
     "candidates": [
       {
@@ -9133,11 +9141,11 @@
     "done": true,
     "atm_name": "Yvette Chong Mi Chin",
     "country": "MAS",
-    "status": "auto_strong",
-    "duv_runner_id": "986888",
-    "duv_url": "https://statistik.d-u-v.org/getresultperson.php?runner=986888",
-    "duv_name": "Chin, Chong-Mi (Yvette)",
-    "score": 162.0,
+    "status": "manual",
+    "duv_runner_id": "1100308",
+    "duv_url": "https://statistik.d-u-v.org/getresultperson.php?runner=1100308",
+    "duv_name": "Chong, Mi-Chin",
+    "score": 999,
     "reasons": "nat,family",
     "candidates": [
       {
@@ -9152,6 +9160,9 @@
         "score": 162.0,
         "reasons": "nat,family"
       }
+    ],
+    "duv_alt_runner_ids": [
+      "1184003"
     ]
   },
   "217": {
@@ -10635,11 +10646,11 @@
     "done": true,
     "atm_name": "Alfredo Tenajeros Reyes Jr",
     "country": "PHI",
-    "status": "auto_strong",
-    "duv_runner_id": "2702323",
-    "duv_url": "https://statistik.d-u-v.org/getresultperson.php?runner=2702323",
-    "duv_name": "Jr, Johnreck",
-    "score": 212.0,
+    "status": "manual",
+    "duv_runner_id": "1855509",
+    "duv_url": "https://statistik.d-u-v.org/getresultperson.php?runner=1855509",
+    "duv_name": "Reyes, Alfredo",
+    "score": 999,
     "reasons": "nat,gender,family",
     "candidates": [
       {
@@ -10714,7 +10725,8 @@
         "score": 45.0,
         "reasons": "nat_mismatch,gender"
       }
-    ]
+    ],
+    "duv_alt_runner_ids": []
   },
   "256": {
     "done": true,

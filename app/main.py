@@ -5,16 +5,25 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .db import connect
+from .db import connect, db_available
+from .runner_races import (
+    runner_duv_profiles,
+    runner_gm_races,
+    runner_mapped_races,
+)
 
 ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parent
 STATIC = ROOT / "static"
+PUBLIC_DATA = REPO / "public" / "data"
 
-app = FastAPI(title="ATM Grandmasters")
+app = FastAPI(title="ATM Grandmasters", docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+if PUBLIC_DATA.is_dir():
+    app.mount("/data", StaticFiles(directory=PUBLIC_DATA), name="data")
 
 
 def _col(row: Any, key: str, default: Any = None) -> Any:
@@ -47,6 +56,11 @@ def row_to_runner(row: Any, links: list[dict] | None = None) -> dict:
         "duv_runner_id": _col(row, "duv_runner_id"),
         "duv_url": duv_url,
         "duv_match_status": _col(row, "duv_match_status"),
+        "duv_alt_runner_ids": _col(row, "duv_alt_runner_ids") or "",
+        "duv_profiles": runner_duv_profiles(row),
+        "quest_started_on": _col(row, "quest_started_on") or "",
+        "gm_counted": _col(row, "gm_counted"),
+        "gm_exceptions": _col(row, "gm_exceptions"),
         "links": links or [],
     }
 
@@ -113,6 +127,9 @@ def row_to_event(row: Any) -> dict:
         "country": row["country"],
         "country_code": row["country_code"],
         "region": row["region"],
+        "locality": _col(row, "locality") or "",
+        "lat": _col(row, "lat"),
+        "lng": _col(row, "lng"),
         "date_label": row["date_label"],
         "date_start": row["date_start"],
         "distances": row["distances"],
@@ -140,8 +157,10 @@ def list_events(
     params: list[Any] = []
     if q:
         needle = f"%{q.strip()}%"
-        clauses.append("(name LIKE ? OR region LIKE ? OR country LIKE ?)")
-        params.extend([needle, needle, needle])
+        clauses.append(
+            "(name LIKE ? OR region LIKE ? OR locality LIKE ? OR country LIKE ?)"
+        )
+        params.extend([needle, needle, needle, needle])
     if season is not None:
         clauses.append("season = ?")
         params.append(season)
@@ -166,7 +185,7 @@ def list_events(
             rows = conn.execute(sql, params).fetchall()
             total = conn.execute("SELECT COUNT(*) AS n FROM events").fetchone()["n"]
         except Exception as exc:
-            raise HTTPException(status_code=500, detail=str(exc)) from exc
+            raise HTTPException(status_code=500, detail="events query failed") from exc
         countries = [
             {"code": r["country_code"], "name": r["country"], "count": r["n"]}
             for r in conn.execute(
@@ -246,6 +265,68 @@ def list_rts_races(
     return {"total": total, "count": len(races), "years": years, "races": races}
 
 
+@app.get("/api/geo/runners")
+def geo_runners(
+    country: str = Query(default="HKG", min_length=2, max_length=3),
+    scored_only: bool = True,
+) -> dict:
+    """Aggregate geocoded GM races for runners from a nationality (e.g. HKG)."""
+    code = country.upper()
+    with connect() as conn:
+        runners = list(
+            conn.execute(
+                """
+                SELECT * FROM runners
+                WHERE country = ?
+                ORDER BY stars DESC, points DESC, name COLLATE NOCASE
+                """,
+                (code,),
+            )
+        )
+        if not runners:
+            raise HTTPException(status_code=404, detail=f"No runners for {code}")
+        country_name = runners[0]["country_name"]
+        flag = runners[0]["flag"]
+        pins: list[dict] = []
+        roster: list[dict] = []
+        for row in runners:
+            mapped = runner_mapped_races(conn, row)
+            if scored_only:
+                mapped = [m for m in mapped if m.get("counts")]
+            else:
+                mapped = [m for m in mapped if m.get("source", "").startswith("gm_")]
+            roster.append(
+                {
+                    "id": row["id"],
+                    "name": row["name"],
+                    "stars": row["stars"],
+                    "points": row["points"],
+                    "gm_counted": _col(row, "gm_counted"),
+                    "mapped_count": len(mapped),
+                }
+            )
+            for m in mapped:
+                pins.append(
+                    {
+                        **m,
+                        "runner_id": row["id"],
+                        "runner_name": row["name"],
+                        "runner_stars": row["stars"],
+                        "runner_points": row["points"],
+                    }
+                )
+    return {
+        "country": code,
+        "country_name": country_name,
+        "flag": flag,
+        "scored_only": scored_only,
+        "runner_count": len(roster),
+        "pin_count": len(pins),
+        "runners": roster,
+        "pins": pins,
+    }
+
+
 @app.get("/api/runners")
 def list_runners(
     q: str | None = None,
@@ -321,11 +402,15 @@ def get_runner(runner_id: int) -> dict:
                 (runner_id,),
             )
         ]
+        mapped = runner_mapped_races(conn, row)
+        gm_races = runner_gm_races(conn, runner_id)
         status = []
         # status lines live only in JSON archive; optional later
 
     data = row_to_runner(row, links)
     data["races"] = races
+    data["mapped_races"] = mapped
+    data["gm_races"] = gm_races
     data["status"] = status
     data["profile_heading"] = row["profile_heading"]
     return data

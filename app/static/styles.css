@@ -224,6 +224,274 @@ html, body {
   max-width: 1200px;
 }
 
+.season-map {
+  margin: 0 0 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(238, 244, 240, 0.9)),
+    radial-gradient(800px 320px at 15% 0%, rgba(63, 143, 99, 0.16), transparent 60%);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: rise 0.55s ease both;
+}
+
+.season-map-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-end;
+  padding: 1.1rem 1.25rem 0.55rem;
+  flex-wrap: wrap;
+}
+
+.map-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+
+.map-title {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  letter-spacing: -0.03em;
+  color: var(--forest);
+  line-height: 1.1;
+}
+
+.map-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.map-legend .swatch {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
+
+.map-legend .swatch.gm { background: #2a6b4a; }
+.map-legend .swatch.champ { background: #c9a227; }
+.map-legend .swatch.candidate { background: #6b7a70; }
+.map-legend .swatch.runner { background: #1a4d7a; }
+.map-legend .swatch.admin { background: #c9a227; }
+
+.map-legend-countries {
+  max-width: 14rem;
+  justify-content: flex-end;
+}
+.map-legend-countries li {
+  font-size: 0.72rem;
+}
+.map-legend .swatch.other-atm {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #5a6b62;
+}
+
+.map-frame {
+  padding: 0.35rem 0.75rem 0.35rem;
+}
+
+.asia-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.country-borders .country-path {
+  fill: rgba(143, 184, 154, 0.38);
+  stroke: rgba(22, 53, 40, 0.55);
+  stroke-width: 1.1;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.country-borders .country-path.is-active {
+  fill: rgba(42, 107, 74, 0.22);
+  stroke: rgba(22, 53, 40, 0.8);
+  stroke-width: 1.35;
+}
+
+.admin-borders .admin-path {
+  fill: transparent;
+  stroke: rgba(22, 53, 40, 0.22);
+  stroke-width: 0.55;
+  pointer-events: none;
+}
+
+.admin-borders .admin-path.is-active {
+  fill: rgba(201, 162, 39, 0.45);
+  stroke: rgba(122, 95, 16, 0.95);
+  stroke-width: 1.35;
+  pointer-events: auto;
+}
+
+.drawer .admin-borders .admin-path.is-active {
+  fill: rgba(201, 162, 39, 0.55);
+  stroke: #7a5f10;
+  stroke-width: 1.6;
+}
+
+.map-label {
+  fill: rgba(22, 53, 40, 0.62);
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.map-pin {
+  cursor: pointer;
+  animation: pinDrop 0.55s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  animation-delay: var(--pin-delay, 0ms);
+  transform-origin: center;
+}
+
+.map-pin .pin-halo {
+  fill: rgba(255, 255, 255, 0.55);
+  stroke: rgba(22, 53, 40, 0.12);
+  stroke-width: 1;
+  transition: r 0.2s ease, fill 0.2s ease;
+}
+
+.map-pin .pin-dot {
+  stroke: #fff;
+  stroke-width: 1.5;
+  transition: r 0.2s ease;
+}
+
+.map-pin.pin-gm .pin-dot { fill: #2a6b4a; }
+.map-pin.pin-champ .pin-dot { fill: #c9a227; }
+.map-pin.pin-candidate .pin-dot { fill: #6b7a70; }
+.map-pin.pin-runner .pin-dot { fill: #1a4d7a; }
+.map-pin.pin-country .pin-dot { fill: var(--pin-color, #1a4d7a); }
+.map-pin.pin-other .pin-dot {
+  fill: #fff;
+  stroke-width: 2;
+  stroke-dasharray: 2.5 1.5;
+  opacity: 0.9;
+}
+.pin-name {
+  fill: rgba(22, 53, 40, 0.88);
+  font-family: var(--font-body), sans-serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.pin-name.is-other {
+  fill: rgba(22, 53, 40, 0.55);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.drawer .season-map {
+  margin-top: 1.15rem;
+  box-shadow: none;
+}
+
+.drawer .season-map-head {
+  padding: 0.9rem 1rem 0.35rem;
+}
+
+.drawer .map-title {
+  font-size: 1.2rem;
+}
+
+.drawer .map-frame {
+  padding: 0.2rem 0.55rem;
+}
+
+.drawer .map-foot {
+  padding: 0.2rem 1rem 0.85rem;
+}
+
+.drawer-section-title {
+  margin: 1.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--forest);
+}
+
+.race-line {
+  display: flex;
+  gap: 0.55rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.race-when {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--leaf);
+  min-width: 3.2rem;
+}
+
+.race-place {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.race-meta {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.map-pin:hover .pin-halo,
+.map-pin:focus-visible .pin-halo,
+.map-pin.is-active .pin-halo {
+  fill: rgba(255, 255, 255, 0.9);
+  r: 14;
+}
+
+.map-pin:hover .pin-dot,
+.map-pin:focus-visible .pin-dot,
+.map-pin.is-active .pin-dot {
+  r: 7;
+}
+
+.map-foot {
+  margin: 0;
+  padding: 0.35rem 1.25rem 1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@keyframes pinDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -232,6 +500,10 @@ html, body {
   backdrop-filter: blur(10px);
   box-shadow: var(--shadow);
   animation: rise 0.45s ease both;
+}
+
+.events-table tbody tr.is-map-hit td {
+  background: rgba(42, 107, 74, 0.12);
 }
 
 .events-table {
@@ -303,7 +575,14 @@ html, body {
   min-width: 11rem;
 }
 
-.col-place,
+.col-place {
+  color: var(--muted);
+  min-width: 10rem;
+  max-width: 16rem;
+  white-space: normal;
+  line-height: 1.35;
+}
+
 .col-dist {
   color: var(--muted);
   white-space: nowrap;
@@ -426,8 +705,8 @@ html, body {
 }
 
 .drawer {
-  width: min(520px, calc(100vw - 2rem));
-  max-height: min(860px, calc(100vh - 2rem));
+  width: min(640px, calc(100vw - 2rem));
+  max-height: min(900px, calc(100vh - 2rem));
   border: none;
   border-radius: 24px;
   padding: 0;
@@ -513,6 +792,151 @@ html, body {
   line-height: 1.4;
 }
 .race-list li:first-child { border-top: none; }
+
+.nation-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.65rem;
+  margin: 0.35rem 0 1.5rem;
+}
+.nation-runner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.65rem;
+  row-gap: 0.1rem;
+  align-items: center;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+}
+.nation-runner:hover {
+  border-color: rgba(42, 107, 74, 0.35);
+  background: #fff;
+  transform: translateY(-1px);
+}
+.nation-swatch {
+  grid-row: 1 / span 2;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: var(--runner-swatch, #2a6b4a);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7);
+}
+.nation-runner-name {
+  font-weight: 700;
+  color: var(--forest);
+  font-size: 0.92rem;
+}
+.nation-runner-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.map-legend-countries em {
+  font-style: normal;
+  color: var(--muted);
+  font-weight: 600;
+  margin-left: 0.15rem;
+}
+
+.gm-block {
+  margin-top: 1.25rem;
+}
+.gm-block h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--forest);
+}
+.gm-block > .sub,
+.gm-block > .gm-quest {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 0.84rem;
+}
+.gm-block > .sub b,
+.gm-block > .gm-quest b { color: var(--ink); font-weight: 700; }
+.gm-quest {
+  color: var(--ink);
+}
+.gm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+.gm-table th {
+  text-align: left;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 0.35rem 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.gm-table td {
+  padding: 0.55rem 0.35rem;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+.gm-table tr.nocount td { color: var(--muted); }
+.gm-table tr.exception td { color: var(--muted); }
+.gm-exceptions summary { color: var(--forest); }
+.gm-idx {
+  width: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--leaf);
+}
+.gm-date {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.gm-name a {
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: none;
+}
+.gm-name a:hover { text-decoration: underline; }
+.gm-tag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.75rem;
+}
+.gm-tag.star {
+  font-weight: 700;
+  color: var(--leaf);
+  background: rgba(42, 107, 74, 0.12);
+  border-radius: 999px;
+  padding: 0.05rem 0.4rem;
+}
+.gm-note {
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-style: italic;
+}
+.gm-ccy { width: 2.4rem; color: var(--muted); }
+.gm-dist, .gm-time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.gm-other {
+  margin-top: 0.85rem;
+}
+.gm-other summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.gm-other .gm-table { margin-top: 0.5rem; }
+.gm-table.compact td { padding: 0.4rem 0.3rem; font-size: 0.8rem; }
 
 .actions {
   display: flex;

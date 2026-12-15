@@ -13,6 +13,10 @@ CACHE = ROOT / "data" / "duv_matches.json"
 FIXES = [
     ("Ellen Yin Kwan Cheng", "606145", "Cheng, Ellen Yin Kwan"),
     ("Patrick Cheung", "908142", "Cheung, Patrick"),
+    ("Alfredo Tenajeros Reyes Jr", "1855509", "Reyes, Alfredo"),
+    ("Trevor Lim Jyh Hann", "884965", "Lim, Jyh-Hann (Trevor)"),
+    ("Yvette Chong Mi Chin", "1100308", "Chong, Mi-Chin"),
+    ("Lau Say Niong", "828205", "Lau, Say-Niong (Borong)"),
 ]
 
 

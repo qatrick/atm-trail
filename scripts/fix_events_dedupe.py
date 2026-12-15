@@ -42,11 +42,12 @@ def main() -> None:
         conn.execute(
             """
             INSERT INTO events (
-              season, calendar, name, country, country_code, region,
+              season, calendar, name, country, country_code, region, locality,
+              lat, lng,
               date_label, date_start, distances, notes, status,
               championship, grandmaster, is_final, is_gm_only,
               announcement_url, report_url, results_url, source_url, raw
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             """,
             (
                 e["season"],
@@ -54,7 +55,10 @@ def main() -> None:
                 e["name"],
                 e["country"],
                 e["country_code"],
-                e["region"],
+                e.get("region") or "",
+                e.get("locality") or "",
+                e.get("lat"),
+                e.get("lng"),
                 e["date_label"],
                 e["date_start"],
                 e["distances"],

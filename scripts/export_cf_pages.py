@@ -4,15 +4,31 @@ from __future__ import annotations
 import json
 import shutil
 import sqlite3
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from app.runner_races import (  # noqa: E402
+    runner_duv_profiles,
+    runner_gm_races,
+    runner_mapped_races,
+)
+
 DB = ROOT / "data" / "grandmasters.db"
 APP_STATIC = ROOT / "app" / "static"
 DIST = ROOT / "cf-dist"
+# Served by FastAPI at /data (and packed for Grok Build when SQLite is unavailable)
+PUBLIC = ROOT / "public"
 
 
-def row_to_runner(row: sqlite3.Row, links: list[dict], races: list[dict]) -> dict:
+def row_to_runner(
+    row: sqlite3.Row,
+    links: list[dict],
+    races: list[dict],
+    mapped_races: list[dict] | None = None,
+) -> dict:
     return {
         "id": row["id"],
         "name": row["name"],
@@ -34,8 +50,17 @@ def row_to_runner(row: sqlite3.Row, links: list[dict], races: list[dict]) -> dic
         "duv_runner_id": row["duv_runner_id"],
         "duv_url": row["duv_url"],
         "duv_match_status": row["duv_match_status"],
+        "duv_alt_runner_ids": row["duv_alt_runner_ids"]
+        if "duv_alt_runner_ids" in row.keys()
+        else "",
+        "duv_profiles": runner_duv_profiles(row),
+        "quest_started_on": row["quest_started_on"] if "quest_started_on" in row.keys() else "",
+        "gm_counted": row["gm_counted"] if "gm_counted" in row.keys() else None,
+        "gm_exceptions": row["gm_exceptions"] if "gm_exceptions" in row.keys() else None,
         "links": links,
         "races": races,
+        "mapped_races": mapped_races or [],
+        "gm_races": [],
         "status": [],
     }
 
@@ -48,6 +73,10 @@ def main() -> None:
 
     shutil.copy2(APP_STATIC / "styles.css", DIST / "static" / "styles.css")
     shutil.copy2(APP_STATIC / "app.js", DIST / "static" / "app.js")
+    for geo_name in ("asia-borders.json", "asia-admin1.json"):
+        geo_path = APP_STATIC / geo_name
+        if geo_path.exists():
+            shutil.copy2(geo_path, DIST / "static" / geo_name)
     html = (APP_STATIC / "index.html").read_text(encoding="utf-8")
     html = html.replace("<body>", '<body data-static="1">', 1)
     (DIST / "index.html").write_text(html, encoding="utf-8")
@@ -68,16 +97,18 @@ def main() -> None:
             {"raced_on": r["raced_on"], "label": r["label"]}
         )
 
-    runners = [
-        row_to_runner(
+    runners = []
+    for r in conn.execute(
+        "SELECT * FROM runners ORDER BY stars DESC, points DESC, name COLLATE NOCASE"
+    ):
+        item = row_to_runner(
             r,
             links_by.get(r["id"], []),
             races_by.get(r["id"], []),
+            runner_mapped_races(conn, r),
         )
-        for r in conn.execute(
-            "SELECT * FROM runners ORDER BY stars DESC, points DESC, name COLLATE NOCASE"
-        )
-    ]
+        item["gm_races"] = runner_gm_races(conn, r["id"])
+        runners.append(item)
 
     countries = [
         {"code": r["country"], "name": r["country_name"], "flag": r["flag"]}
@@ -127,6 +158,9 @@ def main() -> None:
                 "country": r["country"],
                 "country_code": r["country_code"],
                 "region": r["region"],
+                "locality": r["locality"] if "locality" in r.keys() else "",
+                "lat": r["lat"] if "lat" in r.keys() else None,
+                "lng": r["lng"] if "lng" in r.keys() else None,
                 "date_label": r["date_label"],
                 "date_start": r["date_start"],
                 "distances": r["distances"],
@@ -189,10 +223,15 @@ def main() -> None:
 
     conn.close()
 
+    (PUBLIC / "data").mkdir(parents=True, exist_ok=True)
+
     def write(name: str, payload: object) -> None:
-        path = DIST / "data" / name
-        path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-        print(f"  {path.relative_to(ROOT)} ({path.stat().st_size // 1024} KB)")
+        text = json.dumps(payload, ensure_ascii=False)
+        for base in (DIST / "data", PUBLIC / "data"):
+            path = base / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        print(f"  data/{name} ({len(text) // 1024} KB)")
 
     write("meta.json", meta)
     write("runners.json", {"total": len(runners), "runners": runners})
@@ -209,6 +248,51 @@ def main() -> None:
         "rts-races.json",
         {"total": len(rts_races), "years": rts_years, "races": rts_races},
     )
+
+    # Nationality geography previews (HKG first; other countries with gm pins)
+    by_nat: dict[str, list] = {}
+    for r in runners:
+        by_nat.setdefault(r["country"], []).append(r)
+    for nat, nat_runners in by_nat.items():
+        pins = []
+        roster = []
+        for r in nat_runners:
+            mapped = [m for m in (r.get("mapped_races") or []) if m.get("counts")]
+            roster.append(
+                {
+                    "id": r["id"],
+                    "name": r["name"],
+                    "stars": r["stars"],
+                    "points": r["points"],
+                    "gm_counted": r.get("gm_counted"),
+                    "mapped_count": len(mapped),
+                }
+            )
+            for m in mapped:
+                pins.append(
+                    {
+                        **m,
+                        "runner_id": r["id"],
+                        "runner_name": r["name"],
+                        "runner_stars": r["stars"],
+                        "runner_points": r["points"],
+                    }
+                )
+        if not pins:
+            continue
+        write(
+            f"geo-runners-{nat.lower()}.json",
+            {
+                "country": nat,
+                "country_name": nat_runners[0]["country_name"],
+                "flag": nat_runners[0]["flag"],
+                "scored_only": True,
+                "runner_count": len(roster),
+                "pin_count": len(pins),
+                "runners": roster,
+                "pins": pins,
+            },
+        )
 
     # Cloudflare Pages: SPA-ish headers optional
     (DIST / "_headers").write_text(
