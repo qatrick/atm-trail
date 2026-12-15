@@ -5,10 +5,10 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .db import connect
+from .db import connect, db_available
 from .runner_races import (
     runner_duv_profiles,
     runner_gm_races,
@@ -16,10 +16,14 @@ from .runner_races import (
 )
 
 ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parent
 STATIC = ROOT / "static"
+PUBLIC_DATA = REPO / "public" / "data"
 
-app = FastAPI(title="ATM Grandmasters")
+app = FastAPI(title="ATM Grandmasters", docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+if PUBLIC_DATA.is_dir():
+    app.mount("/data", StaticFiles(directory=PUBLIC_DATA), name="data")
 
 
 def _col(row: Any, key: str, default: Any = None) -> Any:
@@ -181,7 +185,7 @@ def list_events(
             rows = conn.execute(sql, params).fetchall()
             total = conn.execute("SELECT COUNT(*) AS n FROM events").fetchone()["n"]
         except Exception as exc:
-            raise HTTPException(status_code=500, detail=str(exc)) from exc
+            raise HTTPException(status_code=500, detail="events query failed") from exc
         countries = [
             {"code": r["country_code"], "name": r["country"], "count": r["n"]}
             for r in conn.execute(

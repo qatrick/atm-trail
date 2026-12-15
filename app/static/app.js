@@ -36,14 +36,26 @@ let eventRows = [];
 let eventSort = { key: "date_sort", dir: "asc" };
 let eventMetaFilled = { countries: false, years: false };
 
-/** Cloudflare Pages / static export mode (body[data-static="1"]). */
-const STATIC_MODE = document.body?.dataset?.static === "1";
+/** Static JSON mode: body[data-static="1"], or auto when /api is down (hosted without SQLite). */
+function isStaticMode() {
+  return document.body?.dataset?.static === "1";
+}
 const staticCache = {
   runners: null,
   events: null,
   rts: null,
   geoRunners: {},
 };
+
+async function preferStaticIfApiDown() {
+  if (isStaticMode()) return;
+  try {
+    const res = await fetch("/api/meta", { cache: "no-store" });
+    if (!res.ok) throw new Error(`api ${res.status}`);
+  } catch {
+    document.body.dataset.static = "1";
+  }
+}
 
 /** Stable pin colors for runners on nationality maps. */
 const RUNNER_PIN_PALETTE = [
@@ -82,6 +94,12 @@ async function ensureStaticRts() {
     staticCache.rts = await loadStaticJson("rts-races");
   }
   return staticCache.rts;
+}
+
+function safeHttpUrl(url) {
+  const raw = String(url || "").trim();
+  if (!/^https?:\/\//i.test(raw)) return "";
+  return raw;
 }
 
 function starText(n) {
@@ -755,7 +773,7 @@ async function loadMaps() {
   const country = (els.mapCountry?.value || "HKG").toUpperCase();
   const scoredOnly = els.mapScoredOnly?.checked !== false;
   let data;
-  if (STATIC_MODE) {
+  if (isStaticMode()) {
     data = await ensureStaticGeoRunners(country, scoredOnly);
   } else {
     const params = new URLSearchParams({
@@ -813,7 +831,7 @@ function eventRowHtml(e) {
     e.links
       .map(
         (l) =>
-          `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`
+          `<a href="${escapeHtml(safeHttpUrl(l.url))}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`
       )
       .join(" ") || "—";
   const fin =
@@ -873,7 +891,7 @@ function syncEventSourceControls() {
 }
 
 async function loadMeta() {
-  const meta = STATIC_MODE
+  const meta = isStaticMode()
     ? await loadStaticJson("meta")
     : await (await fetch("/api/meta")).json();
   metaCache = meta;
@@ -956,7 +974,7 @@ async function loadRunners() {
   els.grid.classList.remove("events-mode");
   const params = queryParams();
   let data;
-  if (STATIC_MODE) {
+  if (isStaticMode()) {
     const bundle = await ensureStaticRunners();
     const runners = filterRunnersLocal(bundle.runners, params);
     data = { total: bundle.total, count: runners.length, runners };
@@ -1021,14 +1039,14 @@ function filterRtsLocal(bundle, params) {
 }
 
 async function fetchAtmEvents() {
-  if (STATIC_MODE) {
+  if (isStaticMode()) {
     return filterAtmEventsLocal(await ensureStaticEvents(), eventQueryParams());
   }
   return (await fetch(`/api/events?${eventQueryParams()}`)).json();
 }
 
 async function fetchRtsRaces() {
-  if (STATIC_MODE) {
+  if (isStaticMode()) {
     return filterRtsLocal(await ensureStaticRts(), rtsQueryParams());
   }
   return (await fetch(`/api/rts-races?${rtsQueryParams()}`)).json();
@@ -1126,7 +1144,7 @@ function gmRacesHtml(r) {
         const idx = g.counts && n != null ? `#${n}` : "·";
         const abroad = g.abroad ? `<span class="gm-tag abroad" title="Abroad">✈</span>` : "";
         const name = g.results_url
-          ? `<a href="${escapeHtml(g.results_url)}" target="_blank" rel="noopener">${escapeHtml(g.event_name)}</a>`
+          ? `<a href="${escapeHtml(safeHttpUrl(g.results_url))}" target="_blank" rel="noopener">${escapeHtml(g.event_name)}</a>`
           : escapeHtml(g.event_name);
         const note = g.notes
           ? `<div class="gm-note">${escapeHtml(g.notes)}</div>`
@@ -1185,7 +1203,7 @@ function gmRacesHtml(r) {
 
 async function openRunner(id) {
   let r;
-  if (STATIC_MODE) {
+  if (isStaticMode()) {
     const bundle = await ensureStaticRunners();
     r = bundle.runners.find((x) => String(x.id) === String(id));
     if (!r) return;
@@ -1202,15 +1220,15 @@ async function openRunner(id) {
   const links = (r.links || [])
     .map(
       (l) =>
-        `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`
+        `<a href="${escapeHtml(safeHttpUrl(l.url))}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`
     )
     .join("");
   const source = r.profile_url
-    ? `<a class="secondary" href="${escapeHtml(r.profile_url)}" target="_blank" rel="noopener">ATM profile</a>`
+    ? `<a class="secondary" href="${escapeHtml(safeHttpUrl(r.profile_url))}" target="_blank" rel="noopener">ATM profile</a>`
     : "";
   const rts =
     r.rts_url && String(r.rts_match_status || "").match(/^(seed|auto)/)
-      ? `<a href="${escapeHtml(r.rts_url)}" target="_blank" rel="noopener">Stone Age / RTS${r.rts_runner_id ? ` #${escapeHtml(r.rts_runner_id)}` : ""}</a>`
+      ? `<a href="${escapeHtml(safeHttpUrl(r.rts_url))}" target="_blank" rel="noopener">Stone Age / RTS${r.rts_runner_id ? ` #${escapeHtml(r.rts_runner_id)}` : ""}</a>`
       : "";
   const duvLabel = (() => {
     const profiles = Array.isArray(r.duv_profiles) && r.duv_profiles.length
@@ -1228,7 +1246,7 @@ async function openRunner(id) {
       .map((p, i) => {
         const rid = p.duv_runner_id ? ` #${escapeHtml(String(p.duv_runner_id))}` : "";
         const label = i === 0 ? `${base}${rid}` : `DUV alt${rid}`;
-        return `<a class="secondary" href="${escapeHtml(p.duv_url)}" target="_blank" rel="noopener">${label}</a>`;
+        return `<a class="secondary" href="${escapeHtml(safeHttpUrl(p.duv_url))}" target="_blank" rel="noopener">${label}</a>`;
       })
       .join("");
   })();
@@ -1336,5 +1354,6 @@ els.tabRunners.addEventListener("click", () => setView("runners"));
 els.tabEvents.addEventListener("click", () => setView("events"));
 els.tabMaps?.addEventListener("click", () => setView("maps"));
 
+await preferStaticIfApiDown();
 await loadMeta();
 await loadRunners();

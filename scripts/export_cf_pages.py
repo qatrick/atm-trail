@@ -19,6 +19,8 @@ from app.runner_races import (  # noqa: E402
 DB = ROOT / "data" / "grandmasters.db"
 APP_STATIC = ROOT / "app" / "static"
 DIST = ROOT / "cf-dist"
+# Served by FastAPI at /data (and packed for Grok Build when SQLite is unavailable)
+PUBLIC = ROOT / "public"
 
 
 def row_to_runner(
@@ -221,10 +223,15 @@ def main() -> None:
 
     conn.close()
 
+    (PUBLIC / "data").mkdir(parents=True, exist_ok=True)
+
     def write(name: str, payload: object) -> None:
-        path = DIST / "data" / name
-        path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-        print(f"  {path.relative_to(ROOT)} ({path.stat().st_size // 1024} KB)")
+        text = json.dumps(payload, ensure_ascii=False)
+        for base in (DIST / "data", PUBLIC / "data"):
+            path = base / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        print(f"  data/{name} ({len(text) // 1024} KB)")
 
     write("meta.json", meta)
     write("runners.json", {"total": len(runners), "runners": runners})
