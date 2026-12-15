@@ -19,6 +19,7 @@
     <nav class="view-tabs" aria-label="Views">
       <button type="button" class="tab active" data-view="runners" id="tabRunners">Grandmasters</button>
       <button type="button" class="tab" data-view="events" id="tabEvents">Events</button>
+      <button type="button" class="tab" data-view="maps" id="tabMaps">Maps</button>
     </nav>
   </header>
 
@@ -88,6 +89,17 @@
       <select id="eventCountry">
         <option value="">All countries</option>
       </select>
+    </label>
+  </section>
+
+  <section class="controls hidden" id="mapControls" aria-label="Runner geography filters">
+    <label>
+      <span class="sr-only">Runner nationality</span>
+      <select id="mapCountry"></select>
+    </label>
+    <label class="check">
+      <input id="mapScoredOnly" type="checkbox" checked />
+      <span>Scored GM races only</span>
     </label>
   </section>
 

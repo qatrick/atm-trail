@@ -13,12 +13,16 @@ const els = {
   eventYearWrap: document.getElementById("eventYearWrap"),
   eventCalendarWrap: document.getElementById("eventCalendarWrap"),
   eventCountryWrap: document.getElementById("eventCountryWrap"),
+  mapControls: document.getElementById("mapControls"),
+  mapCountry: document.getElementById("mapCountry"),
+  mapScoredOnly: document.getElementById("mapScoredOnly"),
   runnerControls: document.getElementById("runnerControls"),
   eventControls: document.getElementById("eventControls"),
   pageTitle: document.getElementById("pageTitle"),
   pageLede: document.getElementById("pageLede"),
   tabRunners: document.getElementById("tabRunners"),
   tabEvents: document.getElementById("tabEvents"),
+  tabMaps: document.getElementById("tabMaps"),
   stats: document.getElementById("stats"),
   grid: document.getElementById("grid"),
   drawer: document.getElementById("drawer"),
@@ -38,7 +42,20 @@ const staticCache = {
   runners: null,
   events: null,
   rts: null,
+  geoRunners: {},
 };
+
+/** Stable pin colors for runners on nationality maps. */
+const RUNNER_PIN_PALETTE = [
+  "#c45c3e",
+  "#1a7a6d",
+  "#2a5f9e",
+  "#c4892a",
+  "#8b4a6b",
+  "#3d8b4f",
+  "#b85c38",
+  "#4a7c8b",
+];
 
 async function loadStaticJson(name) {
   const res = await fetch(`/data/${name}.json`);
@@ -424,6 +441,11 @@ function mapPinClass(calendar) {
   return "pin-gm";
 }
 
+function runnerPinColor(runnerId, runnerIndexMap) {
+  const idx = runnerIndexMap.get(Number(runnerId)) ?? 0;
+  return RUNNER_PIN_PALETTE[idx % RUNNER_PIN_PALETTE.length];
+}
+
 function buildGeoMap({
   rows,
   title,
@@ -432,10 +454,22 @@ function buildGeoMap({
   foot = "",
   pinKind = "calendar",
   fitPoints = false,
+  colorBy = "country",
+  showRaceNames = null,
+  roster = null,
 } = {}) {
   const points = rows.filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lng));
   if (!points.length) return "";
   const frame = fitPoints ? frameForPoints(points) : { ...MAP };
+  const labelNames = showRaceNames ?? pinKind === "runner";
+
+  const runnerIndexMap = new Map();
+  if (colorBy === "runner") {
+    const order = roster?.length
+      ? roster.map((r) => Number(r.id))
+      : [...new Set(points.map((p) => Number(p.runner_id)).filter(Boolean))];
+    order.forEach((id, i) => runnerIndexMap.set(id, i));
+  }
 
   const buckets = new Map();
   for (const r of points) {
@@ -446,18 +480,23 @@ function buildGeoMap({
 
   const pins = [];
   let delay = 0;
-  const showRaceNames = pinKind === "runner";
   for (const group of buckets.values()) {
     group.forEach((r, i) => {
       const { x, y } = project(r.lat, r.lng, frame);
       const jitter = i === 0 ? 0 : (i % 2 === 0 ? 1 : -1) * Math.ceil(i / 2) * 7;
       const px = x + jitter;
       const py = y - jitter * 0.35;
-      const cal = pinKind === "runner" ? "runner" : r.calendar;
+      const cal =
+        pinKind === "runner" || pinKind === "nation" ? "runner" : r.calendar;
       const counts = r.counts !== false && r.source !== "gm_other";
-      const titleText = `${r.name} — ${r.place || ""}`;
-      const pinColor =
-        pinKind === "runner" ? countryStyle(r.country_code).pin : null;
+      const who = r.runner_name ? `${r.runner_name} · ` : "";
+      const titleText = `${who}${r.name} — ${r.place || ""}`;
+      let pinColor = null;
+      if (colorBy === "runner" && r.runner_id != null) {
+        pinColor = runnerPinColor(r.runner_id, runnerIndexMap);
+      } else if (pinKind === "runner" || pinKind === "nation") {
+        pinColor = countryStyle(r.country_code).pin;
+      }
       const pinStyle = pinColor
         ? `--pin-delay:${delay}ms;--pin-color:${pinColor}`
         : `--pin-delay:${delay}ms`;
@@ -467,11 +506,11 @@ function buildGeoMap({
       const idxNote =
         counts && r.count_index != null ? `#${r.count_index} ` : "";
       const nameLabel =
-        showRaceNames && shortName
+        labelNames && shortName
           ? `<text class="pin-name${counts ? "" : " is-other"}" x="${labelX.toFixed(1)}" y="${(py + 3.5).toFixed(1)}" text-anchor="${labelSide}">${idxNote}${shortName}</text>`
           : "";
       pins.push(`
-        <g class="map-pin ${mapPinClass(cal)}${pinColor ? " pin-country" : ""}${counts ? "" : " pin-other"}" style="${pinStyle}" data-race="${escapeHtml(r.name)}" data-country="${escapeHtml(String(r.country_code || "").toUpperCase())}">
+        <g class="map-pin ${mapPinClass(cal)}${pinColor ? " pin-country" : ""}${counts ? "" : " pin-other"}" style="${pinStyle}" data-race="${escapeHtml(r.name)}" data-runner="${escapeHtml(String(r.runner_id || ""))}" data-country="${escapeHtml(String(r.country_code || "").toUpperCase())}">
           <title>${escapeHtml(titleText)}</title>
           <circle class="pin-halo" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="11" />
           <circle class="pin-dot" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${counts ? 5.5 : 4.2}" ${pinColor ? `fill="${counts ? pinColor : "#fff"}" stroke="${pinColor || "#1a4d7a"}"` : ""}/>
@@ -500,16 +539,30 @@ function buildGeoMap({
   });
 
   const activeCodes = [...byCountry.keys()].sort();
-  const legendHtml = legend
-    ? `<ul class="map-legend" aria-label="Calendar legend">
+  let legendHtml = "";
+  if (legend === true) {
+    legendHtml = `<ul class="map-legend" aria-label="Calendar legend">
           <li><span class="swatch gm"></span> Grandmaster</li>
           <li><span class="swatch champ"></span> Championship</li>
           <li><span class="swatch candidate"></span> Candidate</li>
           <li><span class="swatch admin"></span> State / province</li>
-        </ul>`
-    : (() => {
-        const hasOther = points.some((r) => r.counts === false || r.source === "gm_other");
-        return `<ul class="map-legend map-legend-countries" aria-label="Countries raced">
+        </ul>`;
+  } else if (legend === "runners" && roster?.length) {
+    legendHtml = `<ul class="map-legend map-legend-countries" aria-label="Runners">
+          ${roster
+            .map((r, i) => {
+              const color = RUNNER_PIN_PALETTE[i % RUNNER_PIN_PALETTE.length];
+              const short = String(r.name || "")
+                .split(/\s+/)
+                .slice(0, 2)
+                .join(" ");
+              return `<li><span class="swatch" style="background:${color}"></span>${escapeHtml(short)} <em>${r.points ?? "—"}pt</em></li>`;
+            })
+            .join("")}
+        </ul>`;
+  } else if (legend === false || legend === "countries") {
+    const hasOther = points.some((r) => r.counts === false || r.source === "gm_other");
+    legendHtml = `<ul class="map-legend map-legend-countries" aria-label="Countries raced">
           ${activeCodes
             .map((code) => {
               const c = countryStyle(code);
@@ -518,7 +571,7 @@ function buildGeoMap({
             .join("")}
           ${hasOther ? `<li><span class="swatch other-atm"></span> Other ATM</li>` : ""}
         </ul>`;
-      })();
+  }
 
   const seaId = `mapSea-${Math.random().toString(36).slice(2, 8)}`;
   return `
@@ -589,11 +642,127 @@ function buildRunnerRaceMap(runner, mapped) {
     rows,
     title: `${runner.name}'s race map`,
     eyebrow: "Grandmaster geography",
-    legend: false,
+    legend: "countries",
     foot: footBits.join(" · "),
     pinKind: "runner",
     fitPoints: true,
+    colorBy: "country",
+    showRaceNames: true,
   });
+}
+
+function buildNationRaceMap(payload) {
+  const pins = payload.pins || [];
+  if (!pins.length) {
+    return `<p class="empty">No scored GM races mapped for ${escapeHtml(
+      payload.country_name || payload.country || "this country"
+    )} yet.</p>`;
+  }
+  const rows = pins.map((r) => ({
+    ...r,
+    calendar: "runner",
+    place: r.place || [r.country, r.region].filter(Boolean).join(" · "),
+  }));
+  const mapHtml = buildGeoMap({
+    rows,
+    title: `${payload.flag || ""} ${payload.country_name || payload.country} grandmasters`.trim(),
+    eyebrow: "Nationality geography",
+    legend: "runners",
+    foot: `${payload.pin_count} scored races · ${payload.runner_count} runners · pins colored by athlete`,
+    pinKind: "nation",
+    fitPoints: true,
+    colorBy: "runner",
+    showRaceNames: true,
+    roster: payload.runners,
+  });
+  const roster = (payload.runners || [])
+    .map(
+      (r, i) => `
+      <button type="button" class="nation-runner" data-id="${r.id}" style="--runner-swatch:${RUNNER_PIN_PALETTE[i % RUNNER_PIN_PALETTE.length]}">
+        <span class="nation-swatch" aria-hidden="true"></span>
+        <span class="nation-runner-name">${escapeHtml(r.name)}</span>
+        <span class="nation-runner-meta">${r.stars}★ · ${r.points} pts · ${r.mapped_count} races</span>
+      </button>`
+    )
+    .join("");
+  return `${mapHtml}<div class="nation-roster" aria-label="Runners on this map">${roster}</div>`;
+}
+
+async function ensureStaticGeoRunners(country, scoredOnly) {
+  const key = `${country}|${scoredOnly ? 1 : 0}`;
+  if (!staticCache.geoRunners[key]) {
+    try {
+      staticCache.geoRunners[key] = await loadStaticJson(
+        `geo-runners-${country.toLowerCase()}${scoredOnly ? "" : "-all"}`
+      );
+    } catch {
+      // Fall back: build client-side from runners.json
+      const bundle = await ensureStaticRunners();
+      const runners = (bundle.runners || []).filter(
+        (r) => String(r.country || "").toUpperCase() === country.toUpperCase()
+      );
+      const pins = [];
+      const roster = [];
+      for (const r of runners) {
+        let mapped = Array.isArray(r.mapped_races) ? r.mapped_races : [];
+        if (scoredOnly) mapped = mapped.filter((m) => m.counts);
+        else mapped = mapped.filter((m) => String(m.source || "").startsWith("gm_"));
+        roster.push({
+          id: r.id,
+          name: r.name,
+          stars: r.stars,
+          points: r.points,
+          gm_counted: r.gm_counted,
+          mapped_count: mapped.length,
+        });
+        for (const m of mapped) {
+          pins.push({
+            ...m,
+            runner_id: r.id,
+            runner_name: r.name,
+            runner_stars: r.stars,
+            runner_points: r.points,
+          });
+        }
+      }
+      staticCache.geoRunners[key] = {
+        country: country.toUpperCase(),
+        country_name: runners[0]?.country_name || country,
+        flag: runners[0]?.flag || "",
+        scored_only: scoredOnly,
+        runner_count: roster.length,
+        pin_count: pins.length,
+        runners: roster,
+        pins,
+      };
+    }
+  }
+  return staticCache.geoRunners[key];
+}
+
+async function loadMaps() {
+  els.grid.classList.remove("events-mode");
+  await ensureAsiaBorders();
+  const country = (els.mapCountry?.value || "HKG").toUpperCase();
+  const scoredOnly = els.mapScoredOnly?.checked !== false;
+  let data;
+  if (STATIC_MODE) {
+    data = await ensureStaticGeoRunners(country, scoredOnly);
+  } else {
+    const params = new URLSearchParams({
+      country,
+      scored_only: scoredOnly ? "true" : "false",
+    });
+    const res = await fetch(`/api/geo/runners?${params}`);
+    if (!res.ok) {
+      els.grid.innerHTML = `<p class="empty">Could not load geography for ${escapeHtml(country)}.</p>`;
+      els.stats.textContent = "Geography unavailable";
+      return;
+    }
+    data = await res.json();
+  }
+  els.stats.textContent = `${data.flag || ""} ${data.country_name || data.country}: ${data.runner_count} runners · ${data.pin_count} mapped races`;
+  els.grid.innerHTML = buildNationRaceMap(data);
 }
 
 function sortIndicator(key) {
@@ -699,11 +868,23 @@ async function loadMeta() {
     ? await loadStaticJson("meta")
     : await (await fetch("/api/meta")).json();
   metaCache = meta;
+  if (els.mapCountry) els.mapCountry.innerHTML = "";
   for (const c of meta.countries) {
     const opt = document.createElement("option");
     opt.value = c.code;
     opt.textContent = `${c.flag || ""} ${c.name}`.trim();
     els.country.appendChild(opt);
+    if (els.mapCountry) {
+      const mapOpt = document.createElement("option");
+      mapOpt.value = c.code;
+      mapOpt.textContent = `${c.flag || ""} ${c.name}`.trim();
+      els.mapCountry.appendChild(mapOpt);
+    }
+  }
+  if (els.mapCountry) {
+    els.mapCountry.value = [...els.mapCountry.options].some((o) => o.value === "HKG")
+      ? "HKG"
+      : els.mapCountry.options[0]?.value || "";
   }
   const seasons = meta.event_seasons || [];
   for (const s of seasons) {
@@ -1062,15 +1243,26 @@ async function openRunner(id) {
 function setView(next) {
   view = next;
   const isRunners = view === "runners";
+  const isEvents = view === "events";
+  const isMaps = view === "maps";
   els.tabRunners.classList.toggle("active", isRunners);
-  els.tabEvents.classList.toggle("active", !isRunners);
+  els.tabEvents.classList.toggle("active", isEvents);
+  els.tabMaps?.classList.toggle("active", isMaps);
   els.runnerControls.classList.toggle("hidden", !isRunners);
-  els.eventControls.classList.toggle("hidden", isRunners);
-  els.pageTitle.textContent = isRunners ? "Grandmasters" : "Events";
+  els.eventControls.classList.toggle("hidden", !isEvents);
+  els.mapControls?.classList.toggle("hidden", !isMaps);
+  els.pageTitle.textContent = isRunners
+    ? "Grandmasters"
+    : isMaps
+      ? "Runner maps"
+      : "Events";
   els.pageLede.textContent = isRunners
     ? "Hall of Fame — search the quest by name, stars, or country."
-    : "Season races on the map — filter by season to see the geographic calendar.";
+    : isMaps
+      ? "Where a nationality’s Grandmasters scored their quest races."
+      : "Season races on the map — filter by season to see the geographic calendar.";
   if (isRunners) loadRunners();
+  else if (isMaps) loadMaps();
   else loadEvents();
 }
 
@@ -1097,6 +1289,11 @@ els.grid.addEventListener("click", (e) => {
     hits[0]?.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
+  const nationRunner = e.target.closest(".nation-runner[data-id]");
+  if (nationRunner) {
+    openRunner(nationRunner.dataset.id);
+    return;
+  }
   const card = e.target.closest(".card[data-kind='runner']");
   if (!card) return;
   openRunner(card.dataset.id);
@@ -1106,6 +1303,7 @@ function scheduleReload() {
   clearTimeout(debounceTimer);
   debounceTimer = setTimeout(() => {
     if (view === "runners") loadRunners();
+    else if (view === "maps") loadMaps();
     else loadEvents();
   }, 120);
 }
@@ -1122,8 +1320,12 @@ els.eventYear.addEventListener("change", loadEvents);
 els.eventCalendar.addEventListener("change", loadEvents);
 els.eventCountry.addEventListener("change", loadEvents);
 
+els.mapCountry?.addEventListener("change", loadMaps);
+els.mapScoredOnly?.addEventListener("change", loadMaps);
+
 els.tabRunners.addEventListener("click", () => setView("runners"));
 els.tabEvents.addEventListener("click", () => setView("events"));
+els.tabMaps?.addEventListener("click", () => setView("maps"));
 
 await loadMeta();
 await loadRunners();

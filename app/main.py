@@ -9,7 +9,11 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .db import connect
-from .runner_races import runner_duv_profiles, runner_gm_races, runner_mapped_races
+from .runner_races import (
+    runner_duv_profiles,
+    runner_gm_races,
+    runner_mapped_races,
+)
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
@@ -255,6 +259,68 @@ def list_rts_races(
         for r in rows
     ]
     return {"total": total, "count": len(races), "years": years, "races": races}
+
+
+@app.get("/api/geo/runners")
+def geo_runners(
+    country: str = Query(default="HKG", min_length=2, max_length=3),
+    scored_only: bool = True,
+) -> dict:
+    """Aggregate geocoded GM races for runners from a nationality (e.g. HKG)."""
+    code = country.upper()
+    with connect() as conn:
+        runners = list(
+            conn.execute(
+                """
+                SELECT * FROM runners
+                WHERE country = ?
+                ORDER BY stars DESC, points DESC, name COLLATE NOCASE
+                """,
+                (code,),
+            )
+        )
+        if not runners:
+            raise HTTPException(status_code=404, detail=f"No runners for {code}")
+        country_name = runners[0]["country_name"]
+        flag = runners[0]["flag"]
+        pins: list[dict] = []
+        roster: list[dict] = []
+        for row in runners:
+            mapped = runner_mapped_races(conn, row)
+            if scored_only:
+                mapped = [m for m in mapped if m.get("counts")]
+            else:
+                mapped = [m for m in mapped if m.get("source", "").startswith("gm_")]
+            roster.append(
+                {
+                    "id": row["id"],
+                    "name": row["name"],
+                    "stars": row["stars"],
+                    "points": row["points"],
+                    "gm_counted": _col(row, "gm_counted"),
+                    "mapped_count": len(mapped),
+                }
+            )
+            for m in mapped:
+                pins.append(
+                    {
+                        **m,
+                        "runner_id": row["id"],
+                        "runner_name": row["name"],
+                        "runner_stars": row["stars"],
+                        "runner_points": row["points"],
+                    }
+                )
+    return {
+        "country": code,
+        "country_name": country_name,
+        "flag": flag,
+        "scored_only": scored_only,
+        "runner_count": len(roster),
+        "pin_count": len(pins),
+        "runners": roster,
+        "pins": pins,
+    }
 
 
 @app.get("/api/runners")

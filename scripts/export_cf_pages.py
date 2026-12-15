@@ -242,6 +242,51 @@ def main() -> None:
         {"total": len(rts_races), "years": rts_years, "races": rts_races},
     )
 
+    # Nationality geography previews (HKG first; other countries with gm pins)
+    by_nat: dict[str, list] = {}
+    for r in runners:
+        by_nat.setdefault(r["country"], []).append(r)
+    for nat, nat_runners in by_nat.items():
+        pins = []
+        roster = []
+        for r in nat_runners:
+            mapped = [m for m in (r.get("mapped_races") or []) if m.get("counts")]
+            roster.append(
+                {
+                    "id": r["id"],
+                    "name": r["name"],
+                    "stars": r["stars"],
+                    "points": r["points"],
+                    "gm_counted": r.get("gm_counted"),
+                    "mapped_count": len(mapped),
+                }
+            )
+            for m in mapped:
+                pins.append(
+                    {
+                        **m,
+                        "runner_id": r["id"],
+                        "runner_name": r["name"],
+                        "runner_stars": r["stars"],
+                        "runner_points": r["points"],
+                    }
+                )
+        if not pins:
+            continue
+        write(
+            f"geo-runners-{nat.lower()}.json",
+            {
+                "country": nat,
+                "country_name": nat_runners[0]["country_name"],
+                "flag": nat_runners[0]["flag"],
+                "scored_only": True,
+                "runner_count": len(roster),
+                "pin_count": len(pins),
+                "runners": roster,
+                "pins": pins,
+            },
+        )
+
     # Cloudflare Pages: SPA-ish headers optional
     (DIST / "_headers").write_text(
         "/*\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n",
