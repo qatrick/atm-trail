@@ -205,67 +205,174 @@ const MAP = {
 };
 
 let asiaBorders = null;
+let asiaAdmin1 = null;
 let asiaBordersPromise = null;
 
+/** Map ATM region labels onto Natural Earth admin1 names when they differ. */
+const REGION_ADMIN_ALIASES = {
+  Izu: ["Shizuoka"],
+  Kyushu: ["Fukuoka", "Kumamoto", "Kagoshima", "Nagasaki", "Oita", "Saga", "Miyazaki"],
+  Penang: ["Penang", "Pulau Pinang"],
+  Lantau: ["Lantau", "Islands"],
+  "New Territories": ["North", "Tai Po", "Sai Kung", "Yuen Long"],
+  Seoul: ["Seoul"],
+  Gangwon: ["Gangwon", "Gangwon-do"],
+  Gandaki: ["Gandaki"],
+  Bagmati: ["Bagmati"],
+  Karnali: ["Karnali"],
+  "Luang Prabang": ["Luang Prabang", "Louangphabang"],
+  "Vang Vieng": ["Vientiane", "Viangchan"],
+  Shan: ["Shan"],
+  Ulaanbaatar: ["Ulaanbaatar", "Ulan Bator"],
+};
+
 async function ensureAsiaBorders() {
-  if (asiaBorders) return asiaBorders;
+  if (asiaBorders && asiaAdmin1) return asiaBorders;
   if (!asiaBordersPromise) {
-    asiaBordersPromise = fetch("/static/asia-borders.json")
-      .then((r) => {
+    asiaBordersPromise = Promise.all([
+      fetch("/static/asia-borders.json").then((r) => {
         if (!r.ok) throw new Error("asia borders missing");
         return r.json();
-      })
-      .then((data) => {
-        asiaBorders = data;
-        return data;
+      }),
+      fetch("/static/asia-admin1.json").then((r) => {
+        if (!r.ok) throw new Error("asia admin1 missing");
+        return r.json();
+      }),
+    ])
+      .then(([countries, admin1]) => {
+        asiaBorders = countries;
+        asiaAdmin1 = admin1;
+        return countries;
       })
       .catch(() => {
-        asiaBorders = { type: "FeatureCollection", features: [] };
+        asiaBorders = asiaBorders || { type: "FeatureCollection", features: [] };
+        asiaAdmin1 = asiaAdmin1 || { type: "FeatureCollection", features: [] };
         return asiaBorders;
       });
   }
   return asiaBordersPromise;
 }
 
-function project(lat, lng) {
-  const x = ((lng - MAP.lon0) / (MAP.lon1 - MAP.lon0)) * MAP.w;
-  const y = ((MAP.lat1 - lat) / (MAP.lat1 - MAP.lat0)) * MAP.h;
+function project(lat, lng, frame = MAP) {
+  const x = ((lng - frame.lon0) / (frame.lon1 - frame.lon0)) * frame.w;
+  const y = ((frame.lat1 - lat) / (frame.lat1 - frame.lat0)) * frame.h;
   return { x, y };
 }
 
-function ringToPath(ring) {
+function frameForPoints(points) {
+  if (!points?.length) return { ...MAP };
+  const lats = points.map((p) => p.lat);
+  const lngs = points.map((p) => p.lng);
+  let lat0 = Math.min(...lats);
+  let lat1 = Math.max(...lats);
+  let lon0 = Math.min(...lngs);
+  let lon1 = Math.max(...lngs);
+  // pad so borders / pins aren't clipped
+  const latPad = Math.max(2.5, (lat1 - lat0) * 0.35);
+  const lonPad = Math.max(3.5, (lon1 - lon0) * 0.35);
+  lat0 = Math.max(MAP.lat0, lat0 - latPad);
+  lat1 = Math.min(MAP.lat1, lat1 + latPad);
+  lon0 = Math.max(MAP.lon0, lon0 - lonPad);
+  lon1 = Math.min(MAP.lon1, lon1 + lonPad);
+  // keep a readable aspect
+  const lonSpan = lon1 - lon0;
+  const latSpan = lat1 - lat0;
+  const targetAspect = MAP.w / MAP.h;
+  const aspect = lonSpan / Math.max(latSpan, 0.01);
+  if (aspect > targetAspect * 1.15) {
+    const need = lonSpan / targetAspect - latSpan;
+    lat0 = Math.max(MAP.lat0, lat0 - need / 2);
+    lat1 = Math.min(MAP.lat1, lat1 + need / 2);
+  } else if (aspect < targetAspect / 1.15) {
+    const need = latSpan * targetAspect - lonSpan;
+    lon0 = Math.max(MAP.lon0, lon0 - need / 2);
+    lon1 = Math.min(MAP.lon1, lon1 + need / 2);
+  }
+  return { ...MAP, lon0, lon1, lat0, lat1 };
+}
+
+function ringToPath(ring, frame = MAP) {
   if (!ring?.length) return "";
   const parts = ring.map((pt, i) => {
     const [lng, lat] = pt;
-    const { x, y } = project(lat, lng);
+    const { x, y } = project(lat, lng, frame);
     return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
   });
   return `${parts.join("")}Z`;
 }
 
-function geomToPath(geom) {
+function geomToPath(geom, frame = MAP) {
   if (!geom) return "";
   if (geom.type === "Polygon") {
-    return (geom.coordinates || []).map(ringToPath).join("");
+    return (geom.coordinates || []).map((r) => ringToPath(r, frame)).join("");
   }
   if (geom.type === "MultiPolygon") {
     return (geom.coordinates || [])
-      .map((poly) => (poly || []).map(ringToPath).join(""))
+      .map((poly) => (poly || []).map((r) => ringToPath(r, frame)).join(""))
       .join("");
   }
   return "";
 }
 
-function countryBorderPaths(activeCodes = []) {
+function countryBorderPaths(activeCodes = [], frame = MAP) {
   const active = new Set((activeCodes || []).map((c) => String(c).toUpperCase()));
   const features = asiaBorders?.features || [];
   return features
     .map((f) => {
       const code = String(f.properties?.atm || "").toUpperCase();
-      const d = geomToPath(f.geometry);
+      const d = geomToPath(f.geometry, frame);
       if (!d) return "";
       const on = active.has(code);
       return `<path class="country-path${on ? " is-active" : ""}" data-country="${escapeHtml(code)}" d="${d}"><title>${escapeHtml(f.properties?.name || code)}</title></path>`;
+    })
+    .join("");
+}
+
+function normLabel(s) {
+  return String(s || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function adminRegionKeys(region) {
+  const raw = String(region || "").trim();
+  if (!raw) return [];
+  const keys = new Set([raw, ...((REGION_ADMIN_ALIASES[raw] || []))]);
+  return [...keys].map(normLabel);
+}
+
+function adminFeatureActive(f, activePairs) {
+  const atm = String(f.properties?.atm || "").toUpperCase();
+  const names = [
+    f.properties?.name,
+    f.properties?.name_ascii,
+    f.properties?.name_ne,
+    f.properties?.island,
+  ]
+    .filter(Boolean)
+    .map(normLabel);
+  for (const [code, region] of activePairs) {
+    if (code !== atm || !region) continue;
+    const keys = adminRegionKeys(region);
+    if (keys.some((k) => names.some((n) => n === k || n.includes(k) || k.includes(n)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function admin1BorderPaths(activePairs = [], frame = MAP) {
+  const features = asiaAdmin1?.features || [];
+  return features
+    .map((f) => {
+      const d = geomToPath(f.geometry, frame);
+      if (!d) return "";
+      const on = adminFeatureActive(f, activePairs);
+      const label = f.properties?.name || "";
+      const atm = f.properties?.atm || "";
+      return `<path class="admin-path${on ? " is-active" : ""}" data-admin="${escapeHtml(label)}" data-country="${escapeHtml(atm)}" d="${d}"><title>${escapeHtml(`${label} (${atm})`)}</title></path>`;
     })
     .join("");
 }
@@ -284,9 +391,11 @@ function buildGeoMap({
   legend = true,
   foot = "",
   pinKind = "calendar",
+  fitPoints = false,
 } = {}) {
   const points = rows.filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lng));
   if (!points.length) return "";
+  const frame = fitPoints ? frameForPoints(points) : { ...MAP };
 
   const buckets = new Map();
   for (const r of points) {
@@ -299,7 +408,7 @@ function buildGeoMap({
   let delay = 0;
   for (const group of buckets.values()) {
     group.forEach((r, i) => {
-      const { x, y } = project(r.lat, r.lng);
+      const { x, y } = project(r.lat, r.lng, frame);
       const jitter = i === 0 ? 0 : (i % 2 === 0 ? 1 : -1) * Math.ceil(i / 2) * 7;
       const px = x + jitter;
       const py = y - jitter * 0.35;
@@ -317,17 +426,19 @@ function buildGeoMap({
   }
 
   const byCountry = new Map();
+  const activePairs = [];
   for (const r of points) {
-    const code = r.country_code || "";
+    const code = String(r.country_code || "").toUpperCase();
     if (!code) continue;
     if (!byCountry.has(code)) byCountry.set(code, { sumLat: 0, sumLng: 0, n: 0 });
     const b = byCountry.get(code);
     b.sumLat += r.lat;
     b.sumLng += r.lng;
     b.n += 1;
+    if (r.region) activePairs.push([code, r.region]);
   }
   const labels = [...byCountry.entries()].map(([code, b]) => {
-    const { x, y } = project(b.sumLat / b.n, b.sumLng / b.n);
+    const { x, y } = project(b.sumLat / b.n, b.sumLng / b.n, frame);
     return `<text class="map-label" x="${x.toFixed(1)}" y="${(y + 20).toFixed(1)}">${escapeHtml(code)}</text>`;
   });
 
@@ -336,9 +447,11 @@ function buildGeoMap({
           <li><span class="swatch gm"></span> Grandmaster</li>
           <li><span class="swatch champ"></span> Championship</li>
           <li><span class="swatch candidate"></span> Candidate</li>
+          <li><span class="swatch admin"></span> State / province</li>
         </ul>`
     : `<ul class="map-legend" aria-label="Race legend">
           <li><span class="swatch runner"></span> Race location</li>
+          <li><span class="swatch admin"></span> State / province</li>
         </ul>`;
 
   const activeCodes = [...byCountry.keys()];
@@ -352,15 +465,16 @@ function buildGeoMap({
         ${legendHtml}
       </div>
       <div class="map-frame">
-        <svg class="asia-map" viewBox="0 0 ${MAP.w} ${MAP.h}" role="img" aria-label="${escapeHtml(title)}">
+        <svg class="asia-map" viewBox="0 0 ${frame.w} ${frame.h}" role="img" aria-label="${escapeHtml(title)}">
           <defs>
             <linearGradient id="mapSea" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#d7e6df"/>
               <stop offset="100%" stop-color="#c5d8ce"/>
             </linearGradient>
           </defs>
-          <rect width="${MAP.w}" height="${MAP.h}" fill="url(#mapSea)"/>
-          <g class="country-borders">${countryBorderPaths(activeCodes)}</g>
+          <rect width="${frame.w}" height="${frame.h}" fill="url(#mapSea)"/>
+          <g class="country-borders">${countryBorderPaths(activeCodes, frame)}</g>
+          <g class="admin-borders">${admin1BorderPaths(activePairs, frame)}</g>
           <g class="country-labels">${labels.join("")}</g>
           <g class="pins">${pins.join("")}</g>
         </svg>
@@ -387,7 +501,7 @@ function buildSeasonMap(rows) {
     title: `${seasonNote} across Asia`,
     eyebrow: "Geographic calendar",
     legend: true,
-    foot: `${atm.filter((r) => Number.isFinite(r.lat)).length} mapped races · country borders + state/province in the table`,
+    foot: `${atm.filter((r) => Number.isFinite(r.lat)).length} mapped races · country + state/province borders`,
   });
 }
 
@@ -403,8 +517,9 @@ function buildRunnerRaceMap(runner, mapped) {
     title: `${runner.name}'s race map`,
     eyebrow: "Grandmaster geography",
     legend: false,
-    foot: `${rows.filter((r) => Number.isFinite(r.lat)).length} races with locations`,
+    foot: `${rows.filter((r) => Number.isFinite(r.lat)).length} races · country + state/province`,
     pinKind: "runner",
+    fitPoints: true,
   });
 }
 

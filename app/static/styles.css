@@ -289,6 +289,7 @@ html, body {
 .map-legend .swatch.champ { background: #c9a227; }
 .map-legend .swatch.candidate { background: #6b7a70; }
 .map-legend .swatch.runner { background: #1a4d7a; }
+.map-legend .swatch.admin { background: #c9a227; }
 
 .map-frame {
   padding: 0.35rem 0.75rem 0.35rem;
@@ -302,16 +303,30 @@ html, body {
 }
 
 .country-borders .country-path {
-  fill: rgba(143, 184, 154, 0.55);
-  stroke: rgba(22, 53, 40, 0.45);
-  stroke-width: 0.9;
+  fill: rgba(143, 184, 154, 0.38);
+  stroke: rgba(22, 53, 40, 0.55);
+  stroke-width: 1.1;
   transition: fill 0.2s ease, stroke 0.2s ease;
 }
 
 .country-borders .country-path.is-active {
-  fill: rgba(42, 107, 74, 0.42);
-  stroke: rgba(22, 53, 40, 0.75);
-  stroke-width: 1.2;
+  fill: rgba(42, 107, 74, 0.22);
+  stroke: rgba(22, 53, 40, 0.8);
+  stroke-width: 1.35;
+}
+
+.admin-borders .admin-path {
+  fill: transparent;
+  stroke: rgba(22, 53, 40, 0.22);
+  stroke-width: 0.55;
+  pointer-events: none;
+}
+
+.admin-borders .admin-path.is-active {
+  fill: rgba(201, 162, 39, 0.28);
+  stroke: rgba(122, 95, 16, 0.85);
+  stroke-width: 1.05;
+  pointer-events: auto;
 }
 
 .map-label {

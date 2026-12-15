@@ -59,9 +59,10 @@ def main() -> None:
 
     shutil.copy2(APP_STATIC / "styles.css", DIST / "static" / "styles.css")
     shutil.copy2(APP_STATIC / "app.js", DIST / "static" / "app.js")
-    borders = APP_STATIC / "asia-borders.json"
-    if borders.exists():
-        shutil.copy2(borders, DIST / "static" / "asia-borders.json")
+    for geo_name in ("asia-borders.json", "asia-admin1.json"):
+        geo_path = APP_STATIC / geo_name
+        if geo_path.exists():
+            shutil.copy2(geo_path, DIST / "static" / geo_name)
     html = (APP_STATIC / "index.html").read_text(encoding="utf-8")
     html = html.replace("<body>", '<body data-static="1">', 1)
     (DIST / "index.html").write_text(html, encoding="utf-8")
