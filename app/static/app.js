@@ -267,9 +267,9 @@ function frameForPoints(points) {
   let lat1 = Math.max(...lats);
   let lon0 = Math.min(...lngs);
   let lon1 = Math.max(...lngs);
-  // pad so borders / pins aren't clipped
-  const latPad = Math.max(2.5, (lat1 - lat0) * 0.35);
-  const lonPad = Math.max(3.5, (lon1 - lon0) * 0.35);
+  // pad so borders / pins aren't clipped (keep tight for province readability)
+  const latPad = Math.max(1.6, (lat1 - lat0) * 0.22);
+  const lonPad = Math.max(2.2, (lon1 - lon0) * 0.22);
   lat0 = Math.max(MAP.lat0, lat0 - latPad);
   lat1 = Math.min(MAP.lat1, lat1 + latPad);
   lon0 = Math.max(MAP.lon0, lon0 - lonPad);

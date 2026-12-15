@@ -323,10 +323,16 @@ html, body {
 }
 
 .admin-borders .admin-path.is-active {
-  fill: rgba(201, 162, 39, 0.28);
-  stroke: rgba(122, 95, 16, 0.85);
-  stroke-width: 1.05;
+  fill: rgba(201, 162, 39, 0.45);
+  stroke: rgba(122, 95, 16, 0.95);
+  stroke-width: 1.35;
   pointer-events: auto;
+}
+
+.drawer .admin-borders .admin-path.is-active {
+  fill: rgba(201, 162, 39, 0.55);
+  stroke: #7a5f10;
+  stroke-width: 1.6;
 }
 
 .map-label {
