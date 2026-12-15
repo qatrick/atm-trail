@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.runner_races import runner_mapped_races  # noqa: E402
+from app.runner_races import runner_gm_races, runner_mapped_races  # noqa: E402
 
 DB = ROOT / "data" / "grandmasters.db"
 APP_STATIC = ROOT / "app" / "static"
@@ -44,9 +44,13 @@ def row_to_runner(
         "duv_runner_id": row["duv_runner_id"],
         "duv_url": row["duv_url"],
         "duv_match_status": row["duv_match_status"],
+        "quest_started_on": row["quest_started_on"] if "quest_started_on" in row.keys() else "",
+        "gm_counted": row["gm_counted"] if "gm_counted" in row.keys() else None,
+        "gm_exceptions": row["gm_exceptions"] if "gm_exceptions" in row.keys() else None,
         "links": links,
         "races": races,
         "mapped_races": mapped_races or [],
+        "gm_races": [],
         "status": [],
     }
 
@@ -87,14 +91,14 @@ def main() -> None:
     for r in conn.execute(
         "SELECT * FROM runners ORDER BY stars DESC, points DESC, name COLLATE NOCASE"
     ):
-        runners.append(
-            row_to_runner(
-                r,
-                links_by.get(r["id"], []),
-                races_by.get(r["id"], []),
-                runner_mapped_races(conn, r),
-            )
+        item = row_to_runner(
+            r,
+            links_by.get(r["id"], []),
+            races_by.get(r["id"], []),
+            runner_mapped_races(conn, r),
         )
+        item["gm_races"] = runner_gm_races(conn, r["id"])
+        runners.append(item)
 
     countries = [
         {"code": r["country"], "name": r["country_name"], "flag": r["flag"]}

@@ -517,7 +517,7 @@ function buildRunnerRaceMap(runner, mapped) {
     title: `${runner.name}'s race map`,
     eyebrow: "Grandmaster geography",
     legend: false,
-    foot: `${rows.filter((r) => Number.isFinite(r.lat)).length} ATM races · country + state/province`,
+    foot: `${rows.filter((r) => Number.isFinite(r.lat)).length} scored GM races · country + state/province`,
     pinKind: "runner",
     fitPoints: true,
   });
@@ -829,6 +829,97 @@ async function loadEvents() {
   renderEventsTable();
 }
 
+function gmRacesHtml(r) {
+  const all = Array.isArray(r.gm_races) ? r.gm_races : [];
+  if (!all.length) {
+    return `<p class="sub" style="margin-top:1.1rem">No scored GM races reconstructed yet (needs DUV ∩ ATM calendar).</p>`;
+  }
+  const questOn = (r.quest_started_on || "").trim();
+  const isException = (g) =>
+    g.before_quest === true ||
+    (questOn && g.date_start && g.date_start < questOn) ||
+    /exception\s*—\s*before quest/i.test(g.notes || "");
+  const counted = all.filter((g) => g.counts);
+  const exceptions = all.filter((g) => !g.counts && isException(g));
+  const other = all.filter((g) => !g.counts && !isException(g));
+  const cardPts = r.points ?? "—";
+  const recon = r.gm_counted ?? counted.length;
+  const fromProfile = all.some((g) => /hall of fame profile/i.test(g.notes || ""));
+  const sourceNote = fromProfile
+    ? "from <b>ATM race profile</b>"
+    : "DUV ∩ ATM calendar";
+  const rows = (list) =>
+    list
+      .map((g) => {
+        const dist =
+          g.distance_km != null && g.distance_km !== ""
+            ? `${Number(g.distance_km)} km`
+            : "—";
+        const n = g.count_index;
+        const star =
+          g.counts && (n === 6 || n === 10 || n === 15 || n === 20)
+            ? `<span class="gm-tag star" title="${n === 6 ? "1★" : n === 10 ? "2★" : n === 15 ? "3★" : "4★"}">${n === 6 ? "1★" : n === 10 ? "2★" : n === 15 ? "3★" : "4★"}</span>`
+            : "";
+        const idx = g.counts && n != null ? `#${n}` : "·";
+        const abroad = g.abroad ? `<span class="gm-tag abroad" title="Abroad">✈</span>` : "";
+        const name = g.results_url
+          ? `<a href="${escapeHtml(g.results_url)}" target="_blank" rel="noopener">${escapeHtml(g.event_name)}</a>`
+          : escapeHtml(g.event_name);
+        const note = g.notes
+          ? `<div class="gm-note">${escapeHtml(g.notes)}</div>`
+          : "";
+        const rowClass = g.counts ? "counts" : isException(g) ? "exception" : "nocount";
+        return `<tr class="${rowClass}">
+          <td class="gm-idx">${idx}</td>
+          <td class="gm-date">${escapeHtml(g.date_start || "—")}</td>
+          <td class="gm-name">${name}${abroad}${star}${note}</td>
+          <td class="gm-ccy">${escapeHtml(g.country_code || "")}</td>
+          <td class="gm-dist">${escapeHtml(dist)}</td>
+          <td class="gm-time">${escapeHtml(g.finish_time || "")}</td>
+        </tr>`;
+      })
+      .join("");
+
+  const questLine = questOn
+    ? `<p class="gm-quest">GM quest started <b>${escapeHtml(questOn)}</b> · ${sourceNote} · reconstructed <b>${recon}</b> / ATM card <b>${escapeHtml(String(cardPts))}</b></p>`
+    : `<p class="sub">Scored GM races · ${sourceNote} · reconstructed <b>${recon}</b> / ATM card <b>${escapeHtml(String(cardPts))}</b> · <i>quest start not set</i></p>`;
+
+  let extras = "";
+  if (exceptions.length) {
+    extras += `
+      <details class="gm-other gm-exceptions" open>
+        <summary>Exceptions before quest start (${exceptions.length}) — not counted</summary>
+        <table class="gm-table compact">
+          <tbody>${rows(exceptions)}</tbody>
+        </table>
+      </details>`;
+  }
+  if (other.length) {
+    extras += `
+      <details class="gm-other">
+        <summary>Also matched (${other.length}) — repeats / borderline / review</summary>
+        <table class="gm-table compact">
+          <tbody>${rows(other)}</tbody>
+        </table>
+      </details>`;
+  }
+
+  return `
+    <div class="gm-block">
+      <h3>Scored GM races</h3>
+      ${questLine}
+      <table class="gm-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Date</th><th>Event</th><th></th><th>Dist</th><th>Time</th>
+          </tr>
+        </thead>
+        <tbody>${rows(counted)}</tbody>
+      </table>
+      ${extras}
+    </div>`;
+}
+
 async function openRunner(id) {
   let r;
   if (STATIC_MODE) {
@@ -843,39 +934,7 @@ async function openRunner(id) {
   await ensureAsiaBorders();
   const mapped = r.mapped_races || [];
   const raceMap = buildRunnerRaceMap(r, mapped);
-  const pointsNote =
-    mapped.length && r.points
-      ? `<p class="sub map-points-note">${r.points} GM points · ${mapped.length} ATM races plotted</p>`
-      : "";
-  const raceList =
-    mapped.length > 0
-      ? `<h3 class="drawer-section-title">ATM race history (${mapped.length})</h3>
-         ${pointsNote}
-         <ul class="race-list">${mapped
-           .map((x) => {
-             const when = x.raced_on ? `<span class="race-when">${escapeHtml(String(x.raced_on).slice(0, 10))}</span>` : "";
-             const place = x.place && x.place !== "—"
-               ? `<span class="race-place">${escapeHtml(x.place)}</span>`
-               : "";
-             const meta = [x.distances, x.finish_time ? `finish ${x.finish_time}` : ""]
-               .filter(Boolean)
-               .join(" · ");
-             return `<li>
-               <div class="race-line">
-                 ${when}
-                 <strong>${escapeHtml(x.name || x.label)}</strong>
-               </div>
-               ${place}
-               ${meta ? `<div class="race-meta">${escapeHtml(meta)}</div>` : ""}
-             </li>`;
-           })
-           .join("")}</ul>`
-      : r.races?.length > 0
-        ? `<h3 class="drawer-section-title">Race history</h3>
-           <ul class="race-list">${r.races
-             .map((x) => `<li>${escapeHtml(x.label)}</li>`)
-             .join("")}</ul>`
-        : `<p class="sub" style="margin-top:1.1rem">No race list archived for this runner yet.</p>`;
+  const raceList = gmRacesHtml(r);
 
   const links = (r.links || [])
     .map(

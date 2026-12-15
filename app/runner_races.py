@@ -1,65 +1,18 @@
-"""Geocode a grandmaster's race history for map illustration."""
+"""Geocode a grandmaster's race history for map illustration.
+
+Prefer scored GM races (DUV ∩ ATM calendar → gm_races.counts=1). Fall back to
+Hall of Fame profile lines, then RTS / last_race when gm_races are missing.
+"""
 from __future__ import annotations
 
 import re
 import sys
-from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 from event_geo import locate_race_name  # noqa: E402
-
-DUV_TO_ATM = {
-    "HKG": "HKG",
-    "MAS": "MAS",
-    "PHI": "PHI",
-    "VIE": "VIE",
-    "INA": "INA",
-    "THA": "THA",
-    "CHN": "CHN",
-    "TPE": "TPE",
-    "MYA": "MYA",
-    "CAM": "CAM",
-    "JPN": "JPN",
-    "KOR": "KOR",
-    "NEP": "NEP",
-    "LAO": "LAO",
-    "SGP": "SGP",
-    "IND": "IND",
-    "MGL": "MGL",
-    "BAN": "BAN",
-    "BRU": "BRU",
-}
-
-# Strong ATM race aliases (DUV label → search boost)
-ATM_ALIASES: list[tuple[str, str]] = [
-    (r"\bbutm\b|borneo ultra trail marathon", "BUTM"),
-    (r"\btmbt\b|most beautiful thing", "Borneo TMBT"),
-    (r"fish\s*n\s*sheep", "Ultra Fish n Sheep"),
-    (r"\b9 dragons\b", "The 9 Dragons"),
-    (r"\bhk168\b|\bhk\s*168\b", "HK168"),
-    (r"\bkorea\s*50", "Korea 50"),
-    (r"chiang rai", "Ultra Trail Chiang Rai"),
-    (r"vietnam mountain marathon|\bvmm\b", "Vietnam Mountain Marathon"),
-    (r"trail des gombak", "Trail des Gombak"),
-    (r"\bpunisher\b", "The Punisher"),
-    (r"ultimate trails of penang|buff epic.*penang", "Ultimate Trails of Penang"),
-    (r"\bbtr\b", "BTR Challenge"),
-    (r"\bsilabur\b", "Silabur Ultra Trail"),
-    (r"dalat ultra", "Dalat Ultra Trail"),
-    (r"sierra madre", "Sierra Madre Trail Ultra"),
-    (r"lantau\s*(70|trail race)", "Lantau 70"),
-    (r"\bkalaw\b", "Kalaw Ultra Trail Run"),
-    (r"mu cang chai|\bmcc\b", "Mu Cang Chai Ultra Trail"),
-    (r"\bbagtit\b", "Bagtit Ultra"),
-    (r"bali ultra", "Bali Ultra Trail"),
-    (r"kadamaian|\bkar\b", "KAR Ultra"),
-    (r"dark 45", "Ferei Dark 45"),
-    (r"sai kung", "UM de Sai Kung"),
-    (r"angkor", "Angkor"),
-]
 
 
 def _col(row: Any, key: str, default: Any = None) -> Any:
@@ -86,84 +39,6 @@ def _clean_finish_time(raw: str) -> str:
     return text
 
 
-def _norm(s: str) -> str:
-    s = (s or "").lower()
-    s = re.sub(r"\d+(?:\.\d+)?\s*(?:km|mi|miles?|k)\b", " ", s)
-    s = re.sub(r"[^a-z0-9]+", " ", s)
-    s = re.sub(
-        r"\b(km|ultra|trail|race|marathon|by|utmb|atm|the|of|and|run)\b",
-        " ",
-        s,
-    )
-    return re.sub(r"\s+", " ", s).strip()
-
-
-def _tokens(s: str) -> set[str]:
-    return set(_norm(s).split())
-
-
-def _alias_boost(name: str) -> str:
-    for pat, label in ATM_ALIASES:
-        if re.search(pat, name or "", re.I):
-            return f"{label} {name}"
-    return name or ""
-
-
-_GENERIC_TOKENS = {
-    "100",
-    "50",
-    "70",
-    "75",
-    "80",
-    "85",
-    "110",
-    "122",
-    "168",
-    "45",
-    "hong",
-    "kong",
-    "malaysia",
-    "philippines",
-    "vietnam",
-    "thailand",
-    "indonesia",
-    "japan",
-    "korea",
-    "nepal",
-    "laos",
-    "myanmar",
-    "china",
-    "taiwan",
-    "singapore",
-    "india",
-    "mongolia",
-    "borneo",
-}
-
-
-def match_score(duv_name: str, event_name: str, duv_cc: str, event_cc: str) -> float:
-    atm = DUV_TO_ATM.get((duv_cc or "").upper(), (duv_cc or "").upper())
-    if atm and event_cc and atm != event_cc:
-        return 0.0
-    left = _alias_boost(duv_name)
-    nt, et = _tokens(left), _tokens(event_name)
-    if not nt or not et:
-        return 0.0
-    inter = nt & et
-    if not inter:
-        return 0.0
-    distinctive = inter - _GENERIC_TOKENS
-    if not distinctive:
-        return 0.0
-    jacc = len(inter) / len(nt | et)
-    ratio = SequenceMatcher(None, _norm(left), _norm(event_name)).ratio()
-    score = 0.6 * ratio + 0.4 * jacc
-    # Require at least one distinctive shared token and a real overlap signal
-    if len(distinctive) == 1 and score < 0.72 and ratio < 0.7:
-        return score * 0.85
-    return score
-
-
 def mapped_race(
     *,
     name: str,
@@ -182,36 +57,29 @@ def mapped_race(
     atm_event_id: int | None = None,
     season: int | None = None,
     calendar: str = "",
+    count_index: int | None = None,
+    abroad: bool = False,
+    notes: str = "",
 ) -> dict:
-    geo = locate_race_name(name, country_code)
-    # Prefer explicit ATM event geography when present
-    if country_code:
-        geo["country_code"] = country_code
-    if country:
-        geo["country"] = country
-    if region:
-        geo["region"] = region
-    if locality:
-        geo["locality"] = locality
-    # Always resolve coords from the best country/region we have
     resolved = locate_race_name(
-        " ".join(filter(None, [name, geo.get("region") or region])),
-        geo.get("country_code") or country_code,
+        " ".join(filter(None, [name, region])),
+        country_code or None,
     )
-    if resolved.get("country"):
-        geo["country"] = geo.get("country") or resolved["country"]
-    if resolved.get("country_code"):
-        geo["country_code"] = geo.get("country_code") or resolved["country_code"]
-    if resolved.get("region"):
-        # Prefer normalized admin name when locate improved it
-        geo["region"] = resolved["region"]
-    if lat is not None and lng is not None and not resolved.get("region"):
-        geo["lat"], geo["lng"] = lat, lng
-    else:
-        geo["lat"] = resolved.get("lat") if resolved.get("lat") is not None else lat
-        geo["lng"] = resolved.get("lng") if resolved.get("lng") is not None else lng
+    geo_country = country or resolved.get("country") or ""
+    geo_code = country_code or resolved.get("country_code") or ""
+    geo_region = resolved.get("region") or region or ""
+    geo_locality = locality or resolved.get("locality") or ""
+    geo_lat = lat if lat is not None else resolved.get("lat")
+    geo_lng = lng if lng is not None else resolved.get("lng")
+    if geo_lat is None or geo_lng is None:
+        again = locate_race_name(name, geo_code or None)
+        geo_lat = again.get("lat") if geo_lat is None else geo_lat
+        geo_lng = again.get("lng") if geo_lng is None else geo_lng
+        geo_country = geo_country or again.get("country") or ""
+        geo_code = geo_code or again.get("country_code") or ""
+        geo_region = geo_region or again.get("region") or ""
 
-    place_bits = [geo.get("country") or "", geo.get("region") or ""]
+    place_bits = [geo_country, geo_region]
     place = " · ".join(b for b in place_bits if b) or "—"
     return {
         "name": name,
@@ -223,148 +91,148 @@ def mapped_race(
         "total_points": total_points,
         "url": url,
         "place": place,
-        "country": geo.get("country") or "",
-        "country_code": geo.get("country_code") or "",
-        "region": geo.get("region") or "",
-        "locality": geo.get("locality") or "",
-        "lat": geo.get("lat"),
-        "lng": geo.get("lng"),
+        "country": geo_country,
+        "country_code": geo_code,
+        "region": geo_region,
+        "locality": geo_locality,
+        "lat": geo_lat,
+        "lng": geo_lng,
         "atm_event_id": atm_event_id,
         "season": season,
         "calendar": calendar,
+        "count_index": count_index,
+        "abroad": abroad,
+        "notes": notes,
     }
 
 
-def _load_events(conn: Any) -> list[Any]:
+def _event_by_id(conn: Any, event_id: int | None) -> Any | None:
+    if not event_id:
+        return None
     try:
-        return list(conn.execute("SELECT * FROM events"))
+        return conn.execute("SELECT * FROM events WHERE id = ?", (event_id,)).fetchone()
+    except Exception:
+        return None
+
+
+def runner_gm_races(conn: Any, runner_id: int) -> list[dict]:
+    """Return scored GM race rows for API / UI (same shape as live archive)."""
+    try:
+        rows = conn.execute(
+            """
+            SELECT event_id, date_start, event_name, country_code, distance_km,
+                   finish_time, family, qualifies, counts, count_index, abroad,
+                   match_score, results_url, notes, before_quest
+            FROM gm_races
+            WHERE runner_id = ?
+            ORDER BY
+              CASE WHEN date_start IS NULL OR date_start = '' THEN 1 ELSE 0 END,
+              date_start,
+              count_index
+            """,
+            (runner_id,),
+        ).fetchall()
     except Exception:
         return []
-
-
-def _best_event(events: list[Any], name: str, country_code: str = "") -> tuple[Any | None, float]:
-    best = None
-    best_s = 0.0
-    alias_labels = [label for pat, label in ATM_ALIASES if re.search(pat, name or "", re.I)]
-    for e in events:
-        s = match_score(name, e["name"], country_code, e["country_code"] or "")
-        # Alias bridge: require distinctive alias tokens to appear on the ATM event
-        ev_toks = _tokens(e["name"] or "")
-        for label in alias_labels:
-            label_toks = _tokens(label) - _GENERIC_TOKENS
-            if not label_toks:
-                continue
-            hit = label_toks & ev_toks
-            if label_toks <= ev_toks:
-                s = max(s, 0.78)
-            elif hit and len(hit) >= max(1, len(label_toks) - 1):
-                s = max(s, 0.7)
-        if s > best_s:
-            best_s = s
-            best = e
-    return best, best_s
-
-
-def _dedupe_key(name: str, raced_on: str | None) -> str:
-    year = (raced_on or "")[:4]
-    base = _norm(name)
-    base = re.sub(r"\b\d+(?:\.\d+)?\b", " ", base)
-    base = re.sub(r"\s+", " ", base).strip()
-    return f"{base[:48]}|{year}"
+    out = []
+    for r in rows:
+        out.append(
+            {
+                "event_id": r["event_id"],
+                "date_start": r["date_start"],
+                "event_name": r["event_name"],
+                "country_code": r["country_code"] or "",
+                "distance_km": r["distance_km"],
+                "finish_time": r["finish_time"] or "",
+                "family": r["family"] or "",
+                "qualifies": bool(r["qualifies"]),
+                "counts": bool(r["counts"]),
+                "count_index": r["count_index"],
+                "abroad": bool(r["abroad"]),
+                "match_score": r["match_score"],
+                "results_url": r["results_url"] or "",
+                "notes": r["notes"] or "",
+                "before_quest": bool(r["before_quest"]),
+            }
+        )
+    return out
 
 
 def runner_mapped_races(conn: Any, row: Any) -> list[dict]:
-    """Build geocoded ATM race list from profile, DUV↔events, RTS, last race."""
+    """Build geocoded race list — scored GM races first when present."""
     mapped: list[dict] = []
     seen: set[str] = set()
-    events = _load_events(conn)
 
     def add(item: dict) -> None:
-        key = _dedupe_key(item.get("name") or "", item.get("raced_on"))
+        key = f"{(item.get('name') or '').lower()}|{(item.get('raced_on') or '')[:10]}"
         if key in seen:
             return
         seen.add(key)
         mapped.append(item)
 
-    # 1) Hall of Fame profile race lines (authoritative when present)
+    # 1) Scored GM races that count toward the ATM card
+    try:
+        gm_rows = list(
+            conn.execute(
+                """
+                SELECT * FROM gm_races
+                WHERE runner_id = ? AND counts = 1
+                ORDER BY count_index, date_start
+                """,
+                (row["id"],),
+            )
+        )
+    except Exception:
+        gm_rows = []
+
+    for g in gm_rows:
+        ev = _event_by_id(conn, g["event_id"])
+        dist = ""
+        if g["distance_km"] is not None:
+            dist = f"{g['distance_km']:g} km"
+        add(
+            mapped_race(
+                name=g["event_name"] or (ev["name"] if ev else ""),
+                raced_on=g["date_start"],
+                distances=dist,
+                source="gm_scored",
+                finish_time=g["finish_time"] or "",
+                url=g["results_url"] or "",
+                country=(ev["country"] if ev else "") or "",
+                country_code=(g["country_code"] or (ev["country_code"] if ev else "") or ""),
+                region=(ev["region"] if ev else "") or "",
+                locality=_col(ev, "locality") if ev else "",
+                lat=_col(ev, "lat") if ev else None,
+                lng=_col(ev, "lng") if ev else None,
+                atm_event_id=g["event_id"] or (ev["id"] if ev else None),
+                season=_col(ev, "season") if ev else None,
+                calendar=(ev["calendar"] if ev else "") or "",
+                count_index=g["count_index"],
+                abroad=bool(g["abroad"]),
+                notes=g["notes"] or "",
+            )
+        )
+
+    if mapped:
+        mapped.sort(
+            key=lambda x: (
+                x.get("count_index") is None,
+                x.get("count_index") or 999,
+                x.get("raced_on") or "9999",
+            )
+        )
+        return mapped
+
+    # 2) Fallback: Hall of Fame profile races
     for r in conn.execute(
         "SELECT raced_on, label FROM races WHERE runner_id = ? ORDER BY sort_key",
         (row["id"],),
     ):
         label = r["label"] or ""
         name = label.split(" - ", 1)[1].strip() if " - " in label else label
-        ev, score = _best_event(events, name)
-        if ev and score >= 0.5:
-            add(
-                mapped_race(
-                    name=name or label,
-                    raced_on=r["raced_on"],
-                    source="profile",
-                    country=ev["country"] or "",
-                    country_code=ev["country_code"] or "",
-                    region=ev["region"] or "",
-                    locality=_col(ev, "locality") or "",
-                    lat=_col(ev, "lat"),
-                    lng=_col(ev, "lng"),
-                    atm_event_id=ev["id"],
-                    season=_col(ev, "season"),
-                    calendar=ev["calendar"] or "",
-                )
-            )
-        else:
-            add(mapped_race(name=name or label, raced_on=r["raced_on"], source="profile"))
+        add(mapped_race(name=name or label, raced_on=r["raced_on"], source="profile"))
 
-    # 2) DUV results matched to ATM calendar events (= GM-quest races)
-    try:
-        duv_rows = list(
-            conn.execute(
-                """
-                SELECT duv_event_id, date_label, raced_on, name, country_code,
-                       distances, finish_time
-                FROM duv_results
-                WHERE runner_id = ?
-                ORDER BY raced_on, name
-                """,
-                (row["id"],),
-            )
-        )
-    except Exception:
-        duv_rows = []
-
-    for r in duv_rows:
-        name = r["name"] or ""
-        cc = r["country_code"] or ""
-        ev, score = _best_event(events, name, cc)
-        alias_hit = any(re.search(p, name, re.I) for p, _ in ATM_ALIASES)
-        atm_mark = bool(re.search(r"\bATM\b", name, re.I))
-        # Prefer solid name+country matches; aliases need a real event hit
-        ok = (
-            score >= 0.62
-            or (alias_hit and score >= 0.55)
-            or (atm_mark and score >= 0.5)
-        )
-        if not ok or not ev:
-            continue
-        add(
-            mapped_race(
-                name=name,
-                raced_on=r["raced_on"] or (str(r["date_label"]) if r["date_label"] else None),
-                distances=r["distances"] or "",
-                source="duv_atm",
-                finish_time=r["finish_time"] or "",
-                country=ev["country"] or "",
-                country_code=ev["country_code"] or "",
-                region=ev["region"] or "",
-                locality=_col(ev, "locality") or "",
-                lat=_col(ev, "lat"),
-                lng=_col(ev, "lng"),
-                atm_event_id=ev["id"],
-                season=_col(ev, "season"),
-                calendar=ev["calendar"] or "",
-            )
-        )
-
-    # 3) RTS Asia Trail Master Series results
+    # 3) Fallback: RTS Asia Trail Master Series
     rts_id = _col(row, "rts_runner_id")
     if rts_id:
         try:
@@ -380,82 +248,33 @@ def runner_mapped_races(conn: Any, row: Any) -> list[dict]:
                 (str(rts_id),),
             ):
                 year = r["year"]
-                name = r["race_name"] or ""
-                ev, score = _best_event(events, name)
-                if ev and score >= 0.45:
-                    add(
-                        mapped_race(
-                            name=name,
-                            raced_on=str(year) if year else None,
-                            distances=r["distances"] or "",
-                            source="rts",
-                            finish_time=r["finish_time"] or "",
-                            total_points=str(r["total_points"] or ""),
-                            url=r["url"] or "",
-                            country=ev["country"] or "",
-                            country_code=ev["country_code"] or "",
-                            region=ev["region"] or "",
-                            locality=_col(ev, "locality") or "",
-                            lat=_col(ev, "lat"),
-                            lng=_col(ev, "lng"),
-                            atm_event_id=ev["id"],
-                            season=_col(ev, "season"),
-                            calendar=ev["calendar"] or "",
-                        )
+                add(
+                    mapped_race(
+                        name=r["race_name"] or "",
+                        raced_on=str(year) if year else None,
+                        distances=r["distances"] or "",
+                        source="rts",
+                        finish_time=r["finish_time"] or "",
+                        total_points=str(r["total_points"] or ""),
+                        url=r["url"] or "",
                     )
-                else:
-                    add(
-                        mapped_race(
-                            name=name,
-                            raced_on=str(year) if year else None,
-                            distances=r["distances"] or "",
-                            source="rts",
-                            finish_time=r["finish_time"] or "",
-                            total_points=str(r["total_points"] or ""),
-                            url=r["url"] or "",
-                        )
-                    )
+                )
         except Exception:
             pass
 
-    # 4) Last known race / graduation race
     last = (_col(row, "last_race") or "").strip()
     if last:
         last_name = {
             "MCC": "Mu Cang Chai Ultra Trail",
             "VMM": "Vietnam Mountain Marathon",
         }.get(last.upper(), last)
-        ev, score = _best_event(events, last_name)
-        if ev and score >= 0.45:
-            add(
-                mapped_race(
-                    name=last_name,
-                    raced_on=(_col(row, "graduated_on") or "")[:10] or None,
-                    source="last_race",
-                    country=ev["country"] or "",
-                    country_code=ev["country_code"] or "",
-                    region=ev["region"] or "",
-                    locality=_col(ev, "locality") or "",
-                    lat=_col(ev, "lat"),
-                    lng=_col(ev, "lng"),
-                    atm_event_id=ev["id"],
-                    season=_col(ev, "season"),
-                    calendar=ev["calendar"] or "",
-                )
+        add(
+            mapped_race(
+                name=last_name,
+                raced_on=(_col(row, "graduated_on") or "")[:10] or None,
+                source="last_race",
             )
-        else:
-            add(
-                mapped_race(
-                    name=last_name,
-                    raced_on=(_col(row, "graduated_on") or "")[:10] or None,
-                    source="last_race",
-                )
-            )
-
-    mapped.sort(
-        key=lambda x: (
-            x.get("raced_on") or "9999",
-            (x.get("name") or "").lower(),
         )
-    )
+
+    mapped.sort(key=lambda x: (x.get("raced_on") or "9999", (x.get("name") or "").lower()))
     return mapped

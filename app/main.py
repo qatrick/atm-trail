@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .db import connect
-from .runner_races import runner_mapped_races
+from .runner_races import runner_gm_races, runner_mapped_races
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
@@ -48,6 +48,9 @@ def row_to_runner(row: Any, links: list[dict] | None = None) -> dict:
         "duv_runner_id": _col(row, "duv_runner_id"),
         "duv_url": duv_url,
         "duv_match_status": _col(row, "duv_match_status"),
+        "quest_started_on": _col(row, "quest_started_on") or "",
+        "gm_counted": _col(row, "gm_counted"),
+        "gm_exceptions": _col(row, "gm_exceptions"),
         "links": links or [],
     }
 
@@ -328,12 +331,14 @@ def get_runner(runner_id: int) -> dict:
             )
         ]
         mapped = runner_mapped_races(conn, row)
+        gm_races = runner_gm_races(conn, runner_id)
         status = []
         # status lines live only in JSON archive; optional later
 
     data = row_to_runner(row, links)
     data["races"] = races
     data["mapped_races"] = mapped
+    data["gm_races"] = gm_races
     data["status"] = status
     data["profile_heading"] = row["profile_heading"]
     return data

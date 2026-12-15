@@ -757,6 +757,101 @@ html, body {
 }
 .race-list li:first-child { border-top: none; }
 
+.gm-block {
+  margin-top: 1.25rem;
+}
+.gm-block h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--forest);
+}
+.gm-block > .sub,
+.gm-block > .gm-quest {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 0.84rem;
+}
+.gm-block > .sub b,
+.gm-block > .gm-quest b { color: var(--ink); font-weight: 700; }
+.gm-quest {
+  color: var(--ink);
+}
+.gm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+.gm-table th {
+  text-align: left;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 0.35rem 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.gm-table td {
+  padding: 0.55rem 0.35rem;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+.gm-table tr.nocount td { color: var(--muted); }
+.gm-table tr.exception td { color: var(--muted); }
+.gm-exceptions summary { color: var(--forest); }
+.gm-idx {
+  width: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--leaf);
+}
+.gm-date {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.gm-name a {
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: none;
+}
+.gm-name a:hover { text-decoration: underline; }
+.gm-tag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.75rem;
+}
+.gm-tag.star {
+  font-weight: 700;
+  color: var(--leaf);
+  background: rgba(42, 107, 74, 0.12);
+  border-radius: 999px;
+  padding: 0.05rem 0.4rem;
+}
+.gm-note {
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-style: italic;
+}
+.gm-ccy { width: 2.4rem; color: var(--muted); }
+.gm-dist, .gm-time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.gm-other {
+  margin-top: 0.85rem;
+}
+.gm-other summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.gm-other .gm-table { margin-top: 0.5rem; }
+.gm-table.compact td { padding: 0.4rem 0.3rem; font-size: 0.8rem; }
+
 .actions {
   display: flex;
   flex-wrap: wrap;
