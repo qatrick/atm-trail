@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .db import connect
+from .runner_races import runner_mapped_races
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
@@ -326,11 +327,13 @@ def get_runner(runner_id: int) -> dict:
                 (runner_id,),
             )
         ]
+        mapped = runner_mapped_races(conn, row)
         status = []
         # status lines live only in JSON archive; optional later
 
     data = row_to_runner(row, links)
     data["races"] = races
+    data["mapped_races"] = mapped
     data["status"] = status
     data["profile_heading"] = row["profile_heading"]
     return data

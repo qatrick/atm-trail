@@ -318,8 +318,11 @@ PLACE_HINTS: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\bpahang eco\b", re.I), "MAS", "Pahang"),
     (re.compile(r"\bsilabur\b", re.I), "MAS", "Sarawak"),
     (re.compile(r"\blangkawi\b", re.I), "MAS", "Kedah"),
-    (re.compile(r"\blantau\b|\bfish n sheep\b|\b9 dragons\b|\bdark 45\b", re.I), "HKG", "Lantau"),
+    (re.compile(r"\blantau\b|\bfish n sheep\b|\b9 dragons\b|\bdark 45\b|\bhk168\b|\bhk\s*168\b", re.I), "HKG", "Lantau"),
     (re.compile(r"\bsai kung\b", re.I), "HKG", "New Territories"),
+    (re.compile(r"\bkorea\s*50\b", re.I), "KOR", "Seoul"),
+    (re.compile(r"\bvietnam mountain marathon\b|\bvmm\b", re.I), "VIE", "Lao Cai"),
+    (re.compile(r"\bmu cang chai\b|\bmcc\b", re.I), "VIE", "Yen Bai"),
     (re.compile(r"\bizu\b", re.I), "JPN", "Izu"),
     (re.compile(r"\bminamiaso\b|\bcaldera\b", re.I), "JPN", "Kumamoto"),
     (re.compile(r"\bechigo\b|\bniigata\b|\bnagaoka\b", re.I), "JPN", "Niigata"),
@@ -640,3 +643,26 @@ def normalize_event_geo(event: dict[str, Any]) -> dict[str, Any]:
 
 def enrich_events(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [normalize_event_geo(e) for e in events]
+
+
+def locate_race_name(name: str, fallback_code: str = "") -> dict[str, Any]:
+    """Resolve a race name to country / admin / coords for map pins."""
+    code, admin = infer_from_text(name or "", fallback_code)
+    if not code and fallback_code:
+        code = canonical_code(fallback_code)
+    if not admin and code:
+        # second pass without country filter
+        _, admin = infer_from_text(name or "")
+        if not admin:
+            code2, admin2 = infer_from_text(name or "")
+            if code2 == code:
+                admin = admin2
+    lat, lng = coords_for(code, admin)
+    return {
+        "country": country_name_for_code(code) if code else "",
+        "country_code": code,
+        "region": admin,
+        "locality": "",
+        "lat": lat,
+        "lng": lng,
+    }

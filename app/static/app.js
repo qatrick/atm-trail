@@ -204,37 +204,92 @@ const MAP = {
   lat1: 52,
 };
 
+let asiaBorders = null;
+let asiaBordersPromise = null;
+
+async function ensureAsiaBorders() {
+  if (asiaBorders) return asiaBorders;
+  if (!asiaBordersPromise) {
+    asiaBordersPromise = fetch("/static/asia-borders.json")
+      .then((r) => {
+        if (!r.ok) throw new Error("asia borders missing");
+        return r.json();
+      })
+      .then((data) => {
+        asiaBorders = data;
+        return data;
+      })
+      .catch(() => {
+        asiaBorders = { type: "FeatureCollection", features: [] };
+        return asiaBorders;
+      });
+  }
+  return asiaBordersPromise;
+}
+
 function project(lat, lng) {
   const x = ((lng - MAP.lon0) / (MAP.lon1 - MAP.lon0)) * MAP.w;
   const y = ((MAP.lat1 - lat) / (MAP.lat1 - MAP.lat0)) * MAP.h;
   return { x, y };
 }
 
+function ringToPath(ring) {
+  if (!ring?.length) return "";
+  const parts = ring.map((pt, i) => {
+    const [lng, lat] = pt;
+    const { x, y } = project(lat, lng);
+    return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  return `${parts.join("")}Z`;
+}
+
+function geomToPath(geom) {
+  if (!geom) return "";
+  if (geom.type === "Polygon") {
+    return (geom.coordinates || []).map(ringToPath).join("");
+  }
+  if (geom.type === "MultiPolygon") {
+    return (geom.coordinates || [])
+      .map((poly) => (poly || []).map(ringToPath).join(""))
+      .join("");
+  }
+  return "";
+}
+
+function countryBorderPaths(activeCodes = []) {
+  const active = new Set((activeCodes || []).map((c) => String(c).toUpperCase()));
+  const features = asiaBorders?.features || [];
+  return features
+    .map((f) => {
+      const code = String(f.properties?.atm || "").toUpperCase();
+      const d = geomToPath(f.geometry);
+      if (!d) return "";
+      const on = active.has(code);
+      return `<path class="country-path${on ? " is-active" : ""}" data-country="${escapeHtml(code)}" d="${d}"><title>${escapeHtml(f.properties?.name || code)}</title></path>`;
+    })
+    .join("");
+}
+
 function mapPinClass(calendar) {
   if (calendar === "championship") return "pin-champ";
   if (calendar === "candidate") return "pin-candidate";
+  if (calendar === "runner") return "pin-runner";
   return "pin-gm";
 }
 
-function buildSeasonMap(rows) {
-  const atm = rows.filter(
-    (r) => r.source === "atm" && Number.isFinite(r.lat) && Number.isFinite(r.lng)
-  );
-  if (!atm.length) return "";
+function buildGeoMap({
+  rows,
+  title,
+  eyebrow = "Geographic calendar",
+  legend = true,
+  foot = "",
+  pinKind = "calendar",
+} = {}) {
+  const points = rows.filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lng));
+  if (!points.length) return "";
 
-  const seasons = [...new Set(atm.map((r) => r.season).filter((s) => s !== ""))].sort(
-    (a, b) => b - a
-  );
-  const seasonNote =
-    seasons.length === 1
-      ? `Season ${seasons[0]}`
-      : seasons.length > 1
-        ? `${seasons.length} seasons`
-        : "ATM races";
-
-  // Cluster identical coords so champ/GM doubles don't fully overlap
   const buckets = new Map();
-  for (const r of atm) {
+  for (const r of points) {
     const key = `${Number(r.lat).toFixed(2)},${Number(r.lng).toFixed(2)}`;
     if (!buckets.has(key)) buckets.set(key, []);
     buckets.get(key).push(r);
@@ -248,10 +303,11 @@ function buildSeasonMap(rows) {
       const jitter = i === 0 ? 0 : (i % 2 === 0 ? 1 : -1) * Math.ceil(i / 2) * 7;
       const px = x + jitter;
       const py = y - jitter * 0.35;
-      const title = `${r.name} — ${r.place}`;
+      const cal = pinKind === "runner" ? "runner" : r.calendar;
+      const titleText = `${r.name} — ${r.place || ""}`;
       pins.push(`
-        <g class="map-pin ${mapPinClass(r.calendar)}" style="--pin-delay:${delay}ms" data-race="${escapeHtml(r.name)}">
-          <title>${escapeHtml(title)}</title>
+        <g class="map-pin ${mapPinClass(cal)}" style="--pin-delay:${delay}ms" data-race="${escapeHtml(r.name)}">
+          <title>${escapeHtml(titleText)}</title>
           <circle class="pin-halo" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="11" />
           <circle class="pin-dot" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" />
         </g>
@@ -260,12 +316,11 @@ function buildSeasonMap(rows) {
     });
   }
 
-  // One label per country (centroid of that country's pins)
   const byCountry = new Map();
-  for (const r of atm) {
-    const code = r.country_code || r.country || "";
+  for (const r of points) {
+    const code = r.country_code || "";
     if (!code) continue;
-    if (!byCountry.has(code)) byCountry.set(code, { sumLat: 0, sumLng: 0, n: 0, name: r.country || code });
+    if (!byCountry.has(code)) byCountry.set(code, { sumLat: 0, sumLng: 0, n: 0 });
     const b = byCountry.get(code);
     b.sumLat += r.lat;
     b.sumLng += r.lng;
@@ -273,59 +328,84 @@ function buildSeasonMap(rows) {
   }
   const labels = [...byCountry.entries()].map(([code, b]) => {
     const { x, y } = project(b.sumLat / b.n, b.sumLng / b.n);
-    return `<text class="map-label" x="${x.toFixed(1)}" y="${(y + 18).toFixed(1)}">${escapeHtml(code)}</text>`;
+    return `<text class="map-label" x="${x.toFixed(1)}" y="${(y + 20).toFixed(1)}">${escapeHtml(code)}</text>`;
   });
 
-  return `
-    <section class="season-map" aria-label="Season race map">
-      <div class="season-map-head">
-        <div>
-          <p class="map-eyebrow">Geographic calendar</p>
-          <h2 class="map-title">${escapeHtml(seasonNote)} across Asia</h2>
-        </div>
-        <ul class="map-legend" aria-label="Calendar legend">
+  const legendHtml = legend
+    ? `<ul class="map-legend" aria-label="Calendar legend">
           <li><span class="swatch gm"></span> Grandmaster</li>
           <li><span class="swatch champ"></span> Championship</li>
           <li><span class="swatch candidate"></span> Candidate</li>
-        </ul>
+        </ul>`
+    : `<ul class="map-legend" aria-label="Race legend">
+          <li><span class="swatch runner"></span> Race location</li>
+        </ul>`;
+
+  const activeCodes = [...byCountry.keys()];
+  return `
+    <section class="season-map" aria-label="${escapeHtml(eyebrow)}">
+      <div class="season-map-head">
+        <div>
+          <p class="map-eyebrow">${escapeHtml(eyebrow)}</p>
+          <h2 class="map-title">${escapeHtml(title)}</h2>
+        </div>
+        ${legendHtml}
       </div>
       <div class="map-frame">
-        <svg class="asia-map" viewBox="0 0 ${MAP.w} ${MAP.h}" role="img" aria-label="Map of ATM races">
+        <svg class="asia-map" viewBox="0 0 ${MAP.w} ${MAP.h}" role="img" aria-label="${escapeHtml(title)}">
           <defs>
             <linearGradient id="mapSea" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#d7e6df"/>
               <stop offset="100%" stop-color="#c5d8ce"/>
             </linearGradient>
-            <linearGradient id="mapLand" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#8fb89a"/>
-              <stop offset="100%" stop-color="#5f8f6f"/>
-            </linearGradient>
-            <filter id="mapSoft" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="1.2"/>
-            </filter>
           </defs>
           <rect width="${MAP.w}" height="${MAP.h}" fill="url(#mapSea)"/>
-          <!-- Stylized landmasses (approximate silhouettes for illustration) -->
-          <g class="land" fill="url(#mapLand)" opacity="0.92" filter="url(#mapSoft)">
-            <path d="M210,210 C250,150 310,120 360,140 C410,160 430,210 400,250 C370,290 300,310 250,290 C210,270 185,240 210,210 Z"/>
-            <path d="M390,250 C430,230 470,250 490,290 C510,330 500,380 460,400 C420,420 370,390 360,340 C350,290 360,265 390,250 Z"/>
-            <path d="M470,180 C530,150 600,160 650,200 C700,240 720,300 690,340 C660,380 590,390 540,360 C490,330 450,250 470,180 Z"/>
-            <path d="M620,120 C700,90 780,110 820,160 C860,210 850,280 800,310 C750,340 680,320 650,270 C620,220 590,160 620,120 Z"/>
-            <path d="M300,360 C340,350 380,370 400,410 C420,450 390,490 340,495 C290,500 250,460 255,415 C260,375 275,365 300,360 Z"/>
-            <path d="M760,300 C800,290 840,320 850,360 C860,400 830,430 790,425 C750,420 730,370 740,335 C748,312 740,305 760,300 Z"/>
-            <path d="M200,320 C230,310 255,330 250,360 C245,390 210,400 185,385 C160,370 170,335 200,320 Z"/>
-          </g>
-          <g class="grid" stroke="rgba(22,53,40,0.08)" stroke-width="1" fill="none">
-            <path d="M0,130 H960 M0,260 H960 M0,390 H960"/>
-            <path d="M192,0 V520 M384,0 V520 M576,0 V520 M768,0 V520"/>
-          </g>
+          <g class="country-borders">${countryBorderPaths(activeCodes)}</g>
           <g class="country-labels">${labels.join("")}</g>
           <g class="pins">${pins.join("")}</g>
         </svg>
       </div>
-      <p class="map-foot">${atm.length} mapped race${atm.length === 1 ? "" : "s"} · country + state/province shown in the table</p>
+      <p class="map-foot">${foot || `${points.length} mapped race${points.length === 1 ? "" : "s"}`}</p>
     </section>
   `;
+}
+
+function buildSeasonMap(rows) {
+  const atm = rows.filter((r) => r.source === "atm");
+  if (!atm.length) return "";
+  const seasons = [...new Set(atm.map((r) => r.season).filter((s) => s !== ""))].sort(
+    (a, b) => b - a
+  );
+  const seasonNote =
+    seasons.length === 1
+      ? `Season ${seasons[0]}`
+      : seasons.length > 1
+        ? `${seasons.length} seasons`
+        : "ATM races";
+  return buildGeoMap({
+    rows: atm,
+    title: `${seasonNote} across Asia`,
+    eyebrow: "Geographic calendar",
+    legend: true,
+    foot: `${atm.filter((r) => Number.isFinite(r.lat)).length} mapped races · country borders + state/province in the table`,
+  });
+}
+
+function buildRunnerRaceMap(runner, mapped) {
+  if (!mapped?.length) return "";
+  const rows = mapped.map((r) => ({
+    ...r,
+    calendar: "runner",
+    place: r.place || [r.country, r.region].filter(Boolean).join(" · "),
+  }));
+  return buildGeoMap({
+    rows,
+    title: `${runner.name}'s race map`,
+    eyebrow: "Grandmaster geography",
+    legend: false,
+    foot: `${rows.filter((r) => Number.isFinite(r.lat)).length} races with locations`,
+    pinKind: "runner",
+  });
 }
 
 function sortIndicator(key) {
@@ -387,7 +467,8 @@ function eventRowHtml(e) {
   `;
 }
 
-function renderEventsTable() {
+async function renderEventsTable() {
+  await ensureAsiaBorders();
   const rows = sortedEventRows();
   const th = (key, label) =>
     `<th class="sortable ${eventSort.key === key ? "sorted" : ""}" data-sort="${key}" scope="col">${label}${sortIndicator(key)}</th>`;
@@ -644,13 +725,37 @@ async function openRunner(id) {
     if (!res.ok) return;
     r = await res.json();
   }
-  const races =
-    r.races?.length > 0
-      ? `<h3 style="margin:1.2rem 0 0;font-family:var(--font-display);font-size:1.1rem;color:var(--forest)">Race history</h3>
-         <ul class="race-list">${r.races
-           .map((x) => `<li>${escapeHtml(x.label)}</li>`)
+  await ensureAsiaBorders();
+  const mapped = r.mapped_races || [];
+  const raceMap = buildRunnerRaceMap(r, mapped);
+  const raceList =
+    mapped.length > 0
+      ? `<h3 class="drawer-section-title">Race history</h3>
+         <ul class="race-list">${mapped
+           .map((x) => {
+             const when = x.raced_on ? `<span class="race-when">${escapeHtml(x.raced_on)}</span>` : "";
+             const place = x.place && x.place !== "—"
+               ? `<span class="race-place">${escapeHtml(x.place)}</span>`
+               : "";
+             const meta = [x.distances, x.finish_time ? `finish ${x.finish_time}` : ""]
+               .filter(Boolean)
+               .join(" · ");
+             return `<li>
+               <div class="race-line">
+                 ${when}
+                 <strong>${escapeHtml(x.name || x.label)}</strong>
+               </div>
+               ${place}
+               ${meta ? `<div class="race-meta">${escapeHtml(meta)}</div>` : ""}
+             </li>`;
+           })
            .join("")}</ul>`
-      : `<p class="sub" style="margin-top:1.1rem">No Hall of Fame race list archived for this runner yet.</p>`;
+      : r.races?.length > 0
+        ? `<h3 class="drawer-section-title">Race history</h3>
+           <ul class="race-list">${r.races
+             .map((x) => `<li>${escapeHtml(x.label)}</li>`)
+             .join("")}</ul>`
+        : `<p class="sub" style="margin-top:1.1rem">No race list archived for this runner yet.</p>`;
 
   const links = (r.links || [])
     .map(
@@ -668,12 +773,12 @@ async function openRunner(id) {
   const duvLabel = (() => {
     if (!r.duv_url) return "";
     const st = String(r.duv_match_status || "");
-    const id = r.duv_runner_id ? ` #${escapeHtml(r.duv_runner_id)}` : "";
+    const rid = r.duv_runner_id ? ` #${escapeHtml(r.duv_runner_id)}` : "";
     let label = "DUV";
     if (st === "suspect") label = "DUV check";
     else if (st.startsWith("guess") || st === "review" || st === "ambiguous_close") label = "DUV guess";
     else if (st.startsWith("verified") || st === "manual") label = "DUV ✓";
-    return `<a class="secondary" href="${escapeHtml(r.duv_url)}" target="_blank" rel="noopener">${label}${id}</a>`;
+    return `<a class="secondary" href="${escapeHtml(r.duv_url)}" target="_blank" rel="noopener">${label}${rid}</a>`;
   })();
 
   els.drawerBody.innerHTML = `
@@ -686,7 +791,8 @@ async function openRunner(id) {
     </div>
     <p class="sub">Graduation: ${escapeHtml(r.graduated_label || "—")}</p>
     <div class="actions">${rts}${duvLabel}${links}${source}</div>
-    ${races}
+    ${raceMap}
+    ${raceList}
   `;
   els.drawer.showModal();
 }

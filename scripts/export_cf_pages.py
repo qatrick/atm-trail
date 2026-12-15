@@ -4,15 +4,25 @@ from __future__ import annotations
 import json
 import shutil
 import sqlite3
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from app.runner_races import runner_mapped_races  # noqa: E402
+
 DB = ROOT / "data" / "grandmasters.db"
 APP_STATIC = ROOT / "app" / "static"
 DIST = ROOT / "cf-dist"
 
 
-def row_to_runner(row: sqlite3.Row, links: list[dict], races: list[dict]) -> dict:
+def row_to_runner(
+    row: sqlite3.Row,
+    links: list[dict],
+    races: list[dict],
+    mapped_races: list[dict] | None = None,
+) -> dict:
     return {
         "id": row["id"],
         "name": row["name"],
@@ -36,6 +46,7 @@ def row_to_runner(row: sqlite3.Row, links: list[dict], races: list[dict]) -> dic
         "duv_match_status": row["duv_match_status"],
         "links": links,
         "races": races,
+        "mapped_races": mapped_races or [],
         "status": [],
     }
 
@@ -48,6 +59,9 @@ def main() -> None:
 
     shutil.copy2(APP_STATIC / "styles.css", DIST / "static" / "styles.css")
     shutil.copy2(APP_STATIC / "app.js", DIST / "static" / "app.js")
+    borders = APP_STATIC / "asia-borders.json"
+    if borders.exists():
+        shutil.copy2(borders, DIST / "static" / "asia-borders.json")
     html = (APP_STATIC / "index.html").read_text(encoding="utf-8")
     html = html.replace("<body>", '<body data-static="1">', 1)
     (DIST / "index.html").write_text(html, encoding="utf-8")
@@ -68,16 +82,18 @@ def main() -> None:
             {"raced_on": r["raced_on"], "label": r["label"]}
         )
 
-    runners = [
-        row_to_runner(
-            r,
-            links_by.get(r["id"], []),
-            races_by.get(r["id"], []),
+    runners = []
+    for r in conn.execute(
+        "SELECT * FROM runners ORDER BY stars DESC, points DESC, name COLLATE NOCASE"
+    ):
+        runners.append(
+            row_to_runner(
+                r,
+                links_by.get(r["id"], []),
+                races_by.get(r["id"], []),
+                runner_mapped_races(conn, r),
+            )
         )
-        for r in conn.execute(
-            "SELECT * FROM runners ORDER BY stars DESC, points DESC, name COLLATE NOCASE"
-        )
-    ]
 
     countries = [
         {"code": r["country"], "name": r["country_name"], "flag": r["flag"]}
