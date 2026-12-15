@@ -12184,7 +12184,7 @@
       "Tracy Choi Ma Yan",
       "Tracy"
     ],
-    "status": "auto_name_pair",
+    "status": "cleared_wrong",
     "candidates": [
       {
         "runner_id": "100357",
@@ -12243,10 +12243,11 @@
         "reasons": "overlap:1,family_in_name"
       }
     ],
-    "rts_runner_id": "100357",
-    "rts_url": "https://m.racetimingsolutions.com/profile?id=100357",
-    "rts_name": "Yan Yan",
-    "score": 160.0
+    "rts_runner_id": null,
+    "rts_url": null,
+    "rts_name": null,
+    "score": null,
+    "note": "100357 Yan Yan is not Tracy Choi Ma Yan (shared wrongly with Yan Coquilla)"
   },
   "293": {
     "done": true,
