@@ -16,6 +16,7 @@ FIXES = [
     ("Alfredo Tenajeros Reyes Jr", "1855509", "Reyes, Alfredo"),
     ("Trevor Lim Jyh Hann", "884965", "Lim, Jyh-Hann (Trevor)"),
     ("Yvette Chong Mi Chin", "1100308", "Chong, Mi-Chin"),
+    ("Lau Say Niong", "828205", "Lau, Say-Niong (Borong)"),
 ]
 
 

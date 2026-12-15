@@ -4556,11 +4556,11 @@
     "done": true,
     "atm_name": "Lau Say Niong",
     "country": "MAS",
-    "status": "guess",
-    "duv_runner_id": "2697580",
-    "duv_url": "https://statistik.d-u-v.org/getresultperson.php?runner=2697580",
-    "duv_name": "Lau, Alvin",
-    "score": 212.0,
+    "status": "manual",
+    "duv_runner_id": "828205",
+    "duv_url": "https://statistik.d-u-v.org/getresultperson.php?runner=828205",
+    "duv_name": "Lau, Say-Niong",
+    "score": 999,
     "reasons": "nat,gender,family",
     "candidates": [
       {
